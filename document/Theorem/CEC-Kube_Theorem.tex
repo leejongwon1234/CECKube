@@ -1,0 +1,108 @@
+% !TeX program = xelatex
+% (정리/갱신: 2026-12-14 00:36:08 KST)
+% 이 폴더에서 xelatex -halt-on-error CEC-Kube_Theorem.tex
+\documentclass[a4paper,10pt,onecolumn]{article}
+\usepackage[hmargin=17mm,vmargin=15mm]{geometry}
+\usepackage{amsmath,amssymb,xetexko}
+\IfFontExistsTF{Malgun Gothic}
+  {\setmainhangulfont{Malgun Gothic}}
+  {\setmainhangulfont{Noto Sans CJK KR}}
+\usepackage{xcolor}
+\definecolor{heading}{HTML}{173756}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\topic}[1]{\par\addvspace{8pt}{\large\bfseries\color{heading}#1}\par\nobreak}
+\newcommand{\step}[1]{\par\smallskip\textbf{#1}\enspace\ignorespaces}
+\newcommand{\residue}[2]{\left[#1\right]_{#2}}
+
+\begin{document}
+{\LARGE\bfseries\color{heading} CEC-Kube의 수렴 태스크 그래프와 위상 선택}\par
+\vspace{2pt}
+{\small 기존 자동 위상 선택 모델의 가정, 상한 증명과 후보 축소}\par
+\vspace{3pt}\hrule
+
+\topic{1. 정의 \enspace 수렴 태스크 그래프}
+\textbf{정의 1 (Converging Task Graph).}
+유한 유향 그래프 \(G=(\mathcal T,E)\)에서 간선 \(\tau_u\to\tau_v\)는 소비자
+\(\tau_v\)가 생산자 \(\tau_u\)의 출력을 읽는 관계다. 종단 \(\tau_c\)의 진출 차수는
+0이고, 그 외 태스크는 후속 태스크를 정확히 하나 가지며 모두 \(\tau_c\)에 도달한다.
+따라서 각 태스크의 종단까지 경로는 유일하다. 진입 차수는 여러 개일 수 있다.
+각 소스(진입 차수 0)에서 종단까지의 경로가 cause--effect chain(CEC)이다.
+예를 들어 \(a\to v\leftarrow b\), \(v\to c\)이면 두 CEC가 접미 경로 \(v\to c\)를
+공유한다. 분기마다 같은 태스크 \(v\)에는 같은 위상을 적용한다.
+
+\topic{2. 정리 \enspace 데이터 나이 상한}
+종단 작업과 CEC 하나를 고르고, 각 소비자가 실제로 받은 최신 샘플의 생산자 작업을
+소스까지 역추적한다. 데이터 나이는 \(\text{종단 WRITE 완료}-\text{소스 READ 시작}\)이다.
+
+\textbf{정리 1 (Data-age upper bound).}
+고정 위상, 정수 시간 단위와 유효한 정상상태 샘플을 가정한다. 공칭 릴리스는 \(r_i(k)=\phi_i+kT_i\)
+(\(0\le\phi_i<T_i,\ k\in\mathbb Z\))다. 실제 READ와 샘플 선택은 릴리스 이후 또는
+동시각에 일어난다. 생산자는 작업 순서대로 한 번씩 \(r_i(k)+b_i\)까지 게시하며,
+선택보다 먼저 완료한 WRITE는 가시적이다. 모델의 READ와 WRITE는 각각 \(r_i(k)\)와
+\(r_i(k)+b_i\)다. BOUND에서는 사용자가 제공한 위상 독립 WCRT 상한 \(b_i=R_i\)를 쓴다.
+모델에서 READ보다 앞선 최신 WRITE를 선택하면 각 종단 작업의 모델 나이는 해당 실제
+나이의 상한이다. 모델이 동시각 WRITE도 허용할 경우에는 실제 WRITE 완료와 선택이
+같은 시각일 때도 그 WRITE가 가시적이어야 같은 상한이 성립한다.
+
+\step{증명 요지}
+같은 종단 작업에서 출발하므로 실제 소비자 인덱스 \(k\)와 모델의 \(\hat k\)는 처음에 같다.
+\(k\ge\hat k\)라고 하자. 모델이 고른 생산자 작업 \(h\)의 WRITE 상한은 실제 선택 시각
+\(x\)에 대해 \(r_u(h)+b_u\le r_v(\hat k)\le r_v(k)\le x\)를 만족한다.
+실제 WRITE가 \(x\) 전에 끝나면 가시적이다. \(x\)에서 끝나면 동시각 가시성 조건을 적용한다.
+게시 순서에 의해 실제로 \(h\) 이상의 작업을 읽으므로, 소스까지 이
+관계를 반복하면 모델 소스 READ \(\le\) 실제 소스 READ, 실제 종단 WRITE \(\le\)
+모델 종단 WRITE가 된다. 두 끝점을 빼면 작업별 상한을 얻는다. 모든 공칭 사건을 경로
+주기의 최소공배수만큼 옮겨도 선택 관계와 시각 차가 반복되므로 한 하이퍼주기의 최대면 충분하다.
+
+\step{해석}
+앞당긴 소스 READ와 늦춘 종단 WRITE가 상한의 양 끝이다. 중간 사건의 시각은 이어받는
+샘플의 작업을 바꿀 수 있다. 소스 사건에서 순방향으로 정의하는 반응 지연에는 별도 분석이 필요하다.
+
+\topic{3. Greedy 위상 선택}
+\step{3.1 \enspace 고정 접미 경로에서의 최적 후보}
+\(Q_v=\{(s_j,w_j)\}_{j=0}^{M_v-1}\)는 \(\tau_v\)부터 종단까지 이어지는 경로의
+끝점 쌍이다. 종단 WRITE \(w_j=jT_c+R_c\)에서 역추적한 시작 READ가 \(s_j\)다.
+\(H_v\)는 접미 경로의 하이퍼주기, \(M_v=H_v/T_c\)는 종단 작업 수다.
+직전 생산자 \(\tau_u\)를 붙일 때 \(g_u=\gcd(H_v,T_u)\),
+\(H_u=\operatorname{lcm}(H_v,T_u)\)로 두고, 비음수 나머지를 \(\residue{x}{g}\)로 쓴다.
+WRITE-first에서 \(t=s_j+qH_v\)에 읽을 생산자 작업은
+\(\left\lfloor (t-\phi-R_u)/T_u\right\rfloor\)다. 그 작업의 WRITE부터 \(t\)까지의 시간은
+\(\residue{s_j+qH_v-\phi-R_u}{T_u}\)다. 한 확장 하이퍼주기에서 이 나머지가
+\(g_u\) 간격의 같은 나머지류를 모두 방문하므로 최댓값은
+\(T_u-g_u+\residue{s_j-\phi-R_u}{g_u}\)다. 여기에 WRITE 전 생산자 응답시간 \(R_u\)와
+하류 경로 나이 \(w_j-s_j\)를 더해 모든 종단 작업에 대한 최대를 취한다.
+\[
+ B_u(\phi)=R_u+T_u-g_u+\max_j\bigl(w_j-s_j+\residue{s_j-\phi-R_u}{g_u}\bigr),
+ \qquad \mathcal C_u=\{\residue{s_j-R_u}{g_u}\mid 0\le j<M_v\}.
+\]
+점수는 \(g_u\) 주기로 반복된다. 후보점 사이에서는 모든 항이 같이 감소한다.
+후보점에서는 해당 나머지가 정확히 0이고, 그 점을 지나면 큰 값으로 돌아간다.
+따라서 각 구간의 오른쪽 끝인 후보점만 평가하면 한 단계의 최솟값을 구한다.
+
+\step{예시}
+\(s_j=17,\ w_j=21,\ T_u=10,\ R_u=2\) (ms)일 때 위상 5에서는
+17\,ms에 쓴 샘플(릴리스 15\,ms)을 읽어 나이가 6\,ms다. 위상 6에서는
+다음 WRITE가 18\,ms이므로 이전 작업(릴리스 6\,ms)의 샘플을 읽어 나이가 15\,ms다.
+위상 5에서도 동시각 WRITE가 보이지 않으면 릴리스 5\,ms의 샘플을 읽어 나이는 16\,ms다.
+
+\step{3.2 \enspace 알고리즘 (입력 \(G,(T_i,R_i)\), 출력 \(\boldsymbol\phi\))}
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}\setlength{\topsep}{2pt}
+  \item \(\phi_c=0,\ H_c=T_c,\ Q_c=\{(0,R_c)\}\)으로 초기화한다.
+    종단부터 상류로 각 \(g_u,H_u\)를 미리 계산하고 \(\mathrm{Visit}(c,Q_c)\)를 호출한다.
+  \item \(\mathrm{Visit}(v,Q_v)\)는 채널 이름 순으로 각 직전 생산자 \(u\)의
+    중복 없는 후보 \(\phi\in\mathcal C_u\)를 평가한다.
+    \((B_u(\phi),\phi)\)가 사전식으로 최소인 후보를 확정한다. 동률이면 더 작은 위상을 택한다.
+  \item \(u\)에 생산자가 있으면 각 \(j\)와 \(0\le q<H_u/H_v\)에 대해
+    \(t=s_j+qH_v\)에서 \(s'=t-R_u-\residue{t-\phi_u-R_u}{T_u}\),
+    \(w'=w_j+qH_v\)를 구해 \(Q_u\)를 구성하고 \(\mathrm{Visit}(u,Q_u)\)를 호출한다.
+\end{enumerate}
+각 분기는 확정된 하류 위상을 공유한다. 최적성은 하류 위상이 고정된 한 번의 확장에 적용된다.
+
+\vspace{4pt}\hrule\vspace{2pt}
+{\footnotesize 근거 \enspace 이전 ESL 작업본(\texttt{esl-latex-example/main.tex}) II-B, IV-A, IV-B와
+\texttt{PHASING\_COMPUTATION.md}}
+\end{document}

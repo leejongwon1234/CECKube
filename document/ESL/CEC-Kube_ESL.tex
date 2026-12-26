@@ -1,0 +1,177 @@
+% Working draft for author review.
+% (정리/갱신: 2026-12-17 01:32:00 KST)
+\documentclass[journal,10pt,cspaper]{IEEEtran}
+\usepackage{amsmath}
+\usepackage{cite}
+\usepackage{graphicx,xcolor,tikz,listings}
+\usepackage[hidelinks]{hyperref}
+\input{figures/framework-diagram-styles}
+\lstdefinestyle{runtimeyaml}{
+  basicstyle=\ttfamily\fontsize{7.5}{8.6}\selectfont,
+  columns=fullflexible,keepspaces=true,showstringspaces=false,
+  morecomment=[l]{\#},commentstyle=\color{black!60},
+  morekeywords={apiVersion,kind,metadata,name,namespace,spec,group,scope,
+    names,plural,versions,schema,openAPIV3Schema,properties,type,minimum,maximum,
+    deploymentName,runtime,nodeName,cpuID,fifoPriority,timing,phaseUs,
+    periodUs,wcetUs,deadlineUs,wcrtUs},
+  keywordstyle=\color{blue!60!black}}
+
+\title{CECKube: Dynamic Reconfiguration of Phases\\for Cause--Effect Chains in Kubernetes}
+\author{Jongwon Lee, Sunhwan Ock, Gunwoo Kim, Seowoo Hyun,
+Namcheol Lee, Saehwa Kim, and Seongsoo Hong%
+\thanks{J. Lee is with the Department of Future Automotive Mobility,
+Seoul National University, Seoul, Republic of Korea.}%
+\thanks{S. Ock, N. Lee, and S. Hong are with the Department of Electrical
+and Computer Engineering, Seoul National University, Seoul, Republic of Korea.}%
+\thanks{Gunwoo Kim, Seowoo Hyun, and Saehwa Kim are with the Department
+of AI Robotics, Hankuk University of Foreign Studies, Yongin,
+Republic of Korea.
+\emph{(Corresponding author: Saehwa Kim, e-mail: ksaehwa@hufs.ac.kr.)}}}
+\begin{document}
+\bstctlcite{full-reference-author-names}
+\markboth{IEEE Embedded Systems Letters}{IEEE Embedded Systems Letters}
+\maketitle
+
+\begin{abstract}
+Abstract, abstract, abstract, abstract.
+\end{abstract}
+\begin{IEEEkeywords}
+Cause--effect chains, real-time containers, Kubernetes, runtime reconfiguration.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Applying cloud-native deployment based on a microservices architecture (MSA) to intelligent edge systems such as software-defined vehicles and robots has attracted attention for its potential to enhance system modularity, scalability, and deployment flexibility. These benefits have motivated research on packaging each real-time task in a container image for deployment. In particular, recent work has used Kubernetes (K8s), the de facto standard container orchestrator, to manage the timing behavior of containerized real-time tasks~\cite{choi2026mckube}.
+
+In embedded systems, individual real-time tasks can work together to implement a sensor-to-actuation (StA) function.
+Many such functions have been modeled as cause--effect chains (CECs), which are sequences of tasks ordered by data dependencies, with data propagating from one task to the next.
+Each CEC must be designed to meet the required bound on end-to-end (E2E) latency along the sensor-to-actuator data path.
+To satisfy this latency requirement, designers use task-level worst-case execution times (WCETs) and communication delays obtained for the target hardware and software platforms, together with periods and deadlines typically fixed by existing timing contracts or application logic, to configure each task's phase and scheduling parameters (e.g., core assignment and priority)~\cite{schlatow2018dataage}.
+
+However, individually deploying containerized periodic tasks on vanilla K8s does not by itself enforce this combination of execution settings.
+In particular, the time from image preparation to task initialization is nondeterministic, so relative task phases can shift across deployments and change the E2E latency (see the horizontal axes in Fig.~\ref{fig:deployment-spread}).
+One way to enforce the settings is to embed them in task code.
+Replacing a containerized task during an over-the-air (OTA) update or maintenance may require revising the execution settings of that task and of other tasks affected by the change within the CEC.
+With settings embedded in code, developers must modify the code and rebuild and redeploy the image of each task that needs new settings, even when its application logic remains unchanged.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=.99\linewidth]{figures/planning-kill-scatter.pdf}
+\caption{E2E latency of the three ADAS CECs shown in Fig.~\ref{fig:rtss-graph} after initial deployment (horizontal) and after Planning recovers from \texttt{SIGKILL} (vertical). Each point pairs the two observations from one of 50 trials per condition. The line $x=y$ indicates equal latency. Both axes are normalized by the corresponding CEC's theoretical E2E latency with all phases set to zero. The CEC-Kube condition uses the phases listed under Initial Deployment Scenario in Section~\ref{sec:evaluation}.}
+\label{fig:deployment-spread}
+\end{figure}
+
+Addressing this inefficiency requires a framework that can apply externally specified phases and scheduling parameters to the containerized tasks in a CEC and update them at runtime without rebuilding task images.
+In the real-time orchestration studies we reviewed, we found no mechanism for dynamically applying execution settings selected to meet a CEC's E2E latency requirement.
+We therefore propose Cause-Effect Chain-Kubernetes (CEC-Kube).
+CEC-Kube applies a designer-specified release phase, logical CPU assignment, and Linux \texttt{SCHED\_FIFO} priority to each compatible containerized periodic real-time task and updates these settings at runtime without changing task code or images.\footnote{Implementations are available in \href{https://github.com/SNU-RTOS/kube-phase-align/tree/cec-kube-runtime-v1.0.0}{\texttt{cec-kube-runtime-v1.0.0}}.}
+
+\section{System Model and Problem Formulation}
+\label{sec:system-model}
+\textbf{Workload model.} We run multiple tasks $\tau_i$ on a single multicore Linux node. Each task belongs to at least one CEC (see Fig.~\ref{fig:rtss-graph} for an example). Each task $\tau_i$ is characterized by the tuple $(\phi_i,T_i,\pi_i,p_i)$, denoting its phase, period, logical CPU, and priority, respectively. We assume that data dependencies are established and schedulability is verified before deployment.
+A job is one execution instance of a periodic task. Under the implicit communication model, a job reads from any input channels at the start of application execution and publishes its result at completion if it has an output channel. A single communication channel connects each pair of tasks with a data dependency, and each channel has one producer and one consumer.
+The channel is non-blocking. The producer overwrites the channel's value with its output, and the consumer reads the latest sample available in the channel.
+
+\textbf{Task implementation.} Each task is packaged as a separate container image.
+We define one Kubernetes Deployment object per task and set \texttt{spec.replicas} to~1. This gives a one-to-one correspondence among tasks, task containers, and Pods.
+A single periodic thread in the task container runs under the Linux \texttt{SCHED\_FIFO} policy. During initialization, the task connects its communication channels and then records the initial period reference time $a_i$ on the common \texttt{CLOCK\_MONOTONIC} clock. It immediately enters the periodic loop and starts its first job.
+Each job performs its designated computation, preceded by a READ of the latest samples if it has input channels and followed by a WRITE if it has an output channel.
+The task computes the next release target by adding $T_i$ to the previous target (the second release target is $a_i+T_i$). It waits until that time by calling the dynamically linked \texttt{clock\_nanosleep} with \texttt{CLOCK\_MONOTONIC} and \texttt{TIMER\_ABSTIME}. Because container preparation and task initialization take nondeterministic amounts of time, $a_i$ can vary across deployments. The initial phase is
+\begin{equation}
+\phi_i^{\mathrm{init}} = a_i-T_i\left\lfloor a_i/T_i\right\rfloor,
+\quad 0\leq\phi_i^{\mathrm{init}}<T_i.
+\end{equation}
+
+\textbf{Communication implementation.} Each Deployment object declares the predetermined file paths and sample sizes of its shared-memory (SHM) communication channels and references a common PersistentVolumeClaim (PVC). The PersistentVolume (PV) bound to the PVC uses \texttt{hostPath} to specify a directory on the node's memory-backed tmpfs filesystem~\cite{kubernetes-persistent-volumes}. Before the task container starts, each Pod's init container mounts the shared volume and prepares the channel files. Each channel file implements a double buffer with two sample slots and a header containing the sample size, the channel version, and the active slot index. For a new file, the init container allocates space for the two slots and initializes the header. It reuses an existing file after checking its length, the sample size and channel version in the header, and the validity of the active index. File locking serializes concurrent preparation of the same file~\cite{kubernetes-init-containers}. Once the file is ready, the producer and consumer task containers use \texttt{subPath} to mount the same file from the volume referenced by the PVC, with read--write and read-only access, respectively. This arrangement preserves the CEC connections established at design time while allowing each task to be deployed in a separate Pod.
+At task initialization, the task checks the prepared channel file's length, maps the file into memory with \texttt{mmap}, and then checks the header's sample size, channel version, and active index. The producer writes the result to the inactive slot and then atomically updates the active slot index to complete the WRITE. At READ, the consumer selects the active slot and copies its sample. After the producer publishes a new sample in the other slot, a subsequent output can overwrite the previous slot. The model assumes that the consumer finishes copying the selected slot before the producer writes to it again, which ensures sample consistency with non-blocking communication.
+
+\textbf{Problem Formulation.} Given a set of tasks with preconfigured communication channels and a fixed period $T_i$ for each task, the system must dynamically apply the execution settings $(\phi_i,\pi_i,p_i)$ that the CEC designer selects offline based on schedulability and E2E latency. 
+The $\pi_i$ values use node-local logical CPU numbers, and the $p_i$ values range from 1 to 99 under the Linux \texttt{SCHED\_FIFO} policy.
+In particular, it must apply runtime changes at job boundaries while retaining the task image and Pod.
+
+\section{CEC-Kube}
+CEC-Kube applies $(\phi_i,\pi_i,p_i)$ selected offline by the CEC designer to the containerized tasks in Section~\ref{sec:system-model}. In Fig.~\ref{fig:runtime-architecture}, the control plane binds each Deployment to a \texttt{CECKube} custom resource (CR), and the worker applies the CR settings to the task.
+
+\lstinputlisting[float=!b,firstline=2,captionpos=b,label={lst:runtime-realtimetask},
+  caption={Example \texttt{CECKube} CR for Tracking. The fields \texttt{deploymentName} and \texttt{nodeName} identify the target Deployment and node. The fields \texttt{phaseUs} and \texttt{periodUs} specify $\phi_i$ and $T_i$ in microseconds. The fields \texttt{cpuID} and \texttt{fifoPriority} correspond to $\pi_i$ and $p_i$.},
+  style=runtimeyaml]{figures/section3-realtimetask.yaml}
+
+\begin{figure}[!t]
+\centering
+\resizebox{\columnwidth}{!}{\input{figures/section3-architecture}}
+\caption{The CEC-Kube control plane and worker node. Blue denotes CEC-Kube resources and components, and white denotes the base platform and workload. The kubelet calls containerd through the Container Runtime Interface (CRI). Containerd connects to the NRI plugin, and its OCI runtime invokes the host hook. The arrow from the task to the release hook denotes the intercepted sleep call within the task process. The hook exchanges socket requests and replies with the Phase daemon and Boundary server. Dotted lines show Kubernetes API and state store connections.}
+\label{fig:runtime-architecture}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\resizebox{\columnwidth}{!}{\input{figures/section3-sequence}}
+\caption{Event order at startup and during a runtime update. (1) On initial or replacement startup, the NRI plugin reads the CR and supplies startup settings before the first job. The release hook reads shared memory for pending CPU or FIFO changes (2) before absolute sleep and (3) after the scheduler dispatches the awakened thread, before the next READ. It contacts the Boundary server only when a change is pending. Dotted arrows denote CR reads and watches, and dashed message arrows denote boundary replies.}
+\label{fig:runtime-sequence}
+\end{figure}
+
+\subsection{CEC-Kube CR and Deployment Binding}
+The CustomResourceDefinition (CRD) specifies the per-task \texttt{CECKube} resource used to declare the target and execution settings (Listing~\ref{lst:runtime-realtimetask}). The declared period must match the image's fixed period $T_i$. Valid settings require $0\leq\phi_i<T_i$ and $T_i$ to be a positive integer multiple of 1\,ms. 
+
+The CEC-Kube controller looks up the Deployment named by the CR in the same namespace. The Deployment must have no owner references, use the \texttt{Recreate} strategy, and specify at most one replica. The Deployment opts in through an annotation that names the CR, and its task container must have the same name. The
++ Pod template's node selector must select the hostname of the target node specified by the CR. If these checks pass, the controller adds runtime identity labels, including the CR UID, and an annotation identifying the task container to the Pod template. It then records successful binding in the CR status. The worker uses this metadata to associate the running instance with its CR. The phase, CPU, and FIFO values remain in the CR, so editing only these fields leaves the Pod template intact.
+
+\subsection{CPU core and FIFO Configuration}
+\textbf{NRI plugin and host OCI hook.} The Node Resource Interface (NRI) plugin reads the current CR directly using the Pod metadata in containerd's creation request. The NRI adjustment returned to containerd includes a cpuset containing a single logical CPU, the host OCI \texttt{createRuntime} hook, and \texttt{LD\_PRELOAD} and read-only mounts for the release hook~\cite{containerd-nri,oci-runtime-hooks}. The host OCI hook checks the container ID and host PID in the OCI state, sets the container init process's \texttt{SCHED\_FIFO} policy and priority before its first exec, and verifies them by reading them back from the kernel. At startup, the ADAS executable checks that the supplied \texttt{RTTC\_PERIOD\_US} matches the image's fixed period.
+
+\textbf{Boundary server.} After startup, the NRI plugin registers the managed container's ID, host PID, and process start time and publishes the CPU and FIFO settings from its CR watch in per-instance shared memory. The release hook contacts the server when the published settings differ from the applied settings. The server identifies the instance using the Unix socket peer PID and process start time, then applies any required changes through \texttt{UpdateContainers} and \texttt{sched\_setattr}. It acknowledges the verified settings and indicates whether it changed them.
+
+\subsection{Phase Target Calculation and the Release Hook}
+\textbf{Phase daemon.} The daemon reads $(\phi_i,T_i)$ from the CRs for its node, indexes them by runtime identifier, and publishes generation changes in a shared control file. Let $t_{\mathrm{now}}$ be the time sampled on the common \texttt{CLOCK\_MONOTONIC} clock when the daemon handles a Unix socket request for task $\tau_i$. It returns the following release time as the absolute sleep target, along with its generation.
+\begin{equation}
+t_i^\star=\phi_i+T_i\left(\left\lfloor\frac{t_{\mathrm{now}}-\phi_i}{T_i}\right\rfloor+1\right).
+\label{eq:aligned-wakeup}
+\end{equation}
+
+Equation~\eqref{eq:aligned-wakeup} selects the first point on the designer-specified release grid after the sampled time, so $t_i^\star\bmod T_i=\phi_i$.
+
+\textbf{Release hook.} The hook intercepts the managed init process's calls to \texttt{clock\_nanosleep} between jobs when they use \texttt{CLOCK\_MONOTONIC} and \texttt{TIMER\_ABSTIME}. It requests a target on initial alignment, on detecting a new phase generation, or after confirming a CPU or FIFO change. The hook replaces the requested absolute sleep target $r_i$ with $t_i^\star$ and, after a successful sleep, stores the offset $t_i^\star-r_i$. Subsequent requests are spaced by $T_i$, so adding the same offset preserves phase $\phi_i$ until the next realignment. The application enters its job loop after dispatch, once the hook returns from the intercepted sleep call. If the phase query returns an error or reports no matching entry, the hook uses the previous offset or, before any successful alignment, the original request. A compatible task runs as the container init process and leaves the applied CPU and FIFO settings in effect.
+
+\subsection{Startup and Live Update Procedures}
+\textbf{Initial binding and startup.} To apply the settings to the first Pod, apply the CR while the Deployment is scaled to zero replicas, confirm successful binding in the CR status, and then scale the Deployment to one replica. Binding an already running Deployment changes its Pod template and causes Pod replacement. Step~1 of Fig.~\ref{fig:runtime-sequence} shows the startup sequence in both cases.
+
+\textbf{Application and verification.} On a change request, the Boundary server checks kernel affinity, FIFO policy, and priority against one CR snapshot before the next READ. When the settings are unchanged, the hook checks CPU and FIFO using only shared-memory reads. The hook adopts the independently watched phase generation after a successful managed sleep, so phase and the CPU/FIFO pair can take effect at different job boundaries for the same CR update. At startup, CPU and FIFO apply from the first job, and phase applies from the second job if the first managed sleep aligns successfully.
+
+\textbf{Runtime updates to the same CR.} If the server applies a CPU or FIFO change at step~3 of Fig.~\ref{fig:runtime-sequence}, the hook realigns to the next phase point. If only the phase changes during sleep, the hook looks it up at the next managed sleep. If a detected CPU or FIFO change cannot be confirmed, the hook terminates the task container's init process before the next READ. The CEC-wide transition time and its E2E latency bound require separate analysis.
+
+\textbf{Implementation setup.} Set up the CRD, controller, NRI plugin and its permissions, and Phase daemon in an NRI-enabled K3s environment. The public implementation provides manifests for evaluation storage, workload Deployments, and per-task execution settings CRs. The task and init container images must be available on the target node, and the logical CPU specified in the CR must belong to the task container's allowed cpuset.
+
+\section{Evaluation}
+\label{sec:evaluation}
+\textbf{Experimental Setup.} We run eight synthetic real-time task containers based on the workload from the 2021 IEEE RTSS Industry Challenge~\cite{liu2021challenge}, with one Pod per task (Fig.~\ref{fig:rtss-graph}), on a 64-core Arm Neoverse-N1 node running K3s v1.33.6+k3s1 and Linux 5.15.23. The benchmark executables require \texttt{sched\_rt\_runtime\_us=-1} at startup. Both Figs.~\ref{fig:deployment-spread} and~\ref{fig:update-latency} report maximum reduced data age (MRDA) as the E2E latency metric~\cite{gunzel2025tutorial}. For each CEC, we trace valid Control outputs to their source jobs and take the maximum elapsed time from logged source-job loop entry to Control computation completion in a 10-s window after a 4-s warm-up. We normalize each CEC's measured E2E latency by its theoretical E2E latency, computed as the MRDA over one hyperperiod with all task phases set to zero. In the model, each job reads at release and writes after its task’s specified WCET budget has elapsed.
+
+\begin{figure}[!t]
+\centering
+\resizebox{\columnwidth}{!}{\input{figures/rtss-task-graph}}
+\caption{Advanced driver-assistance system (ADAS) workload with three CECs. For $\tau_1$ through $\tau_8$, the periods are 33, 100, 100, 100, 100, 100, 100, and 10\,ms, respectively. In the same order, the v1 images use execution-time budgets of 1.055, 2.974, 13.969, 29.191, 9.779, 3.816, 38.069, and 1.757\,ms.}
+\label{fig:rtss-graph}
+\end{figure}
+
+\textbf{Execution Setting Accuracy.} We changed Tracking's target phase from 15 to 35\,ms, its logical CPU from 5 to 10, and its FIFO priority from 50 to 49. Kernel readback confirmed the new CPU and priority in the same Pod and container. The application-loop entry timestamps modulo the period were 15{,}208 and 35{,}235\,$\mu$s, respectively. In a separate test with phase fixed at 15\,ms, we submitted a CPU and priority change during the first job. The first job retained the original values, and the next job in the same container used the new values. A replacement container used the new CPU and priority from its first job.
+
+\textbf{Initial Deployment Scenario.} Both conditions used identical task images, with $\tau_i$ pinned to logical CPU $i+1$ at \texttt{SCHED\_FIFO} priority 50. K3s vanilla ran without the phase hook. The aligned condition used phases of 0.937, 46.018, 48.992, 62.961, 92.152, 98.115, 1.931, and 0\,ms for $\tau_1$ through $\tau_8$, respectively. On the horizontal axes of Fig.~\ref{fig:deployment-spread}, the unnormalized latency spans (maximum minus minimum) under K3s vanilla are 215.9, 257.2, and 104.7\,ms for CEC1, CEC2, and CEC3, respectively. With phase alignment, all three spans are at most 95\,$\mu$s.
+
+\textbf{Self-Healing Scenario.} We terminated Planning ($\tau_7$) after the initial observation window. The kubelet restarted it in the same Pod while the other seven containers kept running. On the vertical axes of Fig.~\ref{fig:deployment-spread}, the unnormalized recovery spans under K3s vanilla are 186.9, 262.9, and 86.4\,ms for CEC1, CEC2, and CEC3, respectively. With phase alignment, all three spans are at most 89\,$\mu$s.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=.99\linewidth]{figures/update-age-bars.pdf}
+\caption{E2E latency of CEC1 and CEC2, normalized by the theoretical E2E latency with v1 images and all phases set to zero, as in Fig.~\ref{fig:deployment-spread}. Before is the initial deployment with v1 images and v1 phases. Recalculated uses the revised phases for the v2 timing inputs. Frozen keeps the v1 phases on the same v2 containers. Bars give the medians of 50 trials, and whiskers span the observed minima and maxima.}
+\label{fig:update-latency}
+\end{figure}
+
+\textbf{Update Scenario.} We replaced only Perception Fusion and Prediction with v2 images. Their measurement-based execution budgets rose from 13.969 to 27.622\,ms and from 9.779 to 19.291\,ms, respectively, with their periods unchanged. The revised phases were 25.827 and 82.640\,ms for these tasks and 0.772, 22.853, and 53.449\,ms for 2D Perception, 3D Perception, and Tracking, whose images were unchanged. Figure~\ref{fig:update-latency} compares Frozen and Recalculated on the same v2 containers. Median E2E latencies for CEC1 and CEC2 fell from 415.716 and 385.641\,ms under Frozen to 238.897 and 208.826\,ms under Recalculated, reducing the additional latency incurred by retaining the v1 phases.
+
+\section{Conclusion}
+Conclusion, conclusion, conclusion, conclusion.
+
+\section*{Acknowledgments}
+OpenAI Codex assisted with manuscript drafting.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,49 @@
+% (정리/갱신: 2026-12-15 14:11:33 KST)
+\begin{tikzpicture}[framework diagram]
+\path[use as bounding box] (0,0) rectangle (86,-54);
+\draw[scope frame,fill=black!2] (0,0) rectangle (32,-54);
+\draw[scope frame,fill=black!2] (37,0) rectangle (86,-54);
+\node[scope heading] at (0,0) {Control plane};
+\node[scope heading] at (37,0) {Worker node};
+
+\node[component,minimum width=24mm] (api) at (16,-10) {API Server};
+\node[component,minimum width=12mm] (scheduler) at (10,-21) {Scheduler};
+\node[component,minimum width=9mm] (etcd) at (23.5,-21) {etcd};
+\node[component,minimum width=24mm] (manager) at (16,-30)
+  {Controller Manager};
+\node[cpkube component,minimum width=24mm] (cr) at (16,-39) {\texttt{CECKube} CR};
+\node[cpkube component,minimum width=24mm] (controller) at (16,-48)
+  {CEC-Kube controller};
+\coordinate (apiBus) at (2,-10);
+\draw[api access] (api.west) -- (apiBus) -- (2,-48);
+\foreach \n in {scheduler,manager,cr,controller}
+  \draw[api access] (\n.west) -- (apiBus |- \n.west);
+\draw[api access] (23.5,-12.75) -- (etcd.north);
+
+\node[component,minimum width=13mm] (kubelet) at (48,-10) {kubelet};
+\node[component,minimum width=16mm] (runtime) at (73,-10) {containerd};
+\node[cpkube component,minimum width=15mm] (phase) at (48,-23) {Phase daemon};
+\node[cpkube component,minimum width=21mm] (nri) at (73,-23)
+  {NRI plugin\\Boundary server};
+\node[cpkube component,minimum width=18mm] (oci) at (73,-34) {Host OCI hook};
+\draw[<->,api access] (api.east) -- (kubelet.west);
+\draw[api access] (34.5,-10) |- (phase.west);
+\draw[api access] (34.5,-17) -- (58,-17) |- (nri.west);
+\draw[->] (kubelet.east) -- node[message]{CRI} (runtime.west);
+\draw[<->] (runtime.south) -- node[message,right]{NRI} (nri.north);
+\draw[->] (runtime.east) -- (84.5,-10) |- (oci.east);
+
+\draw[scope frame,fill=white] (39,-37.8) rectangle (84,-53);
+\node[scope heading] at (39,-37.8) {Pod};
+\draw[scope frame] (41,-42) rectangle (82,-51.8);
+\node[scope heading,font=\fontsize{6.2}{7.2}\selectfont\bfseries]
+  at (41,-42) {Container};
+\node[cpkube component] (hook) at (55,-48.2) {Release hook};
+\node[component,minimum width=12mm] (task) at (73,-48.2) {Task $\tau_i$};
+\draw[<->] ([xshift=-4mm]phase.south) -- (44,-29.5)
+  -| ([xshift=-3mm]hook.north);
+\draw[<->] ([xshift=-7mm]nri.south) -- (66,-29.5)
+  -| ([xshift=3mm]hook.north);
+\draw[->] (oci.south) -- (task.north);
+\draw[->] (task.west) -- (hook.east);
+\end{tikzpicture}

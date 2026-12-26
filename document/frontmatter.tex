@@ -1,0 +1,31 @@
+% 정리/갱신: 2026-12-26 19:18:08 KST
+\pagenumbering{gobble}
+\hypersetup{pageanchor=false}
+\thispagestyle{empty}
+
+{\centering\bfseries\fontsize{\HandoverCoverSize}{22bp}\selectfont\HandoverTitle\par}
+\bigskip
+
+\begin{itemize}
+  \item \textbf{가장 최근까지 논문으로 작성되었던 시스템}
+  \begin{itemize}
+    \item \texttt{CECKube} CRD로 논리 CPU 코어, FIFO 우선순위, phase를 선언하면
+      해당 값을 실행 중에 동적으로 적용한다.
+    \item[] \HandoverAddress{https://github.com/leejongwon1234/CECKube/tree/main}
+  \end{itemize}
+  \item \textbf{가장 과거에 개발되었던 Phasing 시스템}
+  \begin{itemize}
+    \item 첫 절대 sleep을 지정 phase에 정렬하고 이후에도 그 격자를 유지한다.
+    \item[] \HandoverAddress{https://github.com/leejongwon1234/CECKube/tree/CECKube-before-july}
+  \end{itemize}
+  \item \textbf{최근까지 개발되었던 가장 큰 규모의 시스템}
+  \begin{itemize}
+    \item \texttt{RealtimeTaskChain} CRD로 period, WCET, deadline을 선언하면
+      논리 CPU 코어, FIFO 우선순위, phase를 계산해 배치하고,
+      \texttt{task-phases} ConfigMap을 통해 실행 중 phase를 갱신한다.
+    \item[] \HandoverAddress{https://github.com/leejongwon1234/CECKube/tree/cec-kube-past-after-july}
+  \end{itemize}
+\end{itemize}
+
+\clearpage
+\hypersetup{pageanchor=true}

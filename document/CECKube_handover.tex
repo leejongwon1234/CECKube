@@ -1,0 +1,712 @@
+% !TEX program = xelatex
+% 정리/갱신: 2026-12-26 20:59:13 KST
+\RequirePackage{fix-cm}
+\documentclass[11pt,oneside]{report}
+\input{format}
+\usepackage{tikz}
+\IfFileExists{ESL/figures/framework-diagram-styles.tex}
+  {\newcommand{\HandoverESLFigures}{ESL/figures}}
+  {\newcommand{\HandoverESLFigures}{../CEC-Kube/figures}}
+\input{\HandoverESLFigures/framework-diagram-styles.tex}
+\colorlet{HandoverCPUOnly}{yellow!16}
+\colorlet{HandoverCPUWithGPU}{green!24!white}
+\tikzset{
+  workload task/.style={draw,rounded corners=1pt,minimum height=5.8mm,align=center,inner sep=2pt},
+  cpu task/.style={workload task,fill=HandoverCPUOnly},
+  cpu gpu task/.style={workload task,fill=HandoverCPUWithGPU}
+}
+
+\newcommand{\HandoverTitle}{CECKube 인수인계}
+\hypersetup{pdftitle={\HandoverTitle}}
+
+% 첫 번째 인수에 설명을, 두 번째 인수에 서지 정보를 적는다.
+% 같은 설명에 참고문헌이 여러 편이면 두 번째 인수에서 추가 항목을 \item으로 구분한다.
+\newcommand{\HandoverReferenceItem}[2]{%
+  \item \begin{samepage}
+    #1\par\nopagebreak
+    \begin{itemize}
+      \fontsize{8bp}{\HandoverBodyLeading}\selectfont
+      \item #2
+    \end{itemize}
+  \end{samepage}}
+
+\begin{document}
+\input{frontmatter}
+
+\pagenumbering{roman}
+\begingroup
+  \titlespacing*{\chapter}{0pt}{-19.02pt}{18pt}
+  \tableofcontents
+\endgroup
+
+\clearpage
+\pagenumbering{arabic}
+\chapter{배경 및 관련 연구}
+\section{핵심 배경 또는 스토리라인을 위한 내용 정리}
+\begin{itemize}
+  \HandoverReferenceItem{%
+    CEC는 센서 입력에서 구동기 출력으로 이어지는 데이터 경로의 end-to-end (E2E)
+    latency 요구 상한을 충족하도록 설계되어야 한다. 이를 위해 설계자는 목표
+    하드웨어와 소프트웨어 플랫폼에서 구한 태스크별 최악 실행시간(WCET)과 통신
+    지연을 바탕으로 태스크 수준의 제약(period, phase, deadline)과 scheduling
+    parameter(예: CPU 코어 배치, 고정 우선순위 정책에서의 우선순위)를 설계한다.
+  }{%
+    R. Gerber, S. Hong, and M. Saksena,
+    ``Guaranteeing real-time requirements with resource-based calibration of periodic processes,''
+    \emph{IEEE Trans. Softw. Eng.}, vol. 21, no. 7, pp. 579--592,
+    Jul. 1995, doi: \HandoverAddress{10.1109/32.392979}.
+    \item M. Ryu, S. Hong, and M. Saksena,
+    ``Streamlining real-time controller design: From performance specifications to end-to-end timing constraints,''
+    in \emph{Proc. 3rd IEEE Real-Time Technol. Appl. Symp. (RTAS)},
+    Montreal, QC, Canada, Jun. 1997, pp. 91--99,
+    doi: \HandoverAddress{10.1109/RTTAS.1997.601347}.
+    \item R. Gerber, D.-I. Kang, S. Hong, and M. Saksena,
+    ``End-to-end design of real-time systems,''
+    in \emph{Formal Methods for Real-Time Computing},
+    C. Heitmeyer and D. Mandrioli, Eds. Wiley, 1996, ch. 10, pp. 237--265.}
+
+  \HandoverReferenceItem{%
+    종단 간 지연(end-to-end latency)은 CEC의 시간적 동작을 나타내는 지표이며,
+    대표적으로 최대 반응 시간(maximum reaction time, MRT)과 최대 데이터 나이
+    (maximum data age, MDA)를 고려한다. MRT는 외부 이벤트를 처리하는 데 걸리는
+    최대 시간이며, MDA는 구동에 사용되는 데이터의 최대 나이이다.
+    이 MRT와 MDA는 동등한 값임이 증명되었다.
+  }{%
+    M. Günzel, H. Teper, K.-H. Chen, G. von der Brüggen, and J.-J. Chen,
+    ``On the equivalence of maximum reaction time and maximum data age for cause-effect chains,''
+    in \emph{Proc. 35th Euromicro Conf. Real-Time Syst. (ECRTS)}, ser. LIPIcs, vol. 262.}
+\end{itemize}
+
+\section{관련 연구}
+\subsection{CEC에 대한 이해}
+\begin{itemize}
+  \HandoverReferenceItem{CEC에 대한 전반적인 내용을 담고 있는 Tutorial, 반드시 읽었으면 좋겠음.}{%
+    M. Günzel, H. Teper, G. von der Brüggen, and J.-J. Chen,
+    ``End-to-end latency of cause-effect chains: A tutorial,''
+    \emph{ACM Trans. Embedded Comput. Syst.}, vol. 24, no. 1,
+    Jan. 2025, Art. no. 22.}
+
+  \HandoverReferenceItem{Communication paradigm에 따라 E2E latency를 비교한 논문으로, Communication paradigm과 E2E latency를 이해하는 데 도움이 되는 논문.
+  }{%
+    Y. Tang, X. Jiang, N. Guan, D. Ji, X. Luo, and W. Yi,
+    ``Comparing communication paradigms in cause-effect chains,''
+    \emph{IEEE Trans. Comput.}, vol. 72, no. 1, pp. 82--96, Jan. 2023.}
+
+  \HandoverReferenceItem{Phasing을 통해 LET 하에서의 E2E latency를 최소화하는 논문으로, LET paradigm과 Phasing을 이해하는 데에 도움이 되는 논문. 모든 수식 분석까지는 아니더라도 그림과 설명을 통해서 LET paradigm과 Phasing을 이해하는 데 도움이 됨.
+  }{%
+    M. Günzel and M. Becker,
+    ``Optimal task phasing for end-to-end latency in harmonic and semi-harmonic automotive systems,''
+    in \emph{Proc. IEEE 31st Real-Time Embedded Technol. Appl. Symp. (RTAS)},
+    May 2025, pp. 164--176.}
+
+  \HandoverReferenceItem{E2E latency의 정의를 돕는 논문으로, MRT와 MDA의 동등성을 증명한 논문, Tutorial 논문과 함께 읽으면 좋다.
+  }{%
+    M. Günzel, H. Teper, K.-H. Chen, G. von der Brüggen, and J.-J. Chen,
+    ``On the equivalence of maximum reaction time and maximum data age for cause-effect chains,''
+    in \emph{Proc. 35th Euromicro Conf. Real-Time Syst. (ECRTS)}, ser. LIPIcs, vol. 262.}
+
+  \HandoverReferenceItem{zeroLET라는 개념을 도입한 논문으로, LET의 확장 개념과 Phasing을 이해하는 데 도움이 됨.
+  }{%
+    S. Wang, E. Bini, Q. Deng, and M. Maggio,
+    ``The zeroLET task model and its application to offset design space exploration,''
+    \emph{IEEE Trans. Comput.-Aided Design Integr. Circuits Syst.},
+    2026, to be published, doi: \HandoverAddress{10.1109/TCAD.2026.3725519}.}
+
+  \HandoverReferenceItem{18년도에 처음 등장한 Phasing으로 E2E latency를 줄이는 논문.
+  }{%
+    J. Martinez, I. Sañudo, and M. Bertogna,
+    ``Analytical characterization of end-to-end communication delays with logical execution time,''
+    \emph{IEEE Trans. Comput.-Aided Design Integr. Circuits Syst.},
+    vol. 37, no. 11, pp. 2244--2254, Nov. 2018.}
+
+  \HandoverReferenceItem{priority, core, phase를 offline에서 MILP를 활용하여 계산하는 논문. 현행 CECKube 개발 시스템에서, priority, core, phase에 대한 설계가 끝난 상태로 배포된다는 설명에 대한 근거가 될 수 있는 논문.
+  }{%
+    J. Schlatow, M. Möstl, S. Tobuschat, T. Ishigooka, and R. Ernst,
+    ``Data-age analysis and optimisation for cause-effect chains in automotive control systems,''
+    in \emph{Proc. IEEE 13th Int. Symp. Ind. Embedded Syst. (SIES)},
+    Jun. 2018, pp. 1--9.}
+
+  \HandoverReferenceItem{김세화 교수님과 제가 앞서 작성한 논문으로, LET paradigm과 phasing을 이해하는 데 도움이 되는 그림을 포함함.
+
+  }{%
+    J. Lee, N. Lee, S. Kim, and S. Hong,
+    ``Accelerated Optimal Task Phasing for LET-Based Cause--Effect Chains,''
+    submitted to \emph{IEEE Trans. Comput.-Aided Design Integr. Circuits Syst.}, Nov. 2026.
+    [Online]. Available: \HandoverAddress{https://pass.hufs.ac.kr/papers/LET-phasing.htm}}
+\end{itemize}
+
+\subsection{CEC 벤치마크 관련 문서}
+\begin{itemize}
+  \HandoverReferenceItem{실제 자동차 산업의 CEC 벤치마크와 생성기를 공개한 자료.}{%
+    S. S. Craciunas, M. Becker, and P. Pop,
+    ``Automotive cause-effect chains in the wild: A real-world industrial benchmark and generator,''
+    Zenodo, ver. 2.0, Oct. 2026, presented at the 15th Int. Real-Time Syst.
+    Open Problems Seminar (RTSOPS). [Online]. Available:
+    \HandoverAddress{https://doi.org/10.5281/zenodo.23336031}}
+
+  \HandoverReferenceItem{공개 자동차 벤치마크를 소개한 WATERS 2015 발표 자료.}{%
+    S. Kramer, D. Ziegenbein, and A. Hamann,
+    ``Real world automotive benchmarks for free,''
+    presented at the 6th Int. Workshop Anal. Tools Methodologies
+    Embedded Real-Time Syst. (WATERS), Lund, Sweden, Jul. 7, 2015.}
+
+  \HandoverReferenceItem{CECKube 평가에 사용한 ADAS 워크로드의 출처인 RTSS 2021 산업 챌린지 문서.}{%
+    PerceptIn, ``RTSS 2021 Industry Challenge,'' 2021.
+    [Online]. Available:
+    \HandoverAddress{https://2021.rtss.org/wp-content/uploads/2021/06/RTSS2021-Industry-Challenge-v2.pdf}}
+
+  \HandoverReferenceItem{WATERS 2019 산업 챌린지의 문제와 평가 조건을 설명한 문서.}{%
+    A. Hamann, D. Dasari, F. Wurst, I. Sañudo, N. Capodieci, P. Burgio, and M. Bertogna,
+    ``WATERS industrial challenge 2019,''
+    presented at the 10th Int. Workshop Anal. Tools Methodologies
+    Embedded Real-Time Syst. (WATERS), Stuttgart, Germany, Jul. 9, 2019.
+    [Online]. Available:
+    \HandoverAddress{https://www.ecrts.org/forum/download/WATERS_Industrial_Challenge_2019.pdf}}
+
+  \HandoverReferenceItem{결정성과 낮은 지연을 함께 고려한 LET 모델 최적화 연구로, autonomous robot benchmark의 DAG 구조와 task parameters를 공개하고 있음.}{%
+    S. Wang, D. Li, A. H. Sifat, S.-Y. Huang, X. Deng, C. Jung, R. Williams, and H. Zeng,
+    ``Optimizing logical execution time model for both determinism and low latency,''
+    in \emph{Proc. IEEE 30th Real-Time Embedded Technol. Appl. Symp. (RTAS)},
+    May 2024, pp. 135--148.}
+\end{itemize}
+
+\subsection{Orchestration 연구}
+
+\subsubsection*{Kubernetes 활용}
+\begin{itemize}
+  \HandoverReferenceItem{%
+    \textbf{RT-Kube.} 자율 이동 로봇의 혼합 중요도 워크로드를 배치하기 위해
+    Kubernetes를 확장한다. CRD로 실시간 요구사항을 선언하고, 실행 중
+    데드라인 위반을 감지하면 낮은 우선순위의 태스크를 다른 노드로 옮겨
+    실시간 태스크에 필요한 자원을 확보한다.
+  }{%
+    F. Lumpp, F. Fummi, H. D. Patel, and N. Bombieri,
+    ``Enabling Kubernetes orchestration of mixed-criticality software for autonomous mobile robots,''
+    \emph{IEEE Trans. Robot.}, vol. 40, pp. 540--553, 2024,
+    doi: \HandoverAddress{10.1109/TRO.2023.3334642}.}
+
+  \HandoverReferenceItem{%
+    \textbf{MCKube.} 김세화 교수님 연구로, 연성 실시간 혼합 중요도
+    워크로드를 위해 Kubernetes의 배치·모니터링과 Linux 커널의 CPU
+    스케줄링을 연동한다. 컨테이너의 CPU 대역폭을 제어하고 과부하 시 중요도가 높은 태스크를 보호한다.
+  }{%
+    W. Choi, H. Lee, J. Kim, and S. Kim,
+    ``MCKube: a holistic mixed-criticality orchestration system in Kubernetes,''
+    \emph{J. Syst. Archit.}, vol. 178, Art. no. 103904, Sep. 2026,
+    doi: \HandoverAddress{10.1016/j.sysarc.2026.103904}.}
+\end{itemize}
+
+\subsubsection*{Kubernetes 비활용}
+\begin{itemize}
+  \HandoverReferenceItem{%
+    \textbf{QNX 기반 엣지 오케스트레이션.} 설계 시 분산 태스크의
+    시간 제약을 분석하고, 실행 중 스레드 실행시간을 관측해 처리 모드를 조정하거나 워크로드를 재배치한다.
+  }{%
+    D. Casini, P. Pazzaglia, and M. Becker,
+    ``Managing real-time constraints through monitoring and analysis-driven edge orchestration,''
+    \emph{J. Syst. Archit.}, vol. 163, Art. no. 103403, Jun. 2025,
+    doi: \HandoverAddress{10.1016/j.sysarc.2025.103403}.}
+
+  \HandoverReferenceItem{%
+    \textbf{계층형 실시간 컨테이너 자원 관리.} 오프라인에서 컨테이너의 초기 배치와 CPU 자원 할당을 결정하고, 실행 중 부하나 간섭이 변하면 계층형 제어를 통해 CPU 할당량을 조정한다.
+  }{%
+    V. Struhář, S. S. Craciunas, M. Ashjaei, M. Behnam, and A. V. Papadopoulos,
+    ``Hierarchical resource orchestration framework for real-time containers,''
+    \emph{ACM Trans. Embedded Comput. Syst.}, vol. 23, no. 1, Art. no. 4, Jan. 2024,
+    doi: \HandoverAddress{10.1145/3592856}.}
+\end{itemize}
+
+\chapter{Workload 개발}
+태스크 간 통신은 공유 메모리를 이용하는 암묵적 통신 모델(implicit communication
+model)을 따른다. 각 태스크는 잡이 시작될 때 공유 메모리에 게시된 최신 입력을
+읽고 자신의 계산에 사용한다. 출력이 있는 태스크는 계산이 끝나면 결과를 공유
+메모리에 게시한다. 소비 태스크는 자신의 실행 주기에 맞춰 입력을 읽는다.
+구체적인 구현은 개발 저장소를 참고한다.
+
+CPU만 사용하는 태스크는 정해진 시간이 지날 때까지 바쁜 대기(busy waiting)를 하는 대신, 목표 사이클 수를 기준으로 보정한 고정량의 연산을 수행한다. 잡의 실제 경과 시간을 측정하면 CPU 스케줄링, 선점, 운영체제 간섭이 실행에 미친 영향도 관측값에 반영된다. CPU와 GPU를 함께 사용하는 태스크는 전처리, GPU 함수, 후처리의 세 단계로 구성한다. 전처리와 후처리는 CPU에서 실행하며, GPU 함수는 GPU에서 실행되는 것으로 가정한다. 벤치마크 구현에서는 계산된 GPU 실행 시간만큼 태스크를 재워(sleep) GPU 단계의 지연을 모사한다. 후에 그려질 그림들에서, CPU만 사용하는 태스크는 노란색으로, CPU와 GPU를 함께 사용하는 태스크는 초록색으로 표시한다.
+WCET를 충분히 보수적으로 설정하지 않으면 실측 종단 간 지연(E2E latency)이 급증할 수 있으므로, 실제 실험 하드웨어에서 여러 측정 방식으로 WCET를 엄밀히 재확인해야 한다.
+
+\par\addvspace{7pt}
+\noindent\textbf{범례}\quad
+\begin{tikzpicture}[baseline=(cpu.base)]
+  \node[cpu task] (cpu) {CPU 전용};
+  \node[cpu gpu task] at (18mm,0) {CPU + GPU};
+\end{tikzpicture}\par
+
+\section{RTSS 2021 Industry Challenge}
+\subsection{요약}
+RTSS 2021 워크로드는 8개의 CPU 전용 태스크로 구성되도록 구현했다. 이 시스템의 CEC는
+총 3개이며, 각각 2D Perception, 3D Perception, Localization에서 시작해
+Control에서 끝난다(그림~\ref{fig:rtss-workload}).
+
+\addvspace{8pt}
+\noindent\begin{minipage}{\linewidth}
+  \centering
+  \begin{tikzpicture}[x=10mm,y=7.5mm,>=stealth,
+    task/.style={cpu task,minimum width=30mm}]
+    \node[task] (perception2d) at (0,4) {2D Perception};
+    \node[task] (perception3d) at (-4.3,3) {3D Perception};
+    \node[task] (fusion) at (0,3) {Perception Fusion};
+    \node[task] (tracking) at (0,2) {Tracking};
+    \node[task] (prediction) at (0,1) {Prediction};
+    \node[task] (localization) at (-4.3,0) {Localization};
+    \node[task] (planning) at (0,0) {Planning};
+    \node[task] (control) at (4.3,0) {Control};
+    \path[->] (perception2d) edge (fusion)
+      (perception3d) edge (fusion)
+      (fusion) edge (tracking)
+      (tracking) edge (prediction)
+      (prediction) edge (planning)
+      (localization) edge (planning)
+      (planning) edge (control);
+  \end{tikzpicture}
+  \captionof{figure}{RTSS 2021 워크로드의 태스크 간 데이터 흐름}
+  \label{fig:rtss-workload}
+\end{minipage}\par
+
+\addvspace{10pt}
+\noindent\begin{minipage}{\linewidth}
+  \centering
+  \captionof{table}{Neoverse에서 실행 중인 RTSS 2021 태스크 설정}
+  \label{tab:rtss-workload}
+  \begin{tabular}{@{}llrrr@{}}
+    \toprule
+    태스크 & 유형 & 주기 (ms) & CPU 소모 cycles & GPU 소모 cycles \\
+    \midrule
+    2D Perception     & CPU 전용 &  33 &  1,735,699 & --- \\
+    3D Perception     & CPU 전용 & 100 &  5,715,931 & --- \\
+    Perception Fusion & CPU 전용 & 100 & 28,699,991 & --- \\
+    Tracking          & CPU 전용 & 100 & 60,733,476 & --- \\
+    Prediction        & CPU 전용 & 100 & 19,957,484 & --- \\
+    Planning          & CPU 전용 & 100 & 79,219,155 & --- \\
+    Control           & CPU 전용 &  10 &  3,338,201 & --- \\
+    Localization      & CPU 전용 & 100 &  7,618,012 & --- \\
+    \bottomrule
+  \end{tabular}
+\end{minipage}\par
+
+% 그림과 표는 요약 쪽에 두고 참고 경로부터 다음 쪽에 배치한다.
+\newpage
+\begin{samepage}
+\subsection{참고 경로}
+\begin{itemize}
+  \fontsize{8bp}{\HandoverBodyLeading}\selectfont
+  \item PerceptIn, ``RTSS 2021 Industry Challenge,'' 2021.
+    [Online]. Available:\newline
+    \HandoverAddress{https://2021.rtss.org/wp-content/uploads/2021/06/RTSS2021-Industry-Challenge-v2.pdf}
+  \item M. Günzel, M. Becker, and D. Casini,
+    ``Shape-aware analysis of end-to-end latency under LET,''
+    in \emph{Proc. IEEE 32nd Real-Time Embedded Technol. Appl. Symp. (RTAS)},
+    May 2026, pp. 82--95.
+  \item CECKube의 \texttt{main} 브랜치,
+    \href{https://github.com/leejongwon1234/CECKube/tree/main/workloads/rtss/tasks}{\texttt{workloads/rtss/tasks}}.
+\end{itemize}
+\end{samepage}
+
+\subsection{주의 사항 및 참고 내용}
+태스크 주기는 RTSS 2021 Industry Challenge 공식 문서에서 가져왔다.
+표~\ref{tab:rtss-workload}의 소모 사이클은 제2절의 WATERS Industrial
+Challenge 2019 자료에 제시된 이용률(utilization) 등을 바탕으로 합성했다.
+사이클 값과 산정 과정은 CECKube 저장소의
+\href{https://github.com/leejongwon1234/CECKube/tree/main}{\texttt{main}} 브랜치에 있는
+「Workloads와 정리 PPT 및 설정 과정」 폴더에서 확인할 수 있다.
+공식 문서에 태스크별 CPU·GPU 사용을 구분할 근거가 없어 8개 태스크를
+모두 CPU 전용으로 구현했다. 사이클은 고정 연산량을 정하는 입력이다. PMU 실측 사이클 수와 검증된 WCET 상한은 별개다.
+
+\section{WATERS Industrial Challenge 2019}
+\subsection{요약}
+WATERS 2019 워크로드는 CPU 전용 태스크 5개와 CPU·GPU 혼합 태스크 4개로
+구성된다. CEC는 총 5개이며 Lidar Grabber, CANbus Polling, SFM,
+Lane Detection, Detection에서 각각 시작해 DASM에서 끝난다
+(그림~\ref{fig:waters-workload}).
+
+\addvspace{8pt}
+\noindent\begin{minipage}{\linewidth}
+  \centering
+  \begin{tikzpicture}[x=1mm,y=1mm,>=stealth,every node/.style={minimum width=25mm}]
+    \node[cpu task] (canbus) at (31,22) {CANbus Polling};
+    \node[cpu gpu task] (sfm) at (62,22) {SFM};
+    \node[cpu gpu task] (lane) at (93,22) {Lane Detection};
+    \node[cpu gpu task] (detection) at (124,22) {Detection};
+    \node[cpu task] (lidar) at (0,0) {Lidar Grabber};
+    \node[cpu gpu task] (localization) at (31,0) {Localization};
+    \node[cpu task] (ekf) at (62,0) {EKF};
+    \node[cpu task] (planner) at (93,0) {Planner};
+    \node[cpu task] (dasm) at (124,0) {DASM};
+    \path[->] (lidar) edge (localization)
+      (canbus) edge (localization)
+      (localization) edge (ekf)
+      (ekf) edge (planner)
+      (planner) edge (dasm);
+    \draw[->] (sfm.south) -- (62,10) -- (86,10) -- (planner.north -| 86,0);
+    \draw[->] (lane.south) -- (planner.north);
+    \draw[->] (detection.south) -- (124,10) -- (100,10) -- (planner.north -| 100,0);
+  \end{tikzpicture}
+  \captionof{figure}{WATERS 2019 워크로드의 태스크 간 데이터 흐름}
+  \label{fig:waters-workload}
+\end{minipage}\par
+
+\addvspace{10pt}
+\noindent\begin{minipage}{\linewidth}
+  \centering
+  \captionof{table}{WATERS 2019 워크로드의 AADP 태스크 설정}
+  \label{tab:waters-workload}
+  \begin{tabular}{@{}llrrr@{}}
+    \toprule
+    태스크 & 유형 & 주기 (ms) & CPU 소모 cycles & GPU 소모 cycles \\
+    \midrule
+    Lidar Grabber   & CPU 전용  &  33 & 12,258,053 & --- \\
+    CANbus Polling  & CPU 전용  &  10 &    538,134 & --- \\
+    EKF             & CPU 전용  &  15 &  4,271,178 & --- \\
+    Planner         & CPU 전용  &  15 & 11,882,873 & --- \\
+    DASM            & CPU 전용  &   5 &  1,669,101 & --- \\
+    Localization    & CPU + GPU & 400 & 15,828,999 & 8,086,957 \\
+    SFM             & CPU + GPU &  33 &  7,092,222 &   515,218 \\
+    Lane Detection  & CPU + GPU &  66 &  7,387,856 & 1,782,609 \\
+    Detection       & CPU + GPU & 200 &  4,226,211 & 7,565,218 \\
+    \bottomrule
+  \end{tabular}
+\end{minipage}\par
+
+\subsection{참고 경로}
+\begin{itemize}
+  \fontsize{8bp}{\HandoverBodyLeading}\selectfont
+  \item A. Hamann, D. Dasari, F. Wurst, I. Sañudo, N. Capodieci, P. Burgio, and M. Bertogna,
+    ``WATERS industrial challenge 2019,''
+    presented at the 10th Int. Workshop Anal. Tools Methodologies Embedded Real-Time Syst.
+    (WATERS), Stuttgart, Germany, Jul. 9, 2019. [Online]. Available:\newline
+    \HandoverAddress{https://www.ecrts.org/forum/download/WATERS_Industrial_Challenge_2019.pdf}
+  \item CECKube의 \texttt{cec-kube-past-after-july} 브랜치,
+    \href{https://github.com/leejongwon1234/CECKube/tree/cec-kube-past-after-july/benchmark/config/benchmarks/waters2019/tasks}{\texttt{benchmark/config/benchmarks/waters2019/tasks}}.
+\end{itemize}
+
+\subsection{주의 사항 및 참고 내용}
+표~\ref{tab:waters-workload}의 사이클은 WATERS 2019의 AMALTHEA 모델에 정의된
+NVIDIA Jetson TX2 기준의 \texttt{Ticks} 상한을 실험 장비에 맞게 보정한 값이다.
+보정 기록에서는 CPU를 Arm Neoverse N1(2.2\,GHz), GPU를 NVIDIA RTX A4500
+Embedded(1.215\,GHz)로 두었다. GPU 실행시간에는 TX2 모델과의 이론 FP32
+처리량 비율(약 18.63배)을 적용한 뒤 목표 GPU의 클록으로 사이클을 환산했다.
+
+원본 사이클을 확인하려면 \href{https://www.ecrts.org/forum/download/file.php?id=117}{ECRTS 포럼의 모델 압축 파일}에서
+\texttt{WATERS-2019\_FMTV-Model.amxmi}를 받아
+\href{https://eclipse.dev/app4mc/help/latest/index.html}{Eclipse APP4MC}의 AMALTHEA 편집기나 XML에서
+각 실행 단위(runnable)의 \texttt{Ticks}와 처리 장치별 상한(\texttt{upperBound})을 확인한다.
+혼합 태스크의 CPU 열은 전처리와 후처리 사이클의 합이다. GPU 열은
+\texttt{main\_function}의 모델 입력으로, 그 실행시간만큼
+\texttt{sleep}하여 지연을 재현한다. 대시(---)는 GPU 단계가 없음을 뜻한다.
+
+위 참고 경로의 WATERS 구현은 외부 YAML을 읽는 공통 \texttt{TaskRunner}를
+사용하므로, 현행 RTSS 2021과 동일한 조건에서 시스템을 평가하려면 WATERS의
+태스크 연결과 CPU·GPU 작업량을 유지하면서 공통 실행 코드를 포함하는 태스크별
+C 이미지 구조로 이식하고, 배포·공유 메모리·계측 방식을 맞춰야 한다.
+
+\section{Autonomous Robot Benchmark}
+\subsection{요약}
+Autonomous Robot Benchmark는 CPU 전용 태스크 3개와 CPU·GPU 혼합 태스크 2개로
+구성된다. CEC는 총 3개다. Depth Estimation은 MPC로 직접 연결되고,
+SLAM과 Task Allocation은 각각 Path Planning을 거쳐 MPC에 도달한다
+(그림~\ref{fig:robot-workload}).
+
+\addvspace{8pt}
+\noindent\begin{minipage}{\linewidth}
+  \centering
+  \begin{tikzpicture}[x=1mm,y=1mm,>=stealth,every node/.style={minimum width=33mm}]
+    \node[cpu gpu task] (depth) at (0,12) {Depth Estimation};
+    \node[cpu task] (slam) at (0,0) {SLAM};
+    \node[cpu task] (allocation) at (0,-12) {Task Allocation};
+    \node[cpu gpu task] (path) at (42,0) {Path Planning};
+    \node[cpu task] (mpc) at (87,0) {Model Predictive\\Control (MPC)};
+    \path[->] (slam) edge (path) (path) edge (mpc);
+    \draw[->] (allocation.east) -| (path.south);
+    \draw[->] (depth.east) -| (mpc.north);
+  \end{tikzpicture}
+  \captionof{figure}{Autonomous Robot Benchmark의 태스크 간 데이터 흐름}
+  \label{fig:robot-workload}
+\end{minipage}\par
+
+\addvspace{10pt}
+\noindent\begin{minipage}{\linewidth}
+  \centering
+  \captionof{table}{Autonomous Robot Benchmark의 AADP 태스크 설정}
+  \label{tab:robot-workload}
+  \begin{tabular}{@{}llrrr@{}}
+    \toprule
+    태스크 & 유형 & 주기 (ms) & CPU 소모 cycles & GPU 소모 cycles \\
+    \midrule
+    Depth Estimation & CPU + GPU &    500 &     15,828,999 &  47,478,261 \\
+    Task Allocation  & CPU 전용  & 10,000 & 19,266,500,000 & --- \\
+    SLAM             & CPU 전용  &  1,000 &    963,325,000 & --- \\
+    Path Planning    & CPU + GPU &  2,000 &     15,828,999 & 141,010,435 \\
+    MPC              & CPU 전용  &     40 &     71,286,050 & --- \\
+    \bottomrule
+  \end{tabular}
+\end{minipage}\par
+
+\subsection{참고 경로}
+\begin{itemize}
+  \fontsize{8bp}{\HandoverBodyLeading}\selectfont
+  \item S. Wang, D. Li, A. H. Sifat, S.-Y. Huang, X. Deng, C. Jung, R. Williams, and H. Zeng,
+    ``Optimizing logical execution time model for both determinism and low latency,''
+    in \emph{Proc. IEEE 30th Real-Time Embedded Technol. Appl. Symp. (RTAS)},
+    May 2024, pp. 135--148.
+  \item A. H. Sifat, X. Deng, B. Bharmal, S. Wang, S. Huang, J. Huang, C. Jung, H. Zeng, and R. Williams,
+    ``A safety-performance metric enabling computational awareness in autonomous robots,''
+    \emph{IEEE Robot. Autom. Lett.}, vol. 8, no. 9, pp. 5727--5734, Sep. 2023,
+    doi: \HandoverAddress{10.1109/LRA.2023.3300251}.
+  \item CECKube의 \texttt{cec-kube-past-after-july} 브랜치,
+    \href{https://github.com/leejongwon1234/CECKube/tree/cec-kube-past-after-july/benchmark/config/benchmarks/autonomous-robot/tasks}{\texttt{benchmark/config/benchmarks/autonomous-robot/tasks}}.
+\end{itemize}
+
+\subsection{주의 사항 및 참고 내용}
+표~\ref{tab:robot-workload}의 소모 사이클은 Wang 등의 RTAS 2024 논문
+표 IV에 제시된 NVIDIA Jetson AGX Xavier의 실행시간을 기준으로 역산한
+AADP 설정값이다. CPU 전용 태스크에는 Xavier와 실험 장비의 Neoverse N1
+사이의 성능 차이와 N1 클록 주파수를 적용했다. GPU 단계에는 Xavier와
+RTX A4500 Embedded 간의 성능 차이와 목표 GPU의 모델 주파수를 적용했다.
+Depth Estimation과 Path Planning의 CPU 값은 WATERS Localization을
+기준으로 별도 산정한 전처리와 후처리 사이클의 합이다.
+
+위 참고 경로의 로봇 워크로드도 외부 YAML과 공통 \texttt{TaskRunner}를
+사용하므로, 현행 RTSS 2021과 동일한 조건에서 시스템을 평가하려면 로봇 태스크의
+연결과 GPU 지연 모사를 유지하면서 공통 실행 코드를 포함하는 태스크별
+C 이미지 구조로 이식하고, 배포·공유 메모리·계측 방식을 맞춰야 한다.
+
+\chapter{개발 시스템}
+\section{가장 최근까지 논문으로 작성되었던 시스템}
+CEC-Kube는 Kubernetes의 \texttt{CECKube} 사용자 정의 리소스에 설계자가
+선언한 phase, 논리 CPU, \texttt{SCHED\_FIFO} 우선순위를 고정 주기로 동작하는
+호환 태스크에 적용한다. 이 절은 국문 \texttt{CEC-Kube\_ESL\_KO.tex}와
+2026년 12월 16일 보존 원고 \texttt{CEC-Kube\_ESL\_v1\_12.16.pdf}의
+시스템 모델, 문제 정의, 구현 설명 순서를 따른다. 배포 및 확인 절차는
+\href{https://github.com/leejongwon1234/CECKube/tree/main}{CECKube 저장소의 \texttt{main}}을 기준으로 한다.
+
+\subsection{시스템 모델과 문제 정의}
+\subsubsection*{워크로드 모델}
+단일 멀티코어 Linux 노드에서 원인--결과 체인(CEC)을 이루는 주기 태스크
+$\tau_i$를 실행한다. 태스크의 실행 설정은 $(\phi_i,T_i,\pi_i,p_i)$로
+나타낸다. $\phi_i$는 phase, $T_i$는 주기, $\pi_i$는 노드 내 논리 CPU
+번호, $p_i$는 Linux \texttt{SCHED\_FIFO} 우선순위다.
+각 태스크는 하나 이상의 CEC에 속하며, 태스크 간 데이터 의존성과 배치·우선순위에
+따른 스케줄 가능성은 배포 전에 확정하고 검토한다. 변경된 CPU나 우선순위도
+그 설정에서의 간섭 관계를 고려한 오프라인 검토가 필요하다.
+
+잡(job)은 주기 태스크의 개별 실행 인스턴스다. 암묵적 통신 모델에서
+잡은 실행 초기에 입력 채널의 최신 샘플을 읽고, 계산을 마치면 출력 채널에
+결과를 게시한다. 의존 관계가 있는 태스크 쌍마다 채널 하나를 두며 채널에는
+producer와 consumer가 하나씩 있다. 채널은 최신 값만 전달하므로
+consumer는 새 출력이 올 때까지 기다리지 않는다.
+
+\subsubsection*{태스크 구현과 초기 phase}
+태스크마다 독립 이미지와 Deployment를 하나씩 두고, 실행 중 replica를
+하나로 유지한다. 각 Pod의 태스크 컨테이너 안에서 관리 대상 주기 스레드
+하나가 실행된다. 태스크는 채널 연결을 마친 뒤 노드의 공통
+\texttt{CLOCK\_MONOTONIC}에서 초기 기준 시각 $a_i$를 읽고 첫 잡을
+시작한다. 이후 직전 릴리스 목표에 $T_i$를 더하고, 동적 링크된
+\texttt{clock\_nanosleep}을 \texttt{CLOCK\_MONOTONIC}과
+\texttt{TIMER\_ABSTIME}으로 호출하여 다음 절대 목표까지 기다린다.
+첫 대기의 원래 목표는 $a_i+T_i$다.
+
+컨테이너 준비와 태스크 초기화에 걸리는 시간이 배포마다 달라지므로
+다음 식으로 정의한 초기 phase도 달라질 수 있다.
+\begin{equation}
+  \phi_i^{\mathrm{init}}
+    = a_i - T_i\left\lfloor\frac{a_i}{T_i}\right\rfloor,
+  \qquad 0\leq\phi_i^{\mathrm{init}}<T_i.
+  \label{eq:handover-initial-phase}
+\end{equation}
+상대 phase가 달라지면 consumer의 READ 시점에 보이는 producer의 샘플도
+달라질 수 있으므로, 같은 태스크와 주기를 배포해도 CEC의 종단 간 지연은
+달라질 수 있다.
+
+\subsubsection*{공유 메모리 채널 구현}
+채널의 경로와 샘플 크기는 워크로드 Deployment에 명시한다.
+예제는 노드의 메모리 기반 파일시스템(tmpfs)을 가리키는 \texttt{hostPath}
+PV와 공통 PVC를 사용한다. 각 Pod의 init container는 파일 잠금으로 동시
+초기화를 직렬화하며, 채널 파일이 없으면 두 샘플 슬롯과 헤더를 만든다.
+기존 파일은 크기, 채널 버전, 샘플 길이, 활성 슬롯 인덱스를 검사해
+재사용한다. 태스크 컨테이너는 \texttt{subPath}로 같은 파일을
+producer 쪽에 읽기·쓰기, consumer 쪽에 읽기 전용으로 마운트한다.
+
+각 태스크는 채널 파일을 \texttt{mmap}으로 매핑한다. Producer는
+비활성 슬롯에 결과를 쓴 뒤 활성 슬롯 인덱스를 원자적으로 바꾼다.
+Consumer는 READ 시점에 활성 슬롯을 선택해 샘플을 복사한다. 이 방식의
+샘플 일관성은 producer가 같은 슬롯을 재사용하기 전에 consumer가 복사를
+끝낸다는 가정에 의존한다. 채널 파일을 준비한 뒤에는 상대 Pod의 기동이나
+첫 출력을 기다리며 태스크의 릴리스를 막지 않는다. 초기 샘플의 유효성은
+워크로드 코드가 다룬다.
+
+\subsubsection*{문제 정의}
+사전에 통신 채널을 구성한 태스크 집합과 이미지에 고정된 주기 $T_i$가
+주어질 때, CEC 설계자가 스케줄 가능성과 종단 간 지연 요구를 고려해
+선택한 $(\phi_i,\pi_i,p_i)$를 각 태스크의 기동과 실행 중에 적용한다.
+실행 중에는 동일 이미지와 Pod를 유지하면서 잡 경계에서 설정을 적용하고,
+다음 READ 진입 전에 CPU·우선순위가 커널에 반영되었는지 확인할 수 있어야
+한다. 이 실행 설정 경로의 입력은 설계가 끝난 값이다. 분석과 설정 선정은
+오프라인에서 수행하며, 주기나 마감시한 변경, 노드 이동, 전환 중 CEC
+지연 상한은 별도의 설계·검증 범위다.
+
+\subsection{CEC-Kube 아키텍처}
+제어면은 \texttt{CECKube} 사용자 정의 리소스(CR)를 대상 Deployment에
+연결한다. 워커 노드의 NRI 플러그인과 호스트 OCI 훅은 컨테이너를 시작할 때
+실행 설정을 준비한다. 실행 중에는 Phase daemon이 phase 목표를 제공하고,
+NRI 플러그인 안의 Boundary server가 CPU·우선순위 변경을 적용한다.
+태스크 프로세스에 로드된 릴리스 훅이 절대 sleep의 경계에서 두 경로를
+연결한다. 그림~\ref{fig:handover-runtime-architecture}은 기본 Kubernetes
+구성요소와 CEC-Kube 구성요소의 관계를 보여준다.
+
+\begin{figure}[!htbp]
+  \centering
+  \resizebox{.74\linewidth}{!}{\input{\HandoverESLFigures/section3-architecture.tex}}
+  \caption{CEC-Kube의 제어면과 워커 노드 구성. 파란색은 CEC-Kube 구성요소이며, 릴리스 훅은 노드의 두 서버와 로컬 소켓으로 통신한다.}
+  \label{fig:handover-runtime-architecture}
+\end{figure}
+
+\subsection{CECKube CR과 Deployment 바인딩}
+공개 API는 \texttt{scheduling.cecoperator.io/v1}의 \texttt{CECKube}이며
+기본 예제 namespace는 \texttt{cec}다. 아래 예시는 12월 16일 원고의
+Tracking 설정이다. 저장소의 초기 배포 예제에서 Tracking의
+\texttt{phaseUs}는 0이다. \texttt{phaseUs}와 \texttt{periodUs}의
+단위는 마이크로초다. $T_i$는 1\,ms의 양의 정수배이며 이미지의 고정 주기와
+일치해야 한다. phase는 $0\le\phi_i<T_i$ 범위에 있고, FIFO 우선순위는
+1--99 범위에 있다. CPU 번호는 대상 노드에서 해당 태스크에 허용된 논리
+CPU를 지정한다.
+
+\begin{samepage}
+\begin{verbatim}
+apiVersion: scheduling.cecoperator.io/v1
+kind: CECKube
+metadata:
+  name: tracking
+  namespace: cec
+spec:
+  deploymentName: tracking
+  timing:
+    phaseUs: 15000
+    periodUs: 100000
+  runtime:
+    nodeName: ava
+    cpuID: 5
+    fifoPriority: 50
+\end{verbatim}
+\end{samepage}
+
+컨트롤러는 같은 namespace의 \texttt{spec.deploymentName}을 찾는다.
+Deployment는 상위 소유 객체가 없고, \texttt{Recreate} 전략과 최대
+하나의 replica를 사용해야 한다. Deployment의
+\texttt{scheduling.cecoperator.io/realtime-task} 어노테이션과 대상
+컨테이너 이름은 CR 이름과 일치해야 하며, Pod 템플릿의
+\texttt{kubernetes.io/hostname} selector는 \texttt{runtime.nodeName}을
+가리켜야 한다. 컨트롤러는 검사를 통과한 템플릿에 CR UID를 포함한 실행 식별
+label과 대상 컨테이너 어노테이션을 붙인다. 워커는 이 메타데이터로 컨테이너와
+CR을 연결한다. phase·CPU·FIFO 수치는 CR에만 두므로 세 필드만 고치면 Pod
+템플릿이 바뀌지 않는다.
+
+\texttt{DeploymentReconciled}는 Deployment 연결 여부를 나타낸다.
+\texttt{ExecutionReady}는 연결된 Pod가 Ready인지 나타낸다.
+실제 런타임 설정은 컨테이너 식별자, 커널의 CPU affinity·스케줄링 정책·우선순위,
+태스크의 릴리스 시각을 별도로 대조해 확인한다.
+
+\subsection{논리 CPU와 FIFO 우선순위 적용}
+\textbf{NRI 플러그인과 호스트 OCI 훅.}
+컨테이너 생성 시 NRI(Node Resource Interface) 플러그인은 Pod에 부여된
+실행 식별자로 API에서 현재 CR을 읽는다. NRI 조정에는 단일 논리 CPU의
+cpuset, OCI \texttt{createRuntime} 훅, 릴리스 훅을 위한
+\texttt{LD\_PRELOAD}와 읽기 전용 마운트가 포함된다. 호스트 OCI 훅은
+OCI 상태의 컨테이너 ID와 호스트 PID를 이용해 첫 \texttt{exec} 전에
+컨테이너의 초기 프로세스에 \texttt{SCHED\_FIFO}를 설정하고 커널에서
+정책과 우선순위를 다시 읽어 확인한다. RTSS 예제 실행 파일은
+\texttt{RTTC\_PERIOD\_US}와 이미지 내부의 고정 주기가 일치하는지 시작
+시 검사한다.
+
+\textbf{Boundary server.}
+NRI 플러그인은 컨테이너 ID, 호스트 PID, 프로세스 시작 시각으로 관리
+대상을 등록하고, 감시한 CR의 CPU·FIFO 쌍을 해당 인스턴스의 공유 메모리에
+게시한다. 릴리스 훅은 게시된 설정과 이미 적용을 확인한 설정이 다를 때만
+Boundary server에 요청한다. 서버는 로컬 소켓의 접속 PID와 프로세스 시작
+시각을 확인해 대상 인스턴스를 식별한다. 같은 CR 스냅샷의 두 값을 기준으로
+필요한 cpuset과 스케줄링 속성을 적용하고, 커널 affinity와 FIFO 정책·우선순위를
+검증한 뒤 확인 결과와 변경 여부를 반환한다.
+
+\subsection{Phase 목표 계산과 릴리스 훅}
+\textbf{Phase daemon.}
+Daemon은 대상 노드의 CR에 명시된 $(\phi_i,T_i)$를 실행 식별자별로
+보관하고 변경을 공유 제어 파일의 세대로 알린다. 저장소에 남아 있는 자동
+phasing 컨트롤러의 계산 입력은 phase가 비어 있는 리소스이며, 이 절의
+바인딩 경로는 phase를 명시하도록 요구한다. 소켓 요청을 처리하는
+시점의 \texttt{CLOCK\_MONOTONIC} 값을 $t_{\mathrm{now}}$라 하면,
+태스크에 반환하는 공칭 릴리스 목표는 다음과 같다.
+\begin{equation}
+  t_i^\star = \phi_i + T_i\left(
+    \left\lfloor\frac{t_{\mathrm{now}}-\phi_i}{T_i}\right\rfloor+1
+  \right).
+  \label{eq:handover-phase-target}
+\end{equation}
+이 식은 현재 시각보다 뒤에 있는 첫 phase 격자점을 선택하므로
+$t_i^\star\bmod T_i=\phi_i$다. 이 값은 절대 sleep의 공칭 목표이며,
+실제 잡 시작에는 깨어난 뒤 CPU를 배정받을 때까지의 지연이 포함될 수 있다.
+
+\textbf{릴리스 훅.}
+훅은 관리 대상 초기 프로세스의 주기 간 절대 sleep 호출에 개입한다.
+최초 phase 정렬, 새 phase 세대 감지, 또는 CPU·FIFO의 실제 변경을 확인했을
+때 daemon에 새 목표를 요청한다. 원래 목표가 $r_i$이면 첫 재정렬에는
+$t_i^\star$를 사용하고, 대기가 성공한 뒤 오프셋 $t_i^\star-r_i$를
+저장한다. 다음 재정렬까지 주기 $T_i$ 간격의 원래 목표에 같은 오프셋을
+더한다. 따라서 호출은 매 주기의 경계에서 후킹되지만, 변경 없는 정상상태에는
+매 주기마다 서버에 재정렬을 요청하지 않는다. Phase 조회가 실패하거나
+유효한 항목이 없으면 기존 오프셋을 유지하며, 정렬 전에는 태스크의 원래
+목표를 사용한다.
+
+\subsection{기동 및 실행 중 갱신 절차}
+\begin{figure}[!htbp]
+  \centering
+  \resizebox{.74\linewidth}{!}{\input{\HandoverESLFigures/section3-sequence.tex}}
+  \caption{최초·교체 기동과 실행 중 변경의 순서. 릴리스 훅은 절대 sleep 전과 깨어난 뒤 다음 READ 전에 대기 중인 CPU·FIFO 변경을 확인한다.}
+  \label{fig:handover-runtime-sequence}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{최초 바인딩.} Deployment를 replica 0으로 적용하고 CR을
+    제출한다. 바인딩 상태인 \texttt{DeploymentReconciled}가 참이 되면
+    replica를 1로 올린다. 이미 시작된 Deployment를 처음 바인딩하면
+    Pod 템플릿 변경으로 Pod가 교체될 수 있다. 정상 기동에서 CPU·FIFO는 첫
+    잡부터 적용되고, 첫 관리 대상 sleep에서 phase 정렬에 성공하면 두 번째
+    잡부터 지정한 공칭 격자를 따른다.
+  \item \textbf{실행 중 감지.} 같은 CR의 phase·CPU·FIFO를 수정하면 CPU·FIFO
+    감시 경로와 phase 감시 경로가 각각 변경을 게시한다. 릴리스 훅은 이전
+    잡이 끝나고 절대 sleep에 들어가기 전과, 대기에서 깨어나 CPU를 배정받은 뒤
+    다음 READ 전에 CPU·FIFO의 대기 변경을 검사한다
+    (그림~\ref{fig:handover-runtime-sequence}). 변경 없는 경계는 공유 메모리에서
+    설정을 비교하며 정상 릴리스를 진행한다.
+  \item \textbf{변경 적용.} 절대 sleep 중 CPU·FIFO 변경이 도착해 각 값이
+    실제로 바뀌면, 다음 READ를 열기 전에 새 phase 격자점에 다시 정렬한다.
+    Phase만 바뀐 경우에는 다음 관리 대상 sleep에서 새 목표를 요청한다.
+    두 경로의 채택 시점은 같은 CR 변경에서도 서로 다른 잡 경계가 될 수 있다.
+    CPU·FIFO 변경의 적용을 확인하지 못하면 훅이 다음 READ 전에 컨테이너의
+    초기 프로세스를 종료한다.
+\end{enumerate}
+
+\subsection{배포 경로와 적용 확인}
+현재 예제는 NRI를 활성화한 K3s 노드를 사용한다.
+\texttt{phase-system/config/default}에 CRD와 컨트롤러가 있으며,
+\texttt{deployment/rtss}에는 노드의 저장소, NRI 권한과 DaemonSet, Phase
+daemon 설정이 있다. \texttt{prewired/workloads.yaml}은 공유 메모리를
+연결한 워크로드 Deployment, \texttt{prewired/execution-settings.yaml}은
+태스크별 CR이다. 설치한 CRD가 Established이고 컨트롤러와 노드 구성요소가
+준비되었는지 확인한 뒤 워크로드를 바인딩한다. 이미지 빌드와 적용 명령은
+\href{https://github.com/leejongwon1234/CECKube/tree/main#실행-방법}{저장소 README의 실행 방법}을 따른다.
+
+실행 중 변경을 확인할 때는 변경 전후의 Pod UID와 컨테이너 ID를 기록하고,
+호스트 PID에 대해 \texttt{taskset -pc PID}와 \texttt{chrt -p PID}로
+실제 코어와 정책·우선순위를 비교한다. Phase는 연속 잡의 관측 시작 시각을
+$T_i$로 나눈 나머지를 통해 확인한다. 공칭 목표와 실측 시작 시각의 차이는
+릴리스 오차로 해석하며, 단일 태스크의 적용 성공을 CEC 전체의 동시 적용이나
+전환 중 종단 간 지연 보장으로 해석하지 않는다.
+
+\input{historical-systems.tex}
+
+\chapter*{참고문헌}
+\addcontentsline{toc}{chapter}{참고문헌}
+% 참고문헌을 추가할 때 이 두 줄 대신 \bibliographystyle 및
+% \bibliography를 사용하거나 이 제목 아래에 목록을 작성한다.
+
+\end{document}

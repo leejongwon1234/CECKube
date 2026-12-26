@@ -1,0 +1,15 @@
+# (Updated: 2026-12-15 13:34:27 KST)
+apiVersion: scheduling.cecoperator.io/v1
+kind: CECKube
+metadata:
+  name: tracking
+  namespace: cec
+spec:
+  deploymentName: tracking
+  timing:
+    phaseUs: 15000
+    periodUs: 100000
+  runtime:
+    nodeName: ava
+    cpuID: 5
+    fifoPriority: 50

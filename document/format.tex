@@ -1,0 +1,104 @@
+% 정리/갱신: 2026-12-26 20:59:13 KST
+% 조판 설정. 원본 SNU_Korean_Master_Thesis의 본문 판형과 구조에 맞춘다.
+\usepackage[paperwidth=190mm,paperheight=260mm,
+  left=15mm,right=15mm,top=10mm,bottom=7.5mm,
+  includeheadfoot,headheight=0mm,headsep=7.5mm,footskip=7.5mm]{geometry}
+\usepackage[hangul]{kotex}
+\usepackage{fontspec}
+\usepackage{setspace,indentfirst,titlesec,caption,graphicx,booktabs,amsmath}
+\usepackage[hidelinks,linktoc=none,unicode,pdfencoding=auto]{hyperref}
+\newcommand{\HandoverAddress}[1]{{\normalfont
+  \XeTeXinterchartokenstate=0\relax\detokenize{#1}}}
+
+% 영문 자간 LetterSpace는 em의 1/100, 한글 자간 InterHangul은 TeX 길이다.
+\newcommand{\HandoverLatinFont}{Times New Roman}
+\newcommand{\HandoverHangulFont}{Malgun Gothic}
+\newcommand{\HandoverLatinTracking}{0}
+\newcommand{\HandoverHangulTracking}{0em}
+\newif\ifHandoverUseThesisFont
+\HandoverUseThesisFonttrue % 시스템 한글 글꼴 사용 시 false로 바꾼다.
+
+\IfFontExistsTF{\HandoverLatinFont}{%
+  \setmainfont[LetterSpace=\HandoverLatinTracking]{\HandoverLatinFont}%
+}{%
+  \setmainfont[LetterSpace=\HandoverLatinTracking]{TeX Gyre Termes}%
+}
+\newcommand{\HandoverSetSystemHangulFont}{%
+  \IfFontExistsTF{\HandoverHangulFont}{%
+    \setmainhangulfont[InterHangul=\HandoverHangulTracking]{\HandoverHangulFont}%
+  }{%
+    \setmainhangulfont[InterHangul=\HandoverHangulTracking]{Noto Serif CJK KR}%
+  }%
+}
+\ifHandoverUseThesisFont
+  \IfFileExists{../SNU_Korean_Master_Thesis/fonts/H2MJSM-unicode.ttf}{%
+    \setmainhangulfont[
+      Path=../SNU_Korean_Master_Thesis/fonts/,
+      InterHangul=\HandoverHangulTracking,AutoFakeBold=2,
+      ItalicFont=H2MJSM-unicode.ttf]{H2MJSM-unicode.ttf}%
+  }{\HandoverSetSystemHangulFont}%
+\else
+  \HandoverSetSystemHangulFont
+\fi
+
+% 표지 제목과 장·절·항 제목은 본문과 다른 크기를 사용한다.
+\newcommand{\HandoverCoverSize}{18bp}
+\newcommand{\HandoverHeadingSize}{12bp}
+\newcommand{\HandoverBodySize}{9bp}
+\newlength{\HandoverBodyLeading}
+\setlength{\HandoverBodyLeading}{5mm}
+\newlength{\HandoverParagraphSkip}
+\setlength{\HandoverParagraphSkip}{0pt}
+\newcommand{\HandoverIndent}{1em}
+\setstretch{1}
+\let\HandoverOriginalNormalSize\normalsize
+\renewcommand{\normalsize}{\HandoverOriginalNormalSize
+  \fontsize{\HandoverBodySize}{\HandoverBodyLeading}\selectfont}
+\normalsize
+\renewcommand{\footnotesize}{\normalsize}
+\setlength{\parindent}{\HandoverIndent}
+\setlength{\parskip}{\HandoverParagraphSkip}
+\raggedbottom
+
+\newcommand{\HandoverHeadingFont}{%
+  \bfseries\fontsize{\HandoverHeadingSize}{\HandoverBodyLeading}\selectfont}
+\titleformat{\chapter}[hang]
+  {\centering\HandoverHeadingFont}
+  {제\ \thechapter\ 장}{1em}{}
+\titlespacing*{\chapter}{0pt}{-19.02pt}{24pt}
+\titleformat{\section}{\HandoverHeadingFont}
+  {제\ \arabic{section}\ 절}{1em}{}
+\titlespacing*{\section}{0pt}{18pt}{10pt}
+\titleformat{\subsection}{\HandoverHeadingFont}
+  {\thesubsection}{0.7em}{}
+\renewcommand{\contentsname}{목\hspace{1.5em}차}
+\renewcommand{\tablename}{표}
+\renewcommand{\figurename}{그림}
+\renewcommand{\bibname}{참고문헌}
+\renewcommand{\thetable}{\thechapter-\arabic{table}}
+\renewcommand{\thefigure}{\thechapter-\arabic{figure}}
+\DeclareCaptionFont{handovercaption}{\normalsize}
+\captionsetup{font=handovercaption,labelfont=bf,labelsep=space}
+
+\makeatletter
+\newcommand*\ps@handoverplain{%
+  \let\@oddhead\@empty\let\@evenhead\@empty
+  \def\@oddfoot{\hfil\normalfont\normalsize-\ \thepage\ -\hfil}%
+  \let\@evenfoot\@oddfoot}
+\let\ps@plain\ps@handoverplain
+\renewcommand*\l@chapter[2]{%
+  \ifnum\c@tocdepth>\m@ne
+    \addpenalty{-\@highpenalty}\vskip 6pt
+    \begingroup\normalsize\bfseries
+      \def\numberline##1{\hb@xt@5.5em{제\ ##1\ 장\hfil}}%
+      \@dottedtocline{0}{0pt}{5.5em}{#1}{#2}%
+    \endgroup
+  \fi}
+\def\HandoverSectionNumber#1.#2\@nil{제\ #2\ 절}
+\renewcommand*\l@section[2]{%
+  \begingroup\normalsize
+    \def\numberline##1{\hb@xt@5em{\HandoverSectionNumber##1\@nil\hfil}}%
+    \@dottedtocline{1}{1.5em}{5em}{#1}{#2}%
+  \endgroup}
+\makeatother
+\pagestyle{plain}

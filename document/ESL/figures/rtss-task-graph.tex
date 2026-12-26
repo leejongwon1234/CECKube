@@ -1,0 +1,24 @@
+% (정리/갱신: 2026-12-16 18:22:39 KST)
+\begin{tikzpicture}[x=1mm,y=1mm,>=stealth,line width=.45pt,
+  task/.style={draw,minimum width=19.6mm,minimum height=6.8mm,inner sep=.8pt,
+    align=center,font=\fontsize{7}{7.8}\selectfont},
+  chain/.style={above=.9mm,font=\fontsize{7}{7.8}\selectfont\bfseries,inner sep=.3pt}]
+\node[task] (t1) at (0,0) {2D\\Perception~$\tau_1$};
+\node[task] (t3) at (23,0) {Perception\\Fusion~$\tau_3$};
+\node[task] (t4) at (45,0) {Tracking~$\tau_4$};
+\node[task] (t5) at (67,0) {Prediction~$\tau_5$};
+\node[task] (t2) at (0,-12) {3D\\Perception~$\tau_2$};
+\node[task] (t6) at (23,-12) {Localization~$\tau_6$};
+\node[task] (t7) at (45,-12) {Planning~$\tau_7$};
+\node[task] (t8) at (67,-12) {Control~$\tau_8$};
+\node[chain] at (t1.north) {CEC1};
+\node[chain] at (t2.north) {CEC2};
+\node[chain] at (t6.north) {CEC3};
+\draw[->] ([yshift=2mm]t1.east) -- ([yshift=2mm]t3.west);
+\draw[->] (t2.east) -- (11.5,-12) |- ([yshift=-2mm]t3.west);
+\draw[->] (t3) -- (t4);
+\draw[->] (t4) -- (t5);
+\draw[->] (t5.south) -- (67,-6) -| (t7.north);
+\draw[->] (t6) -- (t7);
+\draw[->] (t7) -- (t8);
+\end{tikzpicture}
