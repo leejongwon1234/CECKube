@@ -1,4 +1,10 @@
-# TaskRunner (WATERS2019 C++ Runtime)
+# 2026년 7월 이전 CEC-Kube · 기동 phase 정렬
+
+(정리/갱신: 2026-12-26 18:16:00 KST)
+
+이 브랜치는 2026-03-04의 `b9efef4`를 기준으로, NRI가 주입한 훅으로 태스크의 시작 또는 첫 절대 sleep을 미리 정한 릴리스 phase에 맞추는 구현을 보존한다. OCI와 `LD_PRELOAD`의 적용 지점, ConfigMap 변경이 새 기동에 미치는 영향, 별도 정적 환경변수 경로는 [과거 phase 정렬 안내](PHASE_ALIGNMENT_KO.md)에 정리했다.
+
+## 원본 TaskRunner 문서
 
 WATERS 2019 체인 워크로드를 **주기 기반(real-time) C++ task**로 실행하기 위한 런타임입니다.  
 이 문서는 `phase-system`(K8s/컨트롤 플레인) 설명은 제외하고, **현재 `src/` 코드 기준 task chain 구성/실행 방법**에 집중합니다.
