@@ -2,9 +2,9 @@
 
 CEC-Kube는 Kubernetes의 `CECKube` CRD로 태스크의 릴리스 phase, 논리 CPU 코어, `SCHED_FIFO` 우선순위를 선언하고, 그 값에 맞춰 실행 중인 태스크의 설정을 동적으로 적용하는 시스템이다.
 
-(정리/갱신: 2026-12-26 17:16:25 KST)
+(정리/갱신: 2026-12-26 17:18:00 KST)
 
-이 저장소의 `main`은 현행 CECKube 실행 설정 재구성을 담는다. 과거 자율 배치와 ConfigMap 기반 동적 phasing의 소스 및 실행 문서는 `cec-kube-pastall` 브랜치에 있다. [과거 버전 README](https://github.com/leejongwon1234/kube-phase-align/tree/cec-kube-pastall)
+이 저장소는 CECKube 인수인계용이다. `main`은 현행 실행 설정 재구성을 담는다. 과거 자율 배치와 ConfigMap 기반 동적 phasing의 소스 및 실행 문서는 `cec-kube-pastall` 브랜치에 있다. [과거 버전 README](https://github.com/leejongwon1234/CECKube/tree/cec-kube-pastall)
 
 공개 API는 `scheduling.cecoperator.io/v1`의 `CECKube`이며 예제 namespace는 `cec`다. 태스크의 period는 이미지에 고정되어 있다. `timing.periodUs`는 이미지를 구동하는 주기를 바꾸지 않으며 phase 적용 시 일치 여부를 확인하는 데 사용한다. 예제의 태스크 간 데이터 연결은 Deployment의 공유 메모리 마운트로 설정한다. 연결 상대가 없어도 태스크의 릴리스는 진행된다.
 
