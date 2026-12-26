@@ -1,0 +1,30 @@
+task:
+  name: "depth-estimation"
+  type: "SOURCE"
+  period_ms: 500
+  chainId: [1]
+
+communication:
+  method: "SHM"
+  outputs:
+    # Total buffer size, including the 36-byte TaskHeader and chain metadata.
+    size: 256
+
+runtime:
+  execution_phases:
+    # AADP Neoverse N1 + RTX A4500 Embedded workload targets.
+    - name: "preprocessing"
+      type: "CPU"
+      ticks:
+        - arch: "aadp"
+          ticks: 8021900
+    - name: "depth_inference"
+      type: "GPU"
+      ticks:
+        - arch: "aadp"
+          ticks: 47478261
+    - name: "postprocessing"
+      type: "CPU"
+      ticks:
+        - arch: "aadp"
+          ticks: 7807099

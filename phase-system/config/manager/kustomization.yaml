@@ -1,0 +1,3 @@
+resources:
+- manager.yaml
+- placement_extender_service.yaml

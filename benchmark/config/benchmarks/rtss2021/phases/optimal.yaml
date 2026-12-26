@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: task-phases
+  namespace: rtacc
+  labels:
+    benchmark: rtss2021
+    phase-preset: optimal
+data:
+  # Final optimal phases supplied on 2026-08-21 (microseconds).
+  2d-perception.phase: "9168"
+  3d-perception.phase: "9320"
+  localization.phase: "59551"
+  perception-fusion.phase: "12243"
+  tracking.phase: "25701"
+  prediction.phase: "53895"
+  planning.phase: "63326"
+  control.phase: "0"
+
+  # Periods are expressed in milliseconds.
+  2d-perception.period: "33"
+  3d-perception.period: "100"
+  localization.period: "100"
+  perception-fusion.period: "100"
+  tracking.period: "100"
+  prediction.period: "100"
+  planning.period: "100"
+  control.period: "10"

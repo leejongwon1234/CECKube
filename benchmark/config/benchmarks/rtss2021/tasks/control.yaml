@@ -1,0 +1,17 @@
+task:
+  name: "control"
+  period_ms: 10
+
+communication:
+  method: "SHM"
+  inputs:
+    - source_task: "planning"
+      size: 256
+
+runtime:
+  execution_phases:
+    - name: "complete"
+      type: "CPU"
+      ticks:
+        - arch: "aadp"
+          ticks: 3338201

@@ -1,0 +1,40 @@
+apiVersion: scheduling.rtacc.io/v1alpha1
+kind: RealtimeTaskChain
+metadata:
+  name: autonomous-robot
+  namespace: rtacc
+spec:
+  schedulerPolicy: fifo
+  updateStrategy: Recreate
+  runtime:
+    envConfigMap: global-env
+    configPVC: rtacc-config-pvc
+    sharedMemoryPVC: rtacc-shm-pvc
+  tasks:
+  - name: depth-estimation
+    image: rtacc-task-env-affinity:v1
+    command: [/bin/bash, /app/config/rt-entrypoint.sh]
+    args: [/app/config/benchmarks/autonomous-robot/tasks/depth-estimation.yaml]
+    timing: {periodUs: 500000, wcetUs: 47169, deadlineUs: 500000}
+  - name: slam
+    image: rtacc-task-env-affinity:v1
+    command: [/bin/bash, /app/config/rt-entrypoint.sh]
+    args: [/app/config/benchmarks/autonomous-robot/tasks/slam.yaml]
+    timing: {periodUs: 1000000, wcetUs: 442844, deadlineUs: 1000000}
+  - name: tsp
+    image: rtacc-task-env-affinity:v1
+    command: [/bin/bash, /app/config/rt-entrypoint.sh]
+    args: [/app/config/benchmarks/autonomous-robot/tasks/tsp.yaml]
+    timing: {periodUs: 10000000, wcetUs: 8850824, deadlineUs: 10000000}
+  - name: path-planning
+    image: rtacc-task-env-affinity:v1
+    command: [/bin/bash, /app/config/rt-entrypoint.sh]
+    args: [/app/config/benchmarks/autonomous-robot/tasks/path-planning.yaml]
+    timing: {periodUs: 2000000, wcetUs: 124915, deadlineUs: 2000000}
+    predecessors: [slam, tsp]
+  - name: mpc
+    image: rtacc-task-env-affinity:v1
+    command: [/bin/bash, /app/config/rt-entrypoint.sh]
+    args: [/app/config/benchmarks/autonomous-robot/tasks/mpc.yaml]
+    timing: {periodUs: 40000, wcetUs: 32805, deadlineUs: 40000}
+    predecessors: [depth-estimation, path-planning]

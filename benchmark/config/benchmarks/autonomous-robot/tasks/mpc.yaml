@@ -1,0 +1,22 @@
+task:
+  name: "mpc"
+  type: "SINK"
+  period_ms: 40
+  chainId: [1, 2, 3]
+
+communication:
+  method: "SHM"
+  inputs:
+    - source_task: "depth-estimation"
+      size: 256
+    - source_task: "path-planning"
+      size: 256
+
+runtime:
+  execution_phases:
+    # AADP Neoverse N1 workload target (Control task).
+    - name: "mpc"
+      type: "CPU"
+      ticks:
+        - arch: "aadp"
+          ticks: 71286050

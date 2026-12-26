@@ -1,0 +1,6 @@
+## Append samples of your project ##
+resources:
+- scheduling_v1alpha1_autonomous_robot.yaml
+- scheduling_v1alpha1_waters2019.yaml
+- scheduling_v1alpha1_rtss2021.yaml
+# +kubebuilder:scaffold:manifestskustomizesamples

@@ -1,0 +1,16 @@
+task:
+  name: "localization"
+  period_ms: 100
+
+communication:
+  method: "SHM"
+  outputs:
+    size: 256
+
+runtime:
+  execution_phases:
+    - name: "complete"
+      type: "CPU"
+      ticks:
+        - arch: "aadp"
+          ticks: 7618012

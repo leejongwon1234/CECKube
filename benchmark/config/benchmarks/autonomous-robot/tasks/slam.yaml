@@ -1,0 +1,19 @@
+task:
+  name: "slam"
+  type: "SOURCE"
+  period_ms: 1000
+  chainId: [2]
+
+communication:
+  method: "SHM"
+  outputs:
+    size: 256
+
+runtime:
+  execution_phases:
+    # AADP Neoverse N1 workload target supplied for the Autonomous Robot benchmark.
+    - name: "slam"
+      type: "CPU"
+      ticks:
+        - arch: "aadp"
+          ticks: 963325000

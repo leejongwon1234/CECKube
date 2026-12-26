@@ -1,0 +1,19 @@
+task:
+  name: "tsp"
+  type: "SOURCE"
+  period_ms: 10000
+  chainId: [3]
+
+communication:
+  method: "SHM"
+  outputs:
+    size: 256
+
+runtime:
+  execution_phases:
+    # AADP Neoverse N1 workload target (Task Allocation task).
+    - name: "tsp"
+      type: "CPU"
+      ticks:
+        - arch: "aadp"
+          ticks: 19266500000

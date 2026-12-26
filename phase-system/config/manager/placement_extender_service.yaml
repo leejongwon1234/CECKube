@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: placement-extender
+  namespace: system
+  labels:
+    control-plane: controller-manager
+    app.kubernetes.io/name: phase-system
+spec:
+  selector:
+    control-plane: controller-manager
+    app.kubernetes.io/name: phase-system
+  ports:
+  - name: http
+    port: 19444
+    targetPort: extender

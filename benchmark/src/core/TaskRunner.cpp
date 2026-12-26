@@ -1,0 +1,296 @@
+#include "core/TaskRunner.h"
+#include "core/TaskFactory.h"
+#include "core/DebugLog.h"
+#include "core/Utils.h"
+#include "communicators/SHMCommunicator.h"
+#include <csignal>
+#include <cstring>
+#include <cstdlib>
+#include <cerrno>
+#include <climits>
+#include <sched.h>
+#include <iostream>
+
+namespace {
+bool readRequiredRuntimeInt(const char* name, int minimum, int maximum, int& value) {
+    const char* text = std::getenv(name);
+    if (!text || !*text) {
+        std::cerr << "Required runtime setting " << name << " is missing" << std::endl;
+        return false;
+    }
+    for (const char* p = text; *p; ++p) {
+        if (*p < '0' || *p > '9') {
+            std::cerr << "Invalid integer runtime setting " << name << std::endl;
+            return false;
+        }
+    }
+    char* end = nullptr;
+    errno = 0;
+    const long parsed = std::strtol(text, &end, 10);
+    if (errno || *end || parsed < minimum || parsed > maximum) {
+        std::cerr << "Runtime setting " << name << " is outside [" << minimum
+                  << "," << maximum << "]" << std::endl;
+        return false;
+    }
+    value = static_cast<int>(parsed);
+    return true;
+}
+}
+
+// Forward declaration: defined in main.cpp
+extern const struct timespec& getMainStartTime();
+
+// Static member initialization
+std::atomic<bool> TaskRunner::signal_received_(false);
+
+TaskRunner::TaskRunner()
+    : running_(false),
+      shutdown_requested_(false),
+      current_cycle_(0) {
+}
+
+TaskRunner::~TaskRunner() {
+    shutdown();
+}
+
+bool TaskRunner::initialize(const std::string& task_config_path) {
+    INFO_LOG("Initializing TaskRunner with config: %s", task_config_path.c_str());
+
+    // 1. Load task configuration (fast operation)
+    if (!task_config_.loadFromFile(task_config_path)) {
+        ERROR_LOG("Failed to load task configuration: %s", task_config_path.c_str());
+        return false;
+    }
+
+    INFO_LOG("Loaded task: %s (type=%s, period=%dms)",
+            task_config_.name.c_str(),
+            task_config_.type_str.c_str(),
+            task_config_.period_ms);
+
+    // 2. Apply environment variable overrides (fast operation)
+    applyEnvironmentOverrides();
+
+    // 3. Validate configuration (fast operation)
+    if (!validateConfiguration()) {
+        ERROR_LOG("Configuration validation failed");
+        return false;
+    }
+
+    // 4. Create and initialize the selected scheduler. Deadline policy
+    // activation is intentionally deferred until its aligned second release.
+    SchedulingConfig sched_config;
+    sched_config.task_name = task_config_.name;
+    sched_config.period_ms = task_config_.period_ms;
+    sched_config.sched_type = Utils::getEnvironmentVariable("SCHED_TYPE", "fifo");
+    if (sched_config.sched_type == "fifo") {
+        if (!readRequiredRuntimeInt("RTACC_CPU_ID", 0, CPU_SETSIZE - 1, sched_config.core_id) ||
+            !readRequiredRuntimeInt("RTACC_FIFO_PRIORITY", 1, 99, sched_config.priority)) {
+            return false;
+        }
+    } else {
+        // Retained, disabled-by-default archival scheduler path.
+        sched_config.priority = Utils::getEnvironmentVariableAsInt("RTACC_FIFO_PRIORITY", 99);
+    }
+    sched_config.initial_phase_ms = getInitialPhase();
+    sched_config.hyper_period_ms = Utils::getEnvironmentVariableAsInt("HYPER_PERIOD_MS", 6600);
+    sched_config.runtime_ratio = task_config_.sched_runtime_ratio;
+
+    scheduler_ = TaskFactory::createScheduler(sched_config);
+    if (!scheduler_) {
+        ERROR_LOG("Failed to create scheduler");
+        return false;
+    }
+
+    // 5. Setup signal handlers (fast operation)
+    setupSignalHandlers();
+
+    INFO_LOG("TaskRunner initialized (deferred init enabled - communicator/logger/workload will be initialized in first job)");
+    return true;
+}
+
+void TaskRunner::run() {
+    INFO_LOG("Starting task execution loop: %s", task_config_.name.c_str());
+    running_ = true;
+    current_cycle_ = 0;
+    bool first_cycle = true;
+
+    // ===== Pre-loop: Create minimal workload for arrival time recording =====
+    // Create workload with minimal initialization (only for calculateArrivalTime)
+    workload_ = TaskFactory::createWorkload(task_config_);
+    if (!workload_) {
+        ERROR_LOG("Failed to create workload");
+        return;
+    }
+
+    // Initialize workload with minimal config (no communicator/logger yet)
+    if (!workload_->initialize(task_config_)) {
+        ERROR_LOG("Failed to initialize workload");
+        return;
+    }
+
+    // First job will occur after this point
+    while (!shutdown_requested_ && !signal_received_) {
+        // Wait for next cycle.
+        // First cycle behavior:
+        // - INITIAL_PHASE_MS < 0: immediate start
+        // - INITIAL_PHASE_MS >= 0: aligned to n*period + phase
+        // From the second cycle, the selected scheduler owns release control:
+        // FIFO uses absolute sleeps; Deadline aligns once, then uses CBS yields.
+        uint64_t arrival_time_us = scheduler_->waitNextCycle();
+        if (arrival_time_us == 0) {
+            WARN_LOG("Scheduler wait failed, exiting");
+            break;
+        }
+
+        current_cycle_++;
+
+        // ===== First cycle: Deferred initialization =====
+        if (first_cycle) {
+            // Log timing from main start to first job
+            Utils::logTimingCheckpoint("main→first job", getMainStartTime());
+
+            INFO_LOG("First job: performing deferred initialization");
+
+            // 1. Create and initialize communicator
+            communicator_ = TaskFactory::createCommunicator(task_config_.communication);
+            if (!communicator_) {
+                ERROR_LOG("Failed to create communicator");
+                break;
+            }
+
+            auto shm_comm = dynamic_cast<SHMCommunicator*>(communicator_.get());
+            if (shm_comm) {
+                shm_comm->setTaskName(task_config_.name);
+            }
+
+            if (!communicator_->initialize(task_config_.communication)) {
+                ERROR_LOG("Failed to initialize communicator");
+                break;
+            }
+
+            // 2. Create logger
+            LoggingConfig log_config;
+            log_config.task_name = task_config_.name;
+            log_config.logger_ip = Utils::getEnvironmentVariable("LOGGER_IP", "127.0.0.1");
+            log_config.logger_port = Utils::getEnvironmentVariableAsInt("LOGGER_PORT", 9999);
+            log_config.log_base_path = Utils::getEnvironmentVariable("LOG_BASE_PATH", "logs/");
+            log_config.enable_async = Utils::getEnvironmentVariableAsInt("ENABLE_ASYNC_LOGGING", 1) != 0;
+
+            logger_ = TaskFactory::createLogger(log_config);
+            if (!logger_) {
+                ERROR_LOG("Failed to create logger");
+                break;
+            }
+
+            // 3. Set communicator and logger to workload
+            workload_->setCommunicator(communicator_);
+            workload_->setLogger(logger_);
+
+            INFO_LOG("Deferred initialization completed successfully");
+            first_cycle = false;
+        }
+        // ===== End of first cycle initialization =====
+
+        try {
+            // 이미 arrival_time_us는 waitNextCycle()에서 actual로 계산된 값
+            workload_->execute(arrival_time_us);
+        } catch (const std::exception& e) {
+            ERROR_LOG("Workload execution failed: %s", e.what());
+            // Continue execution despite error
+        }
+
+        // Check for shutdown request
+        if (shutdown_requested_) {
+            INFO_LOG("Shutdown requested, exiting loop");
+            break;
+        }
+    }
+
+    running_ = false;
+    INFO_LOG("Task execution loop ended after %lu cycles", current_cycle_);
+}
+
+void TaskRunner::requestShutdown() {
+    INFO_LOG("Shutdown requested");
+    shutdown_requested_ = true;
+}
+
+void TaskRunner::shutdown() {
+    if (workload_) {
+        DEBUG_LOG("Shutting down workload");
+        workload_->shutdown();
+    }
+
+    if (communicator_) {
+        DEBUG_LOG("Shutting down communicator");
+        communicator_->shutdown();
+    }
+
+    if (logger_) {
+        DEBUG_LOG("Shutting down logger");
+        logger_->shutdown();
+    }
+
+    running_ = false;
+    DEBUG_LOG("TaskRunner shutdown complete");
+}
+
+void TaskRunner::setupSignalHandlers() {
+    signal(SIGINT, signalHandler);
+    signal(SIGTERM, signalHandler);
+    DEBUG_LOG("Signal handlers installed");
+}
+
+void TaskRunner::signalHandler(int signal) {
+    INFO_LOG("Received signal: %d", signal);
+    signal_received_ = true;
+}
+
+bool TaskRunner::validateConfiguration() {
+    // Check required fields
+    if (task_config_.name.empty()) {
+        ERROR_LOG("Task name is empty");
+        return false;
+    }
+
+    if (task_config_.period_ms <= 0) {
+        ERROR_LOG("Invalid period: %d ms", task_config_.period_ms);
+        return false;
+    }
+
+
+    return true;
+}
+
+void TaskRunner::applyEnvironmentOverrides() {
+    // Override initial_phase_ms from environment
+    const char* phase_env = std::getenv("INITIAL_PHASE_MS");
+    if (phase_env) {
+        task_config_.initial_phase_ms = std::atof(phase_env);
+        DEBUG_LOG("Override initial_phase_ms: %.2f ms", task_config_.initial_phase_ms);
+    }
+
+    // Override hyper_period_ms from environment
+    const char* hyper_env = std::getenv("HYPER_PERIOD_MS");
+    if (hyper_env) {
+        task_config_.hyper_period_ms = std::atoi(hyper_env);
+        DEBUG_LOG("Override hyper_period_ms: %d ms", task_config_.hyper_period_ms);
+    }
+
+    // Override sched_type from environment
+    const char* sched_env = std::getenv("SCHED_TYPE");
+    if (sched_env) {
+        task_config_.sched_type = sched_env;
+        DEBUG_LOG("Override sched_type: %s", task_config_.sched_type.c_str());
+    }
+}
+
+double TaskRunner::getInitialPhase() const {
+    // Priority: environment variable > task config > default (-1.0, immediate start)
+    const char* phase_env = std::getenv("INITIAL_PHASE_MS");
+    if (phase_env) {
+        return std::atof(phase_env);
+    }
+
+    return task_config_.initial_phase_ms;
+}

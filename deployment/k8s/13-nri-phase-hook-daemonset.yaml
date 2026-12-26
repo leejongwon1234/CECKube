@@ -1,0 +1,98 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: nri-phase-hook
+  namespace: rtacc
+  labels:
+    app: nri-phase-hook
+spec:
+  selector:
+    matchLabels:
+      app: nri-phase-hook
+  template:
+    metadata:
+      labels:
+        app: nri-phase-hook
+    spec:
+      hostPID: true
+      hostNetwork: true
+
+      # Init container: Copy hook binaries and libraries to host
+      initContainers:
+      - name: install-hook
+        image: rtacc-nri:env-affinity-v1
+        imagePullPolicy: IfNotPresent
+        command:
+        - sh
+        - -c
+        - |
+          echo "[NRI-PhaseHook] Installing phase hook binaries..."
+          mkdir -p /host/opt/nri/hooks
+
+          # Active interposer plus legacy OCI comparison binary.
+          cp -v /opt/nri/hooks/libphase_hook.so /host/opt/nri/hooks/
+          cp -v /opt/nri/hooks/phase-alignment-hook /host/opt/nri/hooks/
+          chmod 644 /host/opt/nri/hooks/libphase_hook.so
+          chmod 755 /host/opt/nri/hooks/phase-alignment-hook
+
+          echo "[NRI-PhaseHook] Installation complete"
+          echo "  LD_PRELOAD Library: /opt/nri/hooks/libphase_hook.so"
+          echo "  Legacy OCI Comparison Hook: /opt/nri/hooks/phase-alignment-hook"
+          echo ""
+          echo "Note: NRI plugins run inside DaemonSet container, not copied to host"
+        volumeMounts:
+        - name: nri-installation
+          mountPath: /host/opt/nri
+        securityContext:
+          privileged: true
+
+      # Main container: Run NRI Phase Hook Plugin
+      containers:
+      - name: nri-phase-hook
+        image: rtacc-nri:env-affinity-v1
+        imagePullPolicy: IfNotPresent
+        command: ["/opt/nri/plugins/01-nri-phase-hook"]
+
+        # Environment from ConfigMap (mode switching)
+        envFrom:
+        - configMapRef:
+            name: nri-phase-hook-config
+
+        # Additional environment variables
+        env:
+        - name: LD_PRELOAD_PATH
+          value: "/opt/nri/hooks/libphase_hook.so"
+        - name: OCI_HOOK_PATH
+          value: "/opt/nri/hooks/phase-alignment-hook"
+
+        securityContext:
+          privileged: true
+        volumeMounts:
+        # NRI socket directory (K3s default)
+        - name: nri-sock
+          mountPath: /var/run/nri
+
+      # Sidecar container: Run NRI Core Binding Plugin
+      - name: nri-core-binding
+        image: rtacc-nri:env-affinity-v1
+        imagePullPolicy: IfNotPresent
+        command: ["/opt/nri/plugins/02-nri-core-binding"]
+        securityContext:
+          privileged: true
+        volumeMounts:
+        # NRI socket directory (K3s default)
+        - name: nri-sock
+          mountPath: /var/run/nri
+
+      volumes:
+      # Host path for installation
+      - name: nri-installation
+        hostPath:
+          path: /opt/nri
+          type: DirectoryOrCreate
+
+      # NRI socket for containerd communication
+      - name: nri-sock
+        hostPath:
+          path: /var/run/nri
+          type: DirectoryOrCreate

@@ -1,0 +1,13 @@
+apiVersion: kubescheduler.config.k8s.io/v1
+kind: KubeSchedulerConfiguration
+clientConnection:
+  kubeconfig: /data/k3s/server/cred/scheduler.kubeconfig
+extenders:
+- urlPrefix: http://127.0.0.1:19444
+  bindVerb: bind
+  enableHTTPS: false
+  nodeCacheCapable: false
+  ignorable: false
+  managedResources:
+  - name: scheduling.rtacc.io/core
+    ignoredByScheduler: true

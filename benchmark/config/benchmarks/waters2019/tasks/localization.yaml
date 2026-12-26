@@ -1,0 +1,45 @@
+task:
+  name: "localization"
+  type: "MIDDLE"
+  period_ms: 400  # WATERS-based repository period; see docs/benchmark report
+  chainId: [1, 2]
+
+communication:
+  method: "SHM"
+  inputs:
+    - source_task: "lidar-grabber"
+      size: 2048000  # 2MB
+    - source_task: "canbus-polling"
+      size: 1024  # 1KB
+  outputs:
+    size: 3072  # 3KB (x_car, y_car, yaw_car)
+
+runtime:
+  execution_phases:
+    - name: "preprocessing"
+      type: "CPU"
+      ticks:
+        - arch: "aadp"
+          ticks: 8021900
+        - arch: "x86"
+          ticks: 16431488
+        - arch: "agx-orin"
+          ticks: 16431488
+    - name: "main_function"
+      type: "GPU"
+      ticks:
+        - arch: "aadp"
+          ticks: 8086957
+        - arch: "x86"
+          ticks: 186000000
+        - arch: "agx-orin"
+          ticks: 186000000
+    - name: "postprocessing"
+      type: "CPU"
+      ticks:
+        - arch: "aadp"
+          ticks: 7807099
+        - arch: "x86"
+          ticks: 12599994
+        - arch: "agx-orin"
+          ticks: 12599994

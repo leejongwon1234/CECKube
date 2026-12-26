@@ -1,0 +1,31 @@
+task:
+  name: "planner"
+  type: "MIDDLE"
+  period_ms: 15
+  chainId: [1, 2, 3, 4, 5]  # Multiple chains converge
+
+communication:
+  method: "SHM"
+  inputs:
+    - source_task: "ekf"
+      size: 5120  # Chain 1
+    - source_task: "sfm"
+      size: 24576  # Chain 3
+    - source_task: "lane"
+      size: 256  # Chain 4
+    - source_task: "detection"
+      size: 768000  # Chain 5
+  outputs:
+    size: 2048  # 2KB (speed_objective, steer_objective)
+
+runtime:
+  execution_phases:
+    - name: "complete"
+      type: "CPU"
+      ticks:
+        - arch: "aadp"
+          ticks: 11882873
+        - arch: "x86"
+          ticks: 24873529
+        - arch: "agx-orin"
+          ticks: 24873529

@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: task-phases
+  namespace: rtacc
+  labels:
+    benchmark: rtss2021
+    phase-preset: zero-phase
+data:
+  # Phases are expressed in microseconds.
+  2d-perception.phase: "0"
+  3d-perception.phase: "0"
+  localization.phase: "0"
+  perception-fusion.phase: "0"
+  tracking.phase: "0"
+  prediction.phase: "0"
+  planning.phase: "0"
+  control.phase: "0"
+
+  # Periods are expressed in milliseconds.
+  2d-perception.period: "33"
+  3d-perception.period: "100"
+  localization.period: "100"
+  perception-fusion.period: "100"
+  tracking.period: "100"
+  prediction.period: "100"
+  planning.period: "100"
+  control.period: "10"

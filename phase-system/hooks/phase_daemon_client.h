@@ -1,0 +1,100 @@
+/*
+ * Phase Daemon Client
+ *
+ * UDS protocol client and time helpers shared by the active clock_nanosleep
+ * interposer and the legacy OCI startContainer comparison hook.
+ */
+
+#ifndef PHASE_DAEMON_CLIENT_H
+#define PHASE_DAEMON_CLIENT_H
+
+#include <stdint.h>
+#include <time.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+/*
+ * Logging Macros
+ *
+ * CRITICAL_LOG: Always printed (errors, fatal issues)
+ * DEBUG_LOG: Only printed when PHASE_HOOK_DEBUG=1 environment variable is set
+ *
+ * Performance note:
+ * - Static variable caching ensures zero overhead after first check
+ * - In production (debug disabled), only a single if-check is executed
+ */
+
+// Critical messages: always print
+#define CRITICAL_LOG(fmt, ...) \
+    fprintf(stderr, "[PhaseDaemonClient] " fmt, ##__VA_ARGS__)
+
+// Debug messages: only print when PHASE_HOOK_DEBUG=1
+#define DEBUG_LOG(fmt, ...) do { \
+    static int debug_enabled = -1; \
+    if (debug_enabled == -1) { \
+        const char *env = getenv("PHASE_HOOK_DEBUG"); \
+        debug_enabled = (env != NULL && env[0] != '0'); \
+    } \
+    if (debug_enabled) { \
+        struct timespec ts; \
+        clock_gettime(CLOCK_MONOTONIC, &ts); \
+        double timestamp_us = ts.tv_sec * 1e6 + ts.tv_nsec / 1e3; \
+        fprintf(stderr, "[%.3f][DEBUG] " fmt, timestamp_us / 1000.0, ##__VA_ARGS__); \
+    } \
+} while(0)
+
+/**
+ * Phase alignment result structure
+ */
+typedef struct {
+    struct timespec t0;           // Absolute start time (CLOCK_MONOTONIC)
+    uint64_t phase_ns;             // Phase in nanoseconds
+    uint32_t generation;           // Daemon cache generation
+    int status;                   // 0=success, -1=error
+} phase_alignment_result_t;
+
+/**
+ * Query phase daemon for T0 and phase
+ *
+ * @param task_name Task name (e.g., "detection")
+ * @param socket_path Socket path (NULL = use default)
+ * @param result Output structure for alignment result
+ * @return 0 on success, -1 on error
+ *
+ * This function:
+ * - Connects to phase daemon via Unix domain socket
+ * - Sends task name request
+ * - Receives T0 (absolute time) and phase
+ * - Retries up to 3 times with 100ms delay on failure
+ */
+int phase_daemon_query(const char *task_name,
+                       const char *socket_path,
+                       phase_alignment_result_t *result);
+
+
+/**
+ * Shift a timespec by a signed nanosecond delta (with overflow handling)
+ *
+ * @param base Base time
+ * @param shift_ns Signed time shift in nanoseconds
+ * @param result Output timespec
+ *
+ * Handles nanosecond overflow correctly:
+ * - If nsec >= 1e9, increments sec and wraps nsec
+ */
+void phase_time_shift_ns(const struct timespec *base,
+                         int64_t shift_ns,
+                         struct timespec *result);
+
+/**
+ * Calculate the signed delta between two timespecs (t1 - t0)
+ *
+ * @param t1 Later time
+ * @param t0 Earlier time
+ * @return Difference in nanoseconds (can be negative)
+ */
+int64_t phase_time_diff_ns(const struct timespec *t1,
+                           const struct timespec *t0);
+
+#endif /* PHASE_DAEMON_CLIENT_H */

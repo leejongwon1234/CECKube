@@ -1,0 +1,159 @@
+#include "workloads/SourceWorkload.h"
+#include "schedulers/FIFOScheduler.h"
+#include "core/Utils.h"
+#include "core/DebugLog.h"
+#include <cstring>
+#include <iostream>
+#include <ctime>
+#include <cstdlib>
+#include <cstdio>
+#include <string>
+
+SourceWorkload::SourceWorkload()
+    : task_sequence_(0), source_identity_(0) {
+}
+
+bool SourceWorkload::initialize(const TaskConfig& config) {
+    config_ = config;
+    source_identity_ = Utils::calculateTaskId(Utils::getEnvironmentVariable("TASK_NAME", config_.name));
+
+    // Validate SOURCE task configuration
+    if (!config_.isSource()) {
+        DEBUG_LOG_CERR << "[SourceWorkload] Task type must be SOURCE" << std::endl;
+        return false;
+    }
+
+    if (config_.communication.output_size == 0) {
+        DEBUG_LOG_CERR << "[SourceWorkload] Output size must be > 0" << std::endl;
+        return false;
+    }
+
+    // Allocate output buffer
+    output_buffer_ = std::make_unique<TaskDataBuffer>(config_.communication.output_size);
+
+    DEBUG_LOG_COUT << "[SourceWorkload] Initialized: " << config_.name
+              << " (period=" << config_.period_ms << "ms, "
+              << "output=" << config_.communication.output_size << " bytes, "
+              << "source=" << source_identity_ << ")" << std::endl;
+
+    return true;
+}
+
+void SourceWorkload::execute(uint64_t arrival_time_us) {
+    // arrival_time_us comes from scheduler (no calculation needed)
+
+    DEBUG_LOG_COUT << "[" << config_.name << "] Task " << (task_sequence_ + 1)
+              << " started at " << (arrival_time_us / 1000.0) << " ms" << std::endl;
+
+    // 2. Execute simulation phases
+    executeSimulationPhases();
+
+    // 3. Create output buffer with TaskHeader + SourceProvenance
+    uint32_t task_id = source_identity_;
+    bool success = output_buffer_->initializeSource(
+        task_id,
+        config_.communication.output_size,
+        task_sequence_,
+        arrival_time_us
+    );
+
+    if (!success) {
+        DEBUG_LOG_CERR << "[SourceWorkload] Failed to initialize output buffer" << std::endl;
+        return;
+    }
+
+    // 4. Fill payload with dummy data
+    fillOutputPayload();
+
+    // 5. Send data via communicator
+    if (communicator_) {
+        bool sent = communicator_->send("", output_buffer_->data(), output_buffer_->size());
+        if (!sent) {
+            DEBUG_LOG_CERR << "[SourceWorkload] Failed to send data" << std::endl;
+        }
+    }
+
+    // 6. Log completion
+    struct timespec completion_time;
+    clock_gettime(CLOCK_MONOTONIC, &completion_time);
+    logIndividualExecution(arrival_time_us, completion_time);
+
+    // 7. Increment sequence
+    task_sequence_++;
+}
+
+void SourceWorkload::shutdown() {
+    DEBUG_LOG_COUT << "[SourceWorkload] Shutting down: " << config_.name
+              << " (executed " << task_sequence_ << " iterations)" << std::endl;
+
+    if (communicator_) {
+        communicator_->shutdown();
+    }
+
+    output_buffer_.reset();
+}
+
+void SourceWorkload::setCommunicator(std::shared_ptr<ICommunicator> communicator) {
+    communicator_ = communicator;
+}
+
+void SourceWorkload::setLogger(std::shared_ptr<ILogger> logger) {
+    logger_ = logger;
+}
+
+// Private methods
+
+void SourceWorkload::executeSimulationPhases() {
+    // Get hardware spec from environment (arch is already loaded in config)
+    HardwareSpec hw_spec = Utils::getOrLoadHardwareSpec(config_.arch);  // ✅ Cached version
+
+    for (const auto& phase : config_.runtime.execution_phases) {
+        // Get ticks for current architecture
+        uint64_t ticks = phase.getTicksForArch(config_.arch);
+        if (ticks == 0) {
+            // No ticks configured for this arch, skip
+            continue;
+        }
+
+        if (phase.type == "CPU") {
+            // CPU busy loop simulation
+            Utils::delay_cycles(ticks);
+        } else if (phase.type == "GPU") {
+            // GPU sleep simulation
+            Utils::delay_gpu(ticks, hw_spec.gpu_frequency_hz);
+        }
+    }
+}
+
+void SourceWorkload::logIndividualExecution(uint64_t arrival_time_us,
+                                            const struct timespec& completion_time) {
+    uint64_t completion_time_us = Utils::timespecToMicroseconds(completion_time);
+    double response_time_us = completion_time_us - arrival_time_us;
+
+    DEBUG_LOG_COUT << "[" << config_.name << "] Individual - "
+              << "Source:" << source_identity_ << ", "
+              << "ID:" << task_sequence_ << ", "
+              << "RT:" << response_time_us << "us" << std::endl;
+
+    // Log via async logger
+    if (logger_) {
+        TaskData data;
+        data.task_name = config_.name;
+        data.source_id = source_identity_;
+        data.task_id = task_sequence_;
+        data.arrival_time_us = arrival_time_us;
+        data.completion_time_us = completion_time_us;
+        data.response_time_us = response_time_us;
+        logger_->logIndividual(data);
+    }
+}
+
+void SourceWorkload::fillOutputPayload() {
+    // Get payload pointer (after TaskHeader + SourceProvenance)
+    void* payload = output_buffer_->getPayload();
+    size_t payload_size = output_buffer_->getPayloadSize();
+
+    // Fill with pattern data using optimized memset (matching C implementation)
+    // This is much faster than byte-by-byte loop for large buffers
+    std::memset(payload, 0xAA, payload_size);
+}

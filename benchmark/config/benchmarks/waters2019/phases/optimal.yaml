@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: task-phases
+  namespace: rtacc
+  labels:
+    benchmark: waters2019
+    phase-preset: optimal
+data:
+  # Final optimal phases supplied on 2026-08-21 (microseconds).
+  lidar-grabber.phase: "2508"
+  canbus-polling.phase: "2107"
+  sfm.phase: "255"
+  lane.phase: "1994"
+  detection.phase: "358"
+  localization.phase: "2626"
+  ekf.phase: "2007"
+  planner.phase: "4236"
+  dasm.phase: "0"
+
+  # Periods are expressed in milliseconds.
+  lidar-grabber.period: "33"
+  canbus-polling.period: "10"
+  sfm.period: "33"
+  lane.period: "66"
+  detection.period: "200"
+  localization.period: "400"
+  ekf.period: "15"
+  planner.period: "15"
+  dasm.period: "5"

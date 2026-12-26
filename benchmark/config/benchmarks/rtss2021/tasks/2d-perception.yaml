@@ -1,0 +1,16 @@
+task:
+  name: "2d-perception"
+  period_ms: 33
+
+communication:
+  method: "SHM"
+  outputs:
+    size: 256
+
+runtime:
+  execution_phases:
+    - name: "complete"
+      type: "CPU"
+      ticks:
+        - arch: "aadp"
+          ticks: 1735699

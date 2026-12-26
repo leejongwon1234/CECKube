@@ -1,0 +1,64 @@
+{
+  "autonomous-robot": {
+    "input": "5\ndepth-estimation 500000 47169 0\nslam 1000000 442844 0\ntsp 10000000 8850824 0\npath-planning 2000000 124915 2 1 2\nmpc 40000 32805 2 0 3\n",
+    "phases": {
+      "depth-estimation": 12831,
+      "slam": 592241,
+      "tsp": 1184261,
+      "path-planning": 35085,
+      "mpc": 0
+    },
+    "ages": {
+      "depth-estimation": 559974,
+      "path-planning": 2117720,
+      "slam": 2560564,
+      "tsp": 18968544
+    }
+  },
+  "rtss2021": {
+    "input": "8\n2d-perception 33000 1075 0\n3d-perception 100000 2923 0\nperception-fusion 100000 13458 2 0 1\ntracking 100000 28194 1 2\nlocalization 100000 3775 0\nprediction 100000 9431 1 3\nplanning 100000 36674 2 5 4\ncontrol 10000 1823 1 6\n",
+    "phases": {
+      "2d-perception": 168,
+      "3d-perception": 49320,
+      "perception-fusion": 52243,
+      "tracking": 65701,
+      "localization": 99551,
+      "prediction": 93895,
+      "planning": 3326,
+      "control": 0
+    },
+    "ages": {
+      "planning": 128497,
+      "prediction": 137928,
+      "tracking": 166122,
+      "perception-fusion": 179580,
+      "2d-perception": 212655,
+      "3d-perception": 182503,
+      "localization": 132272
+    }
+  },
+  "waters2019": {
+    "input": "9\nlidar-grabber 33000 7118 0\ncanbus-polling 10000 519 0\nlocalization 400000 14381 2 0 1\nsfm 33000 3981 0\nlane 66000 5242 0\ndetection 200000 8878 0\nekf 15000 2229 1 2\nplanner 15000 5764 4 6 3 4 5\ndasm 5000 1033 1 7\n",
+    "phases": {
+      "lidar-grabber": 2508,
+      "canbus-polling": 2107,
+      "localization": 2626,
+      "sfm": 255,
+      "lane": 1994,
+      "detection": 358,
+      "ekf": 2007,
+      "planner": 4236,
+      "dasm": 0
+    },
+    "ages": {
+      "planner": 16797,
+      "ekf": 19026,
+      "localization": 428407,
+      "lidar-grabber": 465525,
+      "canbus-polling": 428926,
+      "sfm": 50778,
+      "lane": 85039,
+      "detection": 220675
+    }
+  }
+}

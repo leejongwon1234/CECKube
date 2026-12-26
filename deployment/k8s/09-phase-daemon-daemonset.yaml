@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: phase-daemon
+  namespace: rtacc
+  labels:
+    app: phase-daemon
+spec:
+  selector:
+    matchLabels:
+      app: phase-daemon
+  template:
+    metadata:
+      labels:
+        app: phase-daemon
+        type: system
+    spec:
+      serviceAccountName: phase-daemon
+      hostNetwork: false
+      containers:
+      - name: daemon
+        image: ghcr.io/snu-rtos/rtacc:phase-daemon
+        imagePullPolicy: IfNotPresent
+        command: ["/usr/local/bin/phase-daemon"]
+        args:
+        - "-namespace=rtacc"
+        - "-socket=/run/rtacc-phase/phase-daemon.sock"
+        - "-control=/run/rtacc-phase/control.v1"
+        volumeMounts:
+        - name: phase-control
+          mountPath: /run/rtacc-phase
+        securityContext:
+          privileged: false
+          capabilities:
+            add:
+              - SYS_NICE
+          runAsUser: 0
+      volumes:
+      - name: phase-control
+        hostPath:
+          path: /dev/shm/rtacc-phase
+          type: DirectoryOrCreate

@@ -1,0 +1,2 @@
+"kube-scheduler-arg+":
+- config=/etc/rancher/k3s/rtacc-kube-scheduler.yaml

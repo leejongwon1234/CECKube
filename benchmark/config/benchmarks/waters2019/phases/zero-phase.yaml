@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: task-phases
+  namespace: rtacc
+  labels:
+    benchmark: waters2019
+    phase-preset: zero-phase
+data:
+  # Phases are expressed in microseconds.
+  lidar-grabber.phase: "0"
+  canbus-polling.phase: "0"
+  sfm.phase: "0"
+  lane.phase: "0"
+  detection.phase: "0"
+  localization.phase: "0"
+  ekf.phase: "0"
+  planner.phase: "0"
+  dasm.phase: "0"
+
+  # Periods are expressed in milliseconds.
+  lidar-grabber.period: "33"
+  canbus-polling.period: "10"
+  sfm.period: "33"
+  lane.period: "66"
+  detection.period: "200"
+  localization.period: "400"
+  ekf.period: "15"
+  planner.period: "15"
+  dasm.period: "5"

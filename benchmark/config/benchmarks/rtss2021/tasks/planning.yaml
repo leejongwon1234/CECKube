@@ -1,0 +1,21 @@
+task:
+  name: "planning"
+  period_ms: 100
+
+communication:
+  method: "SHM"
+  inputs:
+    - source_task: "prediction"
+      size: 256
+    - source_task: "localization"
+      size: 256
+  outputs:
+    size: 256
+
+runtime:
+  execution_phases:
+    - name: "complete"
+      type: "CPU"
+      ticks:
+        - arch: "aadp"
+          ticks: 79219155

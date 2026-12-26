@@ -1,0 +1,17 @@
+apiVersion: scheduling.rtacc.io/v1alpha1
+kind: RealtimeTaskChain
+metadata: {name: waters2019, namespace: rtacc}
+spec:
+  schedulerPolicy: fifo
+  updateStrategy: Recreate
+  runtime: {envConfigMap: global-env, configPVC: rtacc-config-pvc, sharedMemoryPVC: rtacc-shm-pvc}
+  tasks:
+  - {name: lidar-grabber, image: rtacc-task-env-affinity:v1, command: [/bin/bash, /app/config/rt-entrypoint.sh], args: [/app/config/benchmarks/waters2019/tasks/lidar-grabber.yaml], timing: {periodUs: 33000, wcetUs: 7118, deadlineUs: 33000}}
+  - {name: canbus-polling, image: rtacc-task-env-affinity:v1, command: [/bin/bash, /app/config/rt-entrypoint.sh], args: [/app/config/benchmarks/waters2019/tasks/canbus-polling.yaml], timing: {periodUs: 10000, wcetUs: 519, deadlineUs: 10000}}
+  - {name: localization, image: rtacc-task-env-affinity:v1, command: [/bin/bash, /app/config/rt-entrypoint.sh], args: [/app/config/benchmarks/waters2019/tasks/localization.yaml], timing: {periodUs: 400000, wcetUs: 14381, deadlineUs: 400000}, predecessors: [lidar-grabber, canbus-polling]}
+  - {name: sfm, image: rtacc-task-env-affinity:v1, command: [/bin/bash, /app/config/rt-entrypoint.sh], args: [/app/config/benchmarks/waters2019/tasks/sfm.yaml], timing: {periodUs: 33000, wcetUs: 3981, deadlineUs: 33000}}
+  - {name: lane, image: rtacc-task-env-affinity:v1, command: [/bin/bash, /app/config/rt-entrypoint.sh], args: [/app/config/benchmarks/waters2019/tasks/lane.yaml], timing: {periodUs: 66000, wcetUs: 5242, deadlineUs: 66000}}
+  - {name: detection, image: rtacc-task-env-affinity:v1, command: [/bin/bash, /app/config/rt-entrypoint.sh], args: [/app/config/benchmarks/waters2019/tasks/detection.yaml], timing: {periodUs: 200000, wcetUs: 8878, deadlineUs: 200000}}
+  - {name: ekf, image: rtacc-task-env-affinity:v1, command: [/bin/bash, /app/config/rt-entrypoint.sh], args: [/app/config/benchmarks/waters2019/tasks/ekf.yaml], timing: {periodUs: 15000, wcetUs: 2229, deadlineUs: 15000}, predecessors: [localization]}
+  - {name: planner, image: rtacc-task-env-affinity:v1, command: [/bin/bash, /app/config/rt-entrypoint.sh], args: [/app/config/benchmarks/waters2019/tasks/planner.yaml], timing: {periodUs: 15000, wcetUs: 5764, deadlineUs: 15000}, predecessors: [ekf, sfm, lane, detection]}
+  - {name: dasm, image: rtacc-task-env-affinity:v1, command: [/bin/bash, /app/config/rt-entrypoint.sh], args: [/app/config/benchmarks/waters2019/tasks/dasm.yaml], timing: {periodUs: 5000, wcetUs: 1033, deadlineUs: 5000}, predecessors: [planner]}

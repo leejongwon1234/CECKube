@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: global-env
+  namespace: rtacc
+  labels:
+    app: rtacc
+data:
+  ARCH: "x86"
+  LOGGER_IP: "logger-service"
+  LOGGER_PORT: "9999"
+  ENABLE_ASYNC_LOGGING: "1"
+  SCHED_TYPE: "fifo"
+  HYPER_PERIOD_MS: "1"
+  SHARED_MEMORY_PATH: "/dev/shm/rtacc"
+  HARDWARE_CONFIG_PATH: "/app/config/hardware.yaml"
+  LOG_BASE_PATH: "/app/logs"
+  USE_PHASE_DAEMON: "0"  # Phase alignment handled by NRI hook

@@ -1,0 +1,9 @@
+# More info: https://docs.docker.com/engine/reference/builder/#dockerignore-file
+# Ignore VCS metadata, documentation, and build/test artifacts.
+.git
+docs
+bin/
+hooks/*.o
+hooks/*.so
+hooks/phase-alignment-hook
+**/__pycache__

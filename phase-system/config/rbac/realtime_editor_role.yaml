@@ -1,0 +1,42 @@
+# This rule is not used by the project phase-system itself.
+# It is provided to allow the cluster admin to help manage permissions for users.
+#
+# Grants permissions to create, update, and delete RealtimeTaskChains and read derived node state.
+# This role is intended for users who need to manage these resources
+# but should not control RBAC or manage permissions for others.
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/name: phase-system
+    app.kubernetes.io/managed-by: kustomize
+  name: realtime-editor-role
+rules:
+- apiGroups:
+  - scheduling.rtacc.io
+  resources:
+  - realtimetaskchains
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - scheduling.rtacc.io
+  resources:
+  - realtimetaskchains/status
+  verbs:
+  - get
+- apiGroups:
+  - scheduling.rtacc.io
+  resources:
+  - realtimenodestates
+  - realtimenodestates/status
+  verbs:
+  - get
+  - list
+  - watch

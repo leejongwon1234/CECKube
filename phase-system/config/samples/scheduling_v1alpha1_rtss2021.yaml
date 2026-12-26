@@ -1,0 +1,16 @@
+apiVersion: scheduling.rtacc.io/v1alpha1
+kind: RealtimeTaskChain
+metadata: {name: rtss2021, namespace: rtacc}
+spec:
+  schedulerPolicy: fifo
+  updateStrategy: Recreate
+  runtime: {envConfigMap: global-env, configPVC: rtacc-config-pvc, sharedMemoryPVC: rtacc-shm-pvc}
+  tasks:
+  - {name: 2d-perception, image: rtacc-task:shm-current-v1, command: [/bin/bash, /app/config/rt-entrypoint.sh], args: [/app/config/benchmarks/rtss2021/tasks/2d-perception.yaml], timing: {periodUs: 33000, wcetUs: 1075, deadlineUs: 33000}}
+  - {name: 3d-perception, image: rtacc-task:shm-current-v1, command: [/bin/bash, /app/config/rt-entrypoint.sh], args: [/app/config/benchmarks/rtss2021/tasks/3d-perception.yaml], timing: {periodUs: 100000, wcetUs: 2923, deadlineUs: 100000}}
+  - {name: perception-fusion, image: rtacc-task:shm-current-v1, command: [/bin/bash, /app/config/rt-entrypoint.sh], args: [/app/config/benchmarks/rtss2021/tasks/perception-fusion.yaml], timing: {periodUs: 100000, wcetUs: 13458, deadlineUs: 100000}, predecessors: [2d-perception, 3d-perception]}
+  - {name: tracking, image: rtacc-task:shm-current-v1, command: [/bin/bash, /app/config/rt-entrypoint.sh], args: [/app/config/benchmarks/rtss2021/tasks/tracking.yaml], timing: {periodUs: 100000, wcetUs: 28194, deadlineUs: 100000}, predecessors: [perception-fusion]}
+  - {name: localization, image: rtacc-task:shm-current-v1, command: [/bin/bash, /app/config/rt-entrypoint.sh], args: [/app/config/benchmarks/rtss2021/tasks/localization.yaml], timing: {periodUs: 100000, wcetUs: 3775, deadlineUs: 100000}}
+  - {name: prediction, image: rtacc-task:shm-current-v1, command: [/bin/bash, /app/config/rt-entrypoint.sh], args: [/app/config/benchmarks/rtss2021/tasks/prediction.yaml], timing: {periodUs: 100000, wcetUs: 9431, deadlineUs: 100000}, predecessors: [tracking]}
+  - {name: planning, image: rtacc-task:shm-current-v1, command: [/bin/bash, /app/config/rt-entrypoint.sh], args: [/app/config/benchmarks/rtss2021/tasks/planning.yaml], timing: {periodUs: 100000, wcetUs: 36674, deadlineUs: 100000}, predecessors: [prediction, localization]}
+  - {name: control, image: rtacc-task:shm-current-v1, command: [/bin/bash, /app/config/rt-entrypoint.sh], args: [/app/config/benchmarks/rtss2021/tasks/control.yaml], timing: {periodUs: 10000, wcetUs: 1823, deadlineUs: 10000}, predecessors: [planning]}

@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: planning
+  namespace: rtacc
+  labels: {app: planning, benchmark: rtss2021}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: planning}
+  template:
+    metadata:
+      labels: {app: planning, type: task, benchmark: rtss2021}
+    spec:
+      hostPID: true
+      containers:
+      - name: planning
+        image: rtacc-task:shm-current-v1
+        imagePullPolicy: IfNotPresent
+        command: ["/bin/bash", "/app/config/rt-entrypoint.sh", "/app/config/benchmarks/rtss2021/tasks/planning.yaml"]
+        envFrom:
+        - configMapRef: {name: global-env}
+        volumeMounts:
+        - {name: shm, mountPath: /dev/shm/rtacc}
+        - {name: config, mountPath: /app/config, readOnly: true}
+        securityContext:
+          privileged: true
+          capabilities: {add: [SYS_NICE, SYS_ADMIN, SYS_RESOURCE]}
+          runAsUser: 0
+      volumes:
+      - name: shm
+        persistentVolumeClaim: {claimName: rtacc-shm-pvc}
+      - name: config
+        persistentVolumeClaim: {claimName: rtacc-config-pvc}

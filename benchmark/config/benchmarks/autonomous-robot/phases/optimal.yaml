@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: task-phases
+  namespace: rtacc
+  labels:
+    benchmark: autonomous-robot
+    phase-preset: optimal
+data:
+  # Final optimal phases supplied on 2026-08-21, represented in microseconds.
+  depth-estimation.phase: "92831"
+  slam.phase: "432241"
+  tsp.phase: "24261"
+  path-planning.phase: "875085"
+  mpc.phase: "0"
+
+  depth-estimation.period: "500"
+  slam.period: "1000"
+  tsp.period: "10000"
+  path-planning.period: "2000"
+  mpc.period: "40"

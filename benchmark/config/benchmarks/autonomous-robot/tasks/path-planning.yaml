@@ -1,0 +1,35 @@
+task:
+  name: "path-planning"
+  type: "MIDDLE"
+  period_ms: 2000
+  chainId: [2, 3]
+
+communication:
+  method: "SHM"
+  inputs:
+    - source_task: "slam"
+      size: 256
+    - source_task: "tsp"
+      size: 256
+  outputs:
+    # Fits TaskHeader + two AccumulatedChain records + synthetic payload.
+    size: 256
+
+runtime:
+  execution_phases:
+    # AADP Neoverse N1 + RTX A4500 Embedded workload targets.
+    - name: "preprocessing"
+      type: "CPU"
+      ticks:
+        - arch: "aadp"
+          ticks: 8021900
+    - name: "path_search"
+      type: "GPU"
+      ticks:
+        - arch: "aadp"
+          ticks: 141010435
+    - name: "postprocessing"
+      type: "CPU"
+      ticks:
+        - arch: "aadp"
+          ticks: 7807099
