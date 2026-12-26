@@ -1,0 +1,164 @@
+{
+  "n_per_condition": 50,
+  "reference_us": {
+    "1": {
+      "2d-perception": 465752,
+      "3d-perception": 531752,
+      "localization": 231752
+    },
+    "2": {
+      "2d-perception": 465752,
+      "3d-perception": 531752,
+      "localization": 231752
+    }
+  },
+  "summary_sha256": "aec9e3ac480f9e2fe7210ae146c4103c6dc949ca8087cf5f3f5367b5b4671cd6",
+  "bar_statistics": {
+    "before": [
+      {
+        "median": 0.46316387261890446,
+        "min": 0.4630339751627476,
+        "max": 0.4652905408887133
+      },
+      {
+        "median": 0.34911669349621627,
+        "min": 0.3490273661406069,
+        "max": 0.34918721509275
+      }
+    ],
+    "dynamic": [
+      {
+        "median": 0.5129199659904842,
+        "min": 0.5127771861419811,
+        "max": 0.5129897456156924
+      },
+      {
+        "median": 0.39270186101791815,
+        "min": 0.392598429343002,
+        "max": 0.3927582782951451
+      }
+    ],
+    "static": [
+      {
+        "median": 0.8925790978890054,
+        "min": 0.8924534945636304,
+        "max": 0.8926617599065597
+      },
+      {
+        "median": 0.7252309347214491,
+        "min": 0.7251256224706254,
+        "max": 0.725300516030029
+      }
+    ]
+  },
+  "chains": {
+    "2d-perception": {
+      "vanilla": {
+        "before": {
+          "min_us": 263007,
+          "median_us": 383478.5,
+          "max_us": 481137
+        },
+        "after": {
+          "min_us": 243127,
+          "median_us": 386716.0,
+          "max_us": 471785
+        }
+      },
+      "proposed": {
+        "before": {
+          "min_us": 215659,
+          "median_us": 215719.5,
+          "max_us": 216710
+        },
+        "after": {
+          "min_us": 215660,
+          "median_us": 215715.0,
+          "max_us": 215755
+        },
+        "dynamic": {
+          "min_us": 238827,
+          "median_us": 238893.5,
+          "max_us": 238926
+        },
+        "static": {
+          "min_us": 415662,
+          "median_us": 415720.5,
+          "max_us": 415759
+        }
+      }
+    },
+    "3d-perception": {
+      "vanilla": {
+        "before": {
+          "min_us": 288927,
+          "median_us": 437745.5,
+          "max_us": 548060
+        },
+        "after": {
+          "min_us": 282176,
+          "median_us": 423595.5,
+          "max_us": 531773
+        }
+      },
+      "proposed": {
+        "before": {
+          "min_us": 185596,
+          "median_us": 185643.5,
+          "max_us": 185681
+        },
+        "after": {
+          "min_us": 185592,
+          "median_us": 185640.5,
+          "max_us": 285661
+        },
+        "dynamic": {
+          "min_us": 208765,
+          "median_us": 208820.0,
+          "max_us": 208850
+        },
+        "static": {
+          "min_us": 385587,
+          "median_us": 385643.0,
+          "max_us": 385680
+        }
+      }
+    },
+    "localization": {
+      "vanilla": {
+        "before": {
+          "min_us": 135385,
+          "median_us": 222383.0,
+          "max_us": 239927
+        },
+        "after": {
+          "min_us": 136691,
+          "median_us": 202594.0,
+          "max_us": 235735
+        }
+      },
+      "proposed": {
+        "before": {
+          "min_us": 133502,
+          "median_us": 133548.5,
+          "max_us": 133586
+        },
+        "after": {
+          "min_us": 133491,
+          "median_us": 133545.0,
+          "max_us": 133584
+        },
+        "dynamic": {
+          "min_us": 133502,
+          "median_us": 133556.5,
+          "max_us": 133586
+        },
+        "static": {
+          "min_us": 133490,
+          "median_us": 133548.5,
+          "max_us": 133585
+        }
+      }
+    }
+  }
+}

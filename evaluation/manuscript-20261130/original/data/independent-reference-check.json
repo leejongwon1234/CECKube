@@ -1,0 +1,36 @@
+{
+  "1": {
+    "2d-perception": {
+      "reference_us": 465757,
+      "sink_jobs": 330,
+      "hyperperiod_us": 3300000
+    },
+    "3d-perception": {
+      "reference_us": 531757,
+      "sink_jobs": 10,
+      "hyperperiod_us": 100000
+    },
+    "localization": {
+      "reference_us": 231757,
+      "sink_jobs": 10,
+      "hyperperiod_us": 100000
+    }
+  },
+  "2": {
+    "2d-perception": {
+      "reference_us": 465757,
+      "sink_jobs": 330,
+      "hyperperiod_us": 3300000
+    },
+    "3d-perception": {
+      "reference_us": 531757,
+      "sink_jobs": 10,
+      "hyperperiod_us": 100000
+    },
+    "localization": {
+      "reference_us": 231757,
+      "sink_jobs": 10,
+      "hyperperiod_us": 100000
+    }
+  }
+}

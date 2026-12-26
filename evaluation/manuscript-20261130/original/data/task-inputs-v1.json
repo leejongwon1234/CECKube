@@ -1,0 +1,354 @@
+[
+  {
+    "apiVersion": "scheduling.rtacc.io/v1alpha1",
+    "kind": "RealtimeTask",
+    "metadata": {
+      "name": "2d-perception",
+      "namespace": "rtacc"
+    },
+    "spec": {
+      "image": "rtss-2d-perception:task-ticks-v1",
+      "updateStrategy": "Recreate",
+      "runtime": {
+        "nodeName": "REPLACE_WITH_NODE",
+        "envConfigMap": "rtss-evaluation-env"
+      },
+      "timing": {
+        "periodUs": 33000,
+        "wcetUs": 1055,
+        "deadlineUs": 33000,
+        "wcrtUs": 1055
+      },
+      "readinessProbe": {
+        "exec": {
+          "command": [
+            "/bin/sh",
+            "-c",
+            "test -f /tmp/rtss-ready"
+          ]
+        },
+        "periodSeconds": 1
+      },
+      "data_label": {
+        "writes": [
+          {
+            "name": "det2d",
+            "size_bytes": 256
+          }
+        ]
+      }
+    }
+  },
+  {
+    "apiVersion": "scheduling.rtacc.io/v1alpha1",
+    "kind": "RealtimeTask",
+    "metadata": {
+      "name": "3d-perception",
+      "namespace": "rtacc"
+    },
+    "spec": {
+      "image": "rtss-3d-perception:task-ticks-v1",
+      "updateStrategy": "Recreate",
+      "runtime": {
+        "nodeName": "REPLACE_WITH_NODE",
+        "envConfigMap": "rtss-evaluation-env"
+      },
+      "timing": {
+        "periodUs": 100000,
+        "wcetUs": 2974,
+        "deadlineUs": 100000,
+        "wcrtUs": 2974
+      },
+      "readinessProbe": {
+        "exec": {
+          "command": [
+            "/bin/sh",
+            "-c",
+            "test -f /tmp/rtss-ready"
+          ]
+        },
+        "periodSeconds": 1
+      },
+      "data_label": {
+        "writes": [
+          {
+            "name": "det3d",
+            "size_bytes": 256
+          }
+        ]
+      }
+    }
+  },
+  {
+    "apiVersion": "scheduling.rtacc.io/v1alpha1",
+    "kind": "RealtimeTask",
+    "metadata": {
+      "name": "perception-fusion",
+      "namespace": "rtacc"
+    },
+    "spec": {
+      "image": "rtss-perception-fusion:task-ticks-v1",
+      "updateStrategy": "Recreate",
+      "runtime": {
+        "nodeName": "REPLACE_WITH_NODE",
+        "envConfigMap": "rtss-evaluation-env"
+      },
+      "timing": {
+        "periodUs": 100000,
+        "wcetUs": 13969,
+        "deadlineUs": 100000,
+        "wcrtUs": 13969
+      },
+      "readinessProbe": {
+        "exec": {
+          "command": [
+            "/bin/sh",
+            "-c",
+            "test -f /tmp/rtss-ready"
+          ]
+        },
+        "periodSeconds": 1
+      },
+      "data_label": {
+        "reads": [
+          {
+            "name": "det2d",
+            "size_bytes": 256
+          },
+          {
+            "name": "det3d",
+            "size_bytes": 256
+          }
+        ],
+        "writes": [
+          {
+            "name": "objects",
+            "size_bytes": 256
+          }
+        ]
+      }
+    }
+  },
+  {
+    "apiVersion": "scheduling.rtacc.io/v1alpha1",
+    "kind": "RealtimeTask",
+    "metadata": {
+      "name": "tracking",
+      "namespace": "rtacc"
+    },
+    "spec": {
+      "image": "rtss-tracking:task-ticks-v1",
+      "updateStrategy": "Recreate",
+      "runtime": {
+        "nodeName": "REPLACE_WITH_NODE",
+        "envConfigMap": "rtss-evaluation-env"
+      },
+      "timing": {
+        "periodUs": 100000,
+        "wcetUs": 29191,
+        "deadlineUs": 100000,
+        "wcrtUs": 29191
+      },
+      "readinessProbe": {
+        "exec": {
+          "command": [
+            "/bin/sh",
+            "-c",
+            "test -f /tmp/rtss-ready"
+          ]
+        },
+        "periodSeconds": 1
+      },
+      "data_label": {
+        "reads": [
+          {
+            "name": "objects",
+            "size_bytes": 256
+          }
+        ],
+        "writes": [
+          {
+            "name": "tracks",
+            "size_bytes": 256
+          }
+        ]
+      }
+    }
+  },
+  {
+    "apiVersion": "scheduling.rtacc.io/v1alpha1",
+    "kind": "RealtimeTask",
+    "metadata": {
+      "name": "prediction",
+      "namespace": "rtacc"
+    },
+    "spec": {
+      "image": "rtss-prediction:task-ticks-v1",
+      "updateStrategy": "Recreate",
+      "runtime": {
+        "nodeName": "REPLACE_WITH_NODE",
+        "envConfigMap": "rtss-evaluation-env"
+      },
+      "timing": {
+        "periodUs": 100000,
+        "wcetUs": 9779,
+        "deadlineUs": 100000,
+        "wcrtUs": 9779
+      },
+      "readinessProbe": {
+        "exec": {
+          "command": [
+            "/bin/sh",
+            "-c",
+            "test -f /tmp/rtss-ready"
+          ]
+        },
+        "periodSeconds": 1
+      },
+      "data_label": {
+        "reads": [
+          {
+            "name": "tracks",
+            "size_bytes": 256
+          }
+        ],
+        "writes": [
+          {
+            "name": "preds",
+            "size_bytes": 256
+          }
+        ]
+      }
+    }
+  },
+  {
+    "apiVersion": "scheduling.rtacc.io/v1alpha1",
+    "kind": "RealtimeTask",
+    "metadata": {
+      "name": "localization",
+      "namespace": "rtacc"
+    },
+    "spec": {
+      "image": "rtss-localization:task-ticks-v1",
+      "updateStrategy": "Recreate",
+      "runtime": {
+        "nodeName": "REPLACE_WITH_NODE",
+        "envConfigMap": "rtss-evaluation-env"
+      },
+      "timing": {
+        "periodUs": 100000,
+        "wcetUs": 3816,
+        "deadlineUs": 100000,
+        "wcrtUs": 3816
+      },
+      "readinessProbe": {
+        "exec": {
+          "command": [
+            "/bin/sh",
+            "-c",
+            "test -f /tmp/rtss-ready"
+          ]
+        },
+        "periodSeconds": 1
+      },
+      "data_label": {
+        "writes": [
+          {
+            "name": "pose",
+            "size_bytes": 256
+          }
+        ]
+      }
+    }
+  },
+  {
+    "apiVersion": "scheduling.rtacc.io/v1alpha1",
+    "kind": "RealtimeTask",
+    "metadata": {
+      "name": "planning",
+      "namespace": "rtacc"
+    },
+    "spec": {
+      "image": "rtss-planning:task-ticks-v1",
+      "updateStrategy": "Recreate",
+      "runtime": {
+        "nodeName": "REPLACE_WITH_NODE",
+        "envConfigMap": "rtss-evaluation-env"
+      },
+      "timing": {
+        "periodUs": 100000,
+        "wcetUs": 38069,
+        "deadlineUs": 100000,
+        "wcrtUs": 38069
+      },
+      "readinessProbe": {
+        "exec": {
+          "command": [
+            "/bin/sh",
+            "-c",
+            "test -f /tmp/rtss-ready"
+          ]
+        },
+        "periodSeconds": 1
+      },
+      "data_label": {
+        "reads": [
+          {
+            "name": "preds",
+            "size_bytes": 256
+          },
+          {
+            "name": "pose",
+            "size_bytes": 256
+          }
+        ],
+        "writes": [
+          {
+            "name": "plan",
+            "size_bytes": 256
+          }
+        ]
+      }
+    }
+  },
+  {
+    "apiVersion": "scheduling.rtacc.io/v1alpha1",
+    "kind": "RealtimeTask",
+    "metadata": {
+      "name": "control",
+      "namespace": "rtacc"
+    },
+    "spec": {
+      "image": "rtss-control:task-ticks-v1",
+      "updateStrategy": "Recreate",
+      "runtime": {
+        "nodeName": "REPLACE_WITH_NODE",
+        "envConfigMap": "rtss-evaluation-env"
+      },
+      "timing": {
+        "periodUs": 10000,
+        "wcetUs": 1757,
+        "deadlineUs": 10000,
+        "wcrtUs": 1757
+      },
+      "readinessProbe": {
+        "exec": {
+          "command": [
+            "/bin/sh",
+            "-c",
+            "test -f /tmp/rtss-ready"
+          ]
+        },
+        "periodSeconds": 1
+      },
+      "data_label": {
+        "reads": [
+          {
+            "name": "plan",
+            "size_bytes": 256
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,150 @@
+{
+  "1": {
+    "2d-perception": {
+      "n": 30,
+      "cpu_max_ns": 1004440,
+      "c_us": 1055,
+      "wall_max_us": 1002.452,
+      "image": "rtss-2d-perception:ticks-capture-v1",
+      "first_job": 1323,
+      "last_job": 1352
+    },
+    "3d-perception": {
+      "n": 30,
+      "cpu_max_ns": 2831520,
+      "c_us": 2974,
+      "wall_max_us": 2829.034,
+      "image": "rtss-3d-perception:ticks-capture-v1",
+      "first_job": 437,
+      "last_job": 466
+    },
+    "perception-fusion": {
+      "n": 30,
+      "cpu_max_ns": 13303520,
+      "c_us": 13969,
+      "wall_max_us": 13301.081,
+      "image": "rtss-perception-fusion:ticks-capture-v1",
+      "first_job": 437,
+      "last_job": 466
+    },
+    "tracking": {
+      "n": 30,
+      "cpu_max_ns": 27800240,
+      "c_us": 29191,
+      "wall_max_us": 27797.777,
+      "image": "rtss-tracking:ticks-capture-v1",
+      "first_job": 437,
+      "last_job": 466
+    },
+    "prediction": {
+      "n": 30,
+      "cpu_max_ns": 9313160,
+      "c_us": 9779,
+      "wall_max_us": 9311.152,
+      "image": "rtss-prediction:ticks-capture-v1",
+      "first_job": 437,
+      "last_job": 466
+    },
+    "localization": {
+      "n": 30,
+      "cpu_max_ns": 3634280,
+      "c_us": 3816,
+      "wall_max_us": 3632.284,
+      "image": "rtss-localization:ticks-capture-v1",
+      "first_job": 427,
+      "last_job": 456
+    },
+    "planning": {
+      "n": 30,
+      "cpu_max_ns": 36255600,
+      "c_us": 38069,
+      "wall_max_us": 36253.358,
+      "image": "rtss-planning:ticks-capture-v1",
+      "first_job": 427,
+      "last_job": 456
+    },
+    "control": {
+      "n": 30,
+      "cpu_max_ns": 1672880,
+      "c_us": 1757,
+      "wall_max_us": 1672.42,
+      "image": "rtss-control:ticks-capture-v1",
+      "first_job": 4263,
+      "last_job": 4292
+    }
+  },
+  "2": {
+    "2d-perception": {
+      "n": 50,
+      "cpu_max_ns": 1002440,
+      "c_us": 1053,
+      "wall_max_us": 1001.852,
+      "image": "rtss-2d-perception:ticks-capture-v1",
+      "first_job": 1318,
+      "last_job": 1367
+    },
+    "3d-perception": {
+      "n": 50,
+      "cpu_max_ns": 2774800,
+      "c_us": 2914,
+      "wall_max_us": 2773.112,
+      "image": "rtss-3d-perception:ticks-capture-v1",
+      "first_job": 435,
+      "last_job": 484
+    },
+    "perception-fusion": {
+      "n": 50,
+      "cpu_max_ns": 26306320,
+      "c_us": 27622,
+      "wall_max_us": 26304.029,
+      "image": "rtss-perception-fusion:ticks-capture-v2",
+      "first_job": 435,
+      "last_job": 484
+    },
+    "tracking": {
+      "n": 50,
+      "cpu_max_ns": 27850400,
+      "c_us": 29243,
+      "wall_max_us": 27847.727,
+      "image": "rtss-tracking:ticks-capture-v1",
+      "first_job": 425,
+      "last_job": 474
+    },
+    "prediction": {
+      "n": 50,
+      "cpu_max_ns": 18371800,
+      "c_us": 19291,
+      "wall_max_us": 18368.656,
+      "image": "rtss-prediction:ticks-capture-v2",
+      "first_job": 435,
+      "last_job": 484
+    },
+    "localization": {
+      "n": 50,
+      "cpu_max_ns": 3624280,
+      "c_us": 3806,
+      "wall_max_us": 3621.602,
+      "image": "rtss-localization:ticks-capture-v1",
+      "first_job": 425,
+      "last_job": 474
+    },
+    "planning": {
+      "n": 50,
+      "cpu_max_ns": 36239920,
+      "c_us": 38052,
+      "wall_max_us": 36237.346,
+      "image": "rtss-planning:ticks-capture-v1",
+      "first_job": 425,
+      "last_job": 474
+    },
+    "control": {
+      "n": 50,
+      "cpu_max_ns": 1682200,
+      "c_us": 1767,
+      "wall_max_us": 1680.1,
+      "image": "rtss-control:ticks-capture-v1",
+      "first_job": 4243,
+      "last_job": 4292
+    }
+  }
+}

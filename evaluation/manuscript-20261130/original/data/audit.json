@@ -1,0 +1,292 @@
+{
+  "status": "passed",
+  "summary_sha256": "02837a54ea4d76b07f0b7ec8c142cf45d1aed84295b3d01dc4557abf0b869a46",
+  "runs": 100,
+  "packet_rows": 2438884,
+  "phase_vectors": {
+    "1": [
+      937,
+      46018,
+      48992,
+      62961,
+      92152,
+      98115,
+      1931,
+      0
+    ],
+    "2": [
+      772,
+      22853,
+      25827,
+      53449,
+      82640,
+      98115,
+      1931,
+      0
+    ]
+  },
+  "task_order": [
+    "2d-perception",
+    "3d-perception",
+    "perception-fusion",
+    "tracking",
+    "prediction",
+    "localization",
+    "planning",
+    "control"
+  ],
+  "grid_checks": 1600,
+  "grid_max_abs_median_us": 17.0,
+  "grid_max_abs_individual_us": 234,
+  "vanilla_planning_kill_delta_us": [
+    -69962,
+    -49962,
+    9934,
+    40033,
+    -28963,
+    50852,
+    -29967,
+    -74,
+    9930,
+    -49975,
+    -19976,
+    -69967,
+    -59967,
+    -79968,
+    -39972,
+    20020,
+    60014,
+    -40014,
+    -49998,
+    -9944,
+    60004,
+    -49999,
+    -79986,
+    -49986,
+    20023,
+    -39985,
+    10002,
+    -29980,
+    -9979,
+    -19984,
+    20022,
+    40030,
+    30019,
+    -40080,
+    9917,
+    20045,
+    30018,
+    -49973,
+    30,
+    -40070,
+    -29978,
+    49940,
+    20028,
+    -9971,
+    40020,
+    40016,
+    -29974,
+    20019,
+    -79975,
+    20022
+  ],
+  "observed_response": {
+    "v1/2d-perception": {
+      "n": 60660,
+      "max_us": 1064
+    },
+    "v1/3d-perception": {
+      "n": 20011,
+      "max_us": 2847
+    },
+    "v1/perception-fusion": {
+      "n": 20020,
+      "max_us": 13395
+    },
+    "v1/tracking": {
+      "n": 20017,
+      "max_us": 27977
+    },
+    "v1/prediction": {
+      "n": 20010,
+      "max_us": 9382
+    },
+    "v1/localization": {
+      "n": 20010,
+      "max_us": 3796
+    },
+    "v1/planning": {
+      "n": 20016,
+      "max_us": 36331
+    },
+    "v1/control": {
+      "n": 200190,
+      "max_us": 1848
+    },
+    "v2/2d-perception": {
+      "n": 30326,
+      "max_us": 1058
+    },
+    "v2/3d-perception": {
+      "n": 10005,
+      "max_us": 2904
+    },
+    "v2/perception-fusion": {
+      "n": 10007,
+      "max_us": 26373
+    },
+    "v2/tracking": {
+      "n": 10008,
+      "max_us": 27917
+    },
+    "v2/prediction": {
+      "n": 10014,
+      "max_us": 18475
+    },
+    "v2/localization": {
+      "n": 10023,
+      "max_us": 3735
+    },
+    "v2/planning": {
+      "n": 10014,
+      "max_us": 36324
+    },
+    "v2/control": {
+      "n": 100094,
+      "max_us": 1714
+    }
+  },
+  "response_over_declared_c": {
+    "v1/2d-perception": {
+      "n": 60660,
+      "over_c": 2,
+      "c_us": 1055,
+      "max_us": 1064
+    },
+    "v1/3d-perception": {
+      "n": 20011,
+      "over_c": 0,
+      "c_us": 2974,
+      "max_us": 2847
+    },
+    "v1/perception-fusion": {
+      "n": 20020,
+      "over_c": 0,
+      "c_us": 13969,
+      "max_us": 13395
+    },
+    "v1/tracking": {
+      "n": 20017,
+      "over_c": 0,
+      "c_us": 29191,
+      "max_us": 27977
+    },
+    "v1/prediction": {
+      "n": 20010,
+      "over_c": 0,
+      "c_us": 9779,
+      "max_us": 9382
+    },
+    "v1/localization": {
+      "n": 20010,
+      "over_c": 0,
+      "c_us": 3816,
+      "max_us": 3796
+    },
+    "v1/planning": {
+      "n": 20016,
+      "over_c": 0,
+      "c_us": 38069,
+      "max_us": 36331
+    },
+    "v1/control": {
+      "n": 200190,
+      "over_c": 15,
+      "c_us": 1757,
+      "max_us": 1848
+    },
+    "v2/2d-perception": {
+      "n": 30326,
+      "over_c": 2,
+      "c_us": 1055,
+      "max_us": 1058
+    },
+    "v2/3d-perception": {
+      "n": 10005,
+      "over_c": 0,
+      "c_us": 2974,
+      "max_us": 2904
+    },
+    "v2/perception-fusion": {
+      "n": 10007,
+      "over_c": 0,
+      "c_us": 27622,
+      "max_us": 26373
+    },
+    "v2/tracking": {
+      "n": 10008,
+      "over_c": 0,
+      "c_us": 29191,
+      "max_us": 27917
+    },
+    "v2/prediction": {
+      "n": 10014,
+      "over_c": 0,
+      "c_us": 19291,
+      "max_us": 18475
+    },
+    "v2/localization": {
+      "n": 10023,
+      "over_c": 0,
+      "c_us": 3816,
+      "max_us": 3735
+    },
+    "v2/planning": {
+      "n": 10014,
+      "over_c": 0,
+      "c_us": 38069,
+      "max_us": 36324
+    },
+    "v2/control": {
+      "n": 100094,
+      "over_c": 0,
+      "c_us": 1757,
+      "max_us": 1714
+    }
+  },
+  "update_handoffs": {
+    "dynamic/perception-fusion->tracking": {
+      "samples": 5005,
+      "latest_released_unfinished": 0,
+      "minimum_timestamp_separation_us": 1237,
+      "lag_histogram": {
+        "0": 5005
+      }
+    },
+    "dynamic/prediction->planning": {
+      "samples": 5005,
+      "latest_released_unfinished": 0,
+      "minimum_timestamp_separation_us": 814,
+      "lag_histogram": {
+        "0": 5005
+      }
+    },
+    "static/perception-fusion->tracking": {
+      "samples": 5003,
+      "latest_released_unfinished": 5003,
+      "minimum_timestamp_separation_us": 11986,
+      "lag_histogram": {
+        "1": 5003
+      }
+    },
+    "static/prediction->planning": {
+      "samples": 5009,
+      "latest_released_unfinished": 5009,
+      "minimum_timestamp_separation_us": 8283,
+      "lag_histogram": {
+        "1": 5009
+      }
+    }
+  },
+  "original_summary_sha256": "012c3bf2415a04a800e95b6d80ee19249a9820faa9de3e483b24d462d0a819ad"
+}

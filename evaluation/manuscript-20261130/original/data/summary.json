@@ -1,0 +1,7707 @@
+{
+  "status": "measured",
+  "cleaned": true,
+  "repetitions": 50,
+  "runs": [
+    {
+      "repeat": 1,
+      "mode": "vanilla",
+      "folder": "01-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1141180.746142069,
+          1141190.756159259
+        ],
+        "after": [
+          1141196.881730676,
+          1141206.891762306
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 427435,
+            "median_us": 366415
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 357473,
+            "median_us": 296468
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 493189,
+            "median_us": 443191
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 423232,
+            "median_us": 373229
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 143692,
+            "median_us": 93698
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 173736,
+            "median_us": 123732
+          }
+        }
+      }
+    },
+    {
+      "repeat": 1,
+      "mode": "proposed",
+      "folder": "01-proposed",
+      "source_ids": {
+        "1481122533": "2d-perception",
+        "497986013": "3d-perception",
+        "3851607262": "localization"
+      },
+      "windows": {
+        "before": [
+          1141217.433360673,
+          1141227.443381675
+        ],
+        "after": [
+          1141234.413194586,
+          1141244.423214801
+        ],
+        "static": [
+          1141254.393063954,
+          1141264.403086377
+        ],
+        "dynamic": [
+          1141269.004071703,
+          1141279.014103903
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215720,
+            "median_us": 154718
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215766,
+            "median_us": 154670
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415722,
+            "median_us": 354712
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238920,
+            "median_us": 177915
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185653,
+            "median_us": 135654
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185684,
+            "median_us": 145491
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385643,
+            "median_us": 345489
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208844,
+            "median_us": 168656
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133558,
+            "median_us": 83558
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133591,
+            "median_us": 93392
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133546,
+            "median_us": 93395
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133583,
+            "median_us": 93395
+          }
+        }
+      }
+    },
+    {
+      "repeat": 2,
+      "mode": "vanilla",
+      "folder": "02-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1141289.233255575,
+          1141299.243275701
+        ],
+        "after": [
+          1141305.353261982,
+          1141315.36328175
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 363314,
+            "median_us": 302310
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 313352,
+            "median_us": 252342
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 431607,
+            "median_us": 391442
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 381643,
+            "median_us": 341452
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 135911,
+            "median_us": 95743
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185946,
+            "median_us": 145756
+          }
+        }
+      }
+    },
+    {
+      "repeat": 2,
+      "mode": "proposed",
+      "folder": "02-proposed",
+      "source_ids": {
+        "547495615": "2d-perception",
+        "1436226315": "3d-perception",
+        "1298015053": "localization"
+      },
+      "windows": {
+        "before": [
+          1141325.978285967,
+          1141335.988301377
+        ],
+        "after": [
+          1141342.974115535,
+          1141352.984146477
+        ],
+        "dynamic": [
+          1141362.688222065,
+          1141372.698267439
+        ],
+        "static": [
+          1141377.278871933,
+          1141387.288031732
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215689,
+            "median_us": 154691
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215733,
+            "median_us": 154727
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238931,
+            "median_us": 177846
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415711,
+            "median_us": 354699
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185615,
+            "median_us": 135622
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185655,
+            "median_us": 135663
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208853,
+            "median_us": 168657
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385637,
+            "median_us": 335639
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133521,
+            "median_us": 83524
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133559,
+            "median_us": 83565
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133593,
+            "median_us": 93394
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133538,
+            "median_us": 83541
+          }
+        }
+      }
+    },
+    {
+      "repeat": 3,
+      "mode": "vanilla",
+      "folder": "03-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1141398.095101752,
+          1141408.105123559
+        ],
+        "after": [
+          1141413.633995224,
+          1141423.644027427
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 367535,
+            "median_us": 306530
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 377469,
+            "median_us": 316460
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 340469,
+            "median_us": 290493
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 350407,
+            "median_us": 310276
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 143552,
+            "median_us": 93567
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 153490,
+            "median_us": 113357
+          }
+        }
+      }
+    },
+    {
+      "repeat": 3,
+      "mode": "proposed",
+      "folder": "03-proposed",
+      "source_ids": {
+        "1669444915": "2d-perception",
+        "977376471": "3d-perception",
+        "3053764510": "localization"
+      },
+      "windows": {
+        "before": [
+          1141435.168882169,
+          1141445.178907753
+        ],
+        "after": [
+          1141451.446483145,
+          1141461.452035091
+        ],
+        "static": [
+          1141471.784021661,
+          1141481.794058898
+        ],
+        "dynamic": [
+          1141486.30152022,
+          1141496.31155109
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215738,
+            "median_us": 154734
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215764,
+            "median_us": 154703
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415717,
+            "median_us": 354716
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238920,
+            "median_us": 177914
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185664,
+            "median_us": 135720
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185687,
+            "median_us": 135695
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385645,
+            "median_us": 345489
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208839,
+            "median_us": 168656
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133569,
+            "median_us": 83618
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133590,
+            "median_us": 83596
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133545,
+            "median_us": 93394
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133580,
+            "median_us": 93395
+          }
+        }
+      }
+    },
+    {
+      "repeat": 4,
+      "mode": "vanilla",
+      "folder": "04-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1141507.549936916,
+          1141517.559977844
+        ],
+        "after": [
+          1141523.545446986,
+          1141533.555486498
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 359338,
+            "median_us": 298333
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 399371,
+            "median_us": 338365
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 330977,
+            "median_us": 280978
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 371007,
+            "median_us": 330840
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 169368,
+            "median_us": 119367
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 209399,
+            "median_us": 169234
+          }
+        }
+      }
+    },
+    {
+      "repeat": 4,
+      "mode": "proposed",
+      "folder": "04-proposed",
+      "source_ids": {
+        "871260142": "2d-perception",
+        "1632004547": "3d-perception",
+        "543573508": "localization"
+      },
+      "windows": {
+        "before": [
+          1141543.978938299,
+          1141553.988972117
+        ],
+        "after": [
+          1141559.773892359,
+          1141569.783924749
+        ],
+        "static": [
+          1141579.964042228,
+          1141589.974074117
+        ],
+        "dynamic": [
+          1141594.502015929,
+          1141604.512048833
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215765,
+            "median_us": 154762
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215706,
+            "median_us": 154697
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415751,
+            "median_us": 354743
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238936,
+            "median_us": 177846
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185689,
+            "median_us": 135694
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185632,
+            "median_us": 135639
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385672,
+            "median_us": 335673
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208851,
+            "median_us": 168653
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133593,
+            "median_us": 83594
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133531,
+            "median_us": 83536
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133575,
+            "median_us": 83580
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133592,
+            "median_us": 93393
+          }
+        }
+      }
+    },
+    {
+      "repeat": 5,
+      "mode": "vanilla",
+      "folder": "05-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1141616.152629089,
+          1141626.162659012
+        ],
+        "after": [
+          1141632.185696287,
+          1141642.195730819
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 356438,
+            "median_us": 295437
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 327475,
+            "median_us": 266462
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 336275,
+            "median_us": 296144
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 306308,
+            "median_us": 256327
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 228690,
+            "median_us": 188563
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 198728,
+            "median_us": 148736
+          }
+        }
+      }
+    },
+    {
+      "repeat": 5,
+      "mode": "proposed",
+      "folder": "05-proposed",
+      "source_ids": {
+        "2014114495": "2d-perception",
+        "1629426045": "3d-perception",
+        "1771227327": "localization"
+      },
+      "windows": {
+        "before": [
+          1141652.651563105,
+          1141662.661708143
+        ],
+        "after": [
+          1141669.55899107,
+          1141679.56903848
+        ],
+        "dynamic": [
+          1141689.764040005,
+          1141699.772054169
+        ],
+        "static": [
+          1141704.349098429,
+          1141714.359132957
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215694,
+            "median_us": 154690
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215726,
+            "median_us": 154723
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238938,
+            "median_us": 177918
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415695,
+            "median_us": 354687
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185617,
+            "median_us": 135639
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185650,
+            "median_us": 135653
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208855,
+            "median_us": 158864
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385616,
+            "median_us": 335620
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133520,
+            "median_us": 83543
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133554,
+            "median_us": 83561
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133592,
+            "median_us": 83603
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133521,
+            "median_us": 83522
+          }
+        }
+      }
+    },
+    {
+      "repeat": 6,
+      "mode": "proposed",
+      "folder": "06-proposed",
+      "source_ids": {
+        "3196539687": "2d-perception",
+        "3298920377": "3d-perception",
+        "3968442001": "localization"
+      },
+      "windows": {
+        "before": [
+          1141725.954868529,
+          1141735.964903191
+        ],
+        "after": [
+          1141741.560672331,
+          1141751.570709499
+        ],
+        "dynamic": [
+          1141761.831069795,
+          1141771.841103015
+        ],
+        "static": [
+          1141776.364027758,
+          1141786.374062753
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215736,
+            "median_us": 154735
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215768,
+            "median_us": 154757
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238876,
+            "median_us": 177866
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415737,
+            "median_us": 354729
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185661,
+            "median_us": 135666
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185687,
+            "median_us": 135697
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208795,
+            "median_us": 168655
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385656,
+            "median_us": 335667
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133564,
+            "median_us": 83569
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133590,
+            "median_us": 83600
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133536,
+            "median_us": 93395
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133560,
+            "median_us": 83572
+          }
+        }
+      }
+    },
+    {
+      "repeat": 6,
+      "mode": "vanilla",
+      "folder": "06-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1141796.524013605,
+          1141806.532040052
+        ],
+        "after": [
+          1141812.684035494,
+          1141822.694054767
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 373421,
+            "median_us": 312422
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 424273,
+            "median_us": 362454
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 356151,
+            "median_us": 306151
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 406182,
+            "median_us": 356184
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 148712,
+            "median_us": 98712
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 198743,
+            "median_us": 148743
+          }
+        }
+      }
+    },
+    {
+      "repeat": 7,
+      "mode": "proposed",
+      "folder": "07-proposed",
+      "source_ids": {
+        "2715796864": "2d-perception",
+        "246428061": "3d-perception",
+        "300579651": "localization"
+      },
+      "windows": {
+        "before": [
+          1141833.37931566,
+          1141843.389360375
+        ],
+        "after": [
+          1141849.044704484,
+          1141859.054743266
+        ],
+        "static": [
+          1141869.292108717,
+          1141879.30092303
+        ],
+        "dynamic": [
+          1141883.864024424,
+          1141893.874042158
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215741,
+            "median_us": 154735
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215767,
+            "median_us": 154755
+          },
+          "static": {
+            "samples": 1000,
+            "max_us": 415711,
+            "median_us": 354702.5
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238899,
+            "median_us": 177889
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185664,
+            "median_us": 135672
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185689,
+            "median_us": 135690
+          },
+          "static": {
+            "samples": 1000,
+            "max_us": 385631,
+            "median_us": 340563.5
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208825,
+            "median_us": 158831
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133569,
+            "median_us": 83578
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133593,
+            "median_us": 83598
+          },
+          "static": {
+            "samples": 1000,
+            "max_us": 133536,
+            "median_us": 88467.0
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133562,
+            "median_us": 83572
+          }
+        }
+      }
+    },
+    {
+      "repeat": 7,
+      "mode": "vanilla",
+      "folder": "07-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1141904.158985477,
+          1141914.169002688
+        ],
+        "after": [
+          1141920.220043253,
+          1141930.230076628
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 466195,
+            "median_us": 405192
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 436228,
+            "median_us": 375220
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 437470,
+            "median_us": 397312
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 407507,
+            "median_us": 357499
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 137190,
+            "median_us": 97029
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 207229,
+            "median_us": 157218
+          }
+        }
+      }
+    },
+    {
+      "repeat": 8,
+      "mode": "vanilla",
+      "folder": "08-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1141939.807866313,
+          1141949.817899907
+        ],
+        "after": [
+          1141955.296207835,
+          1141965.306240489
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 466108,
+            "median_us": 405097
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 466034,
+            "median_us": 405033
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 528764,
+            "median_us": 478757
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 528780,
+            "median_us": 478775
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 228813,
+            "median_us": 178811
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 228826,
+            "median_us": 178820
+          }
+        }
+      }
+    },
+    {
+      "repeat": 8,
+      "mode": "proposed",
+      "folder": "08-proposed",
+      "source_ids": {
+        "707574146": "2d-perception",
+        "179099736": "3d-perception",
+        "693363330": "localization"
+      },
+      "windows": {
+        "before": [
+          1141976.921406177,
+          1141986.931437163
+        ],
+        "after": [
+          1141993.159756347,
+          1142003.169788317
+        ],
+        "static": [
+          1142012.648771137,
+          1142022.658807069
+        ],
+        "dynamic": [
+          1142027.160190072,
+          1142037.170228811
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215712,
+            "median_us": 154692
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215729,
+            "median_us": 154729
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415764,
+            "median_us": 354760
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238856,
+            "median_us": 177854
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185626,
+            "median_us": 145492
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185657,
+            "median_us": 135715
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385689,
+            "median_us": 335691
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208782,
+            "median_us": 158795
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133529,
+            "median_us": 93395
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133561,
+            "median_us": 83617
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133591,
+            "median_us": 83594
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133520,
+            "median_us": 83528
+          }
+        }
+      }
+    },
+    {
+      "repeat": 9,
+      "mode": "vanilla",
+      "folder": "09-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1142047.812902529,
+          1142057.822932031
+        ],
+        "after": [
+          1142063.887375146,
+          1142073.897410172
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 368386,
+            "median_us": 307378
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 378316,
+            "median_us": 317213
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 432711,
+            "median_us": 382709
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 442641,
+            "median_us": 402509
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 234175,
+            "median_us": 184170
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 144103,
+            "median_us": 103975
+          }
+        }
+      }
+    },
+    {
+      "repeat": 9,
+      "mode": "proposed",
+      "folder": "09-proposed",
+      "source_ids": {
+        "4290098736": "2d-perception",
+        "2075524509": "3d-perception",
+        "400241272": "localization"
+      },
+      "windows": {
+        "before": [
+          1142085.552602356,
+          1142095.562642629
+        ],
+        "after": [
+          1142101.702564225,
+          1142111.712604309
+        ],
+        "dynamic": [
+          1142121.71187227,
+          1142131.721911143
+        ],
+        "static": [
+          1142136.212668545,
+          1142146.222703247
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215693,
+            "median_us": 154689
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215720,
+            "median_us": 154715
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238931,
+            "median_us": 177916
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415687,
+            "median_us": 354677
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185622,
+            "median_us": 135631
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185650,
+            "median_us": 145494
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208848,
+            "median_us": 168654
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385611,
+            "median_us": 345495
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133524,
+            "median_us": 83528
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133552,
+            "median_us": 93394
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133587,
+            "median_us": 93391
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133511,
+            "median_us": 93393
+          }
+        }
+      }
+    },
+    {
+      "repeat": 10,
+      "mode": "proposed",
+      "folder": "10-proposed",
+      "source_ids": {
+        "1596154928": "2d-perception",
+        "980768622": "3d-perception",
+        "976818604": "localization"
+      },
+      "windows": {
+        "before": [
+          1142157.382307983,
+          1142167.392340195
+        ],
+        "after": [
+          1142174.198411455,
+          1142184.208423929
+        ],
+        "dynamic": [
+          1142193.79316521,
+          1142203.803191612
+        ],
+        "static": [
+          1142208.392028463,
+          1142218.402061945
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215723,
+            "median_us": 154723
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215752,
+            "median_us": 154745
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238849,
+            "median_us": 177839
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415711,
+            "median_us": 354700
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185648,
+            "median_us": 145488
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185671,
+            "median_us": 145490
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208773,
+            "median_us": 168659
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385633,
+            "median_us": 345491
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133548,
+            "median_us": 93393
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133576,
+            "median_us": 93391
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133509,
+            "median_us": 93395
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133534,
+            "median_us": 93397
+          }
+        }
+      }
+    },
+    {
+      "repeat": 10,
+      "mode": "vanilla",
+      "folder": "10-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1142228.786120081,
+          1142238.796155535
+        ],
+        "after": [
+          1142244.776413824,
+          1142254.786451716
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 467815,
+            "median_us": 406805
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 417840,
+            "median_us": 356828
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 534255,
+            "median_us": 484243
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 484270,
+            "median_us": 444088
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 150904,
+            "median_us": 100895
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 200918,
+            "median_us": 160739
+          }
+        }
+      }
+    },
+    {
+      "repeat": 11,
+      "mode": "vanilla",
+      "folder": "11-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1142264.965877271,
+          1142274.975901423
+        ],
+        "after": [
+          1142281.006201612,
+          1142291.016237408
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 426341,
+            "median_us": 365334
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 406365,
+            "median_us": 345362
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 408223,
+            "median_us": 358226
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 388247,
+            "median_us": 348100
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 204066,
+            "median_us": 154068
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 184094,
+            "median_us": 143947
+          }
+        }
+      }
+    },
+    {
+      "repeat": 11,
+      "mode": "proposed",
+      "folder": "11-proposed",
+      "source_ids": {
+        "1689203296": "2d-perception",
+        "4000941563": "3d-perception",
+        "292073737": "localization"
+      },
+      "windows": {
+        "before": [
+          1142302.707848669,
+          1142312.708605962
+        ],
+        "after": [
+          1142318.873711488,
+          1142328.883754912
+        ],
+        "dynamic": [
+          1142338.491798396,
+          1142348.501836337
+        ],
+        "static": [
+          1142353.012019971,
+          1142363.020038753
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1000,
+            "max_us": 215761,
+            "median_us": 154762.5
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215695,
+            "median_us": 154693
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238888,
+            "median_us": 177891
+          },
+          "static": {
+            "samples": 1000,
+            "max_us": 415758,
+            "median_us": 354751.0
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1000,
+            "max_us": 185691,
+            "median_us": 140590.5
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185619,
+            "median_us": 135629
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208819,
+            "median_us": 168657
+          },
+          "static": {
+            "samples": 1000,
+            "max_us": 385679,
+            "median_us": 340585.5
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1000,
+            "max_us": 133592,
+            "median_us": 88489.5
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133525,
+            "median_us": 83531
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133557,
+            "median_us": 93398
+          },
+          "static": {
+            "samples": 1000,
+            "max_us": 133581,
+            "median_us": 88489.5
+          }
+        }
+      }
+    },
+    {
+      "repeat": 12,
+      "mode": "proposed",
+      "folder": "12-proposed",
+      "source_ids": {
+        "1919983003": "2d-perception",
+        "3699114539": "3d-perception",
+        "2433590878": "localization"
+      },
+      "windows": {
+        "before": [
+          1142374.162818497,
+          1142384.172852293
+        ],
+        "after": [
+          1142389.902240528,
+          1142399.912272824
+        ],
+        "dynamic": [
+          1142410.212277614,
+          1142420.222312473
+        ],
+        "static": [
+          1142424.693988481,
+          1142434.704025529
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215739,
+            "median_us": 154737
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215769,
+            "median_us": 154757
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238863,
+            "median_us": 177862
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415724,
+            "median_us": 354720
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185661,
+            "median_us": 135668
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185693,
+            "median_us": 145489
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208789,
+            "median_us": 168655
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385647,
+            "median_us": 345486
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133570,
+            "median_us": 83573
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133596,
+            "median_us": 93391
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133526,
+            "median_us": 93393
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133550,
+            "median_us": 93394
+          }
+        }
+      }
+    },
+    {
+      "repeat": 12,
+      "mode": "vanilla",
+      "folder": "12-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1142445.879830428,
+          1142455.889865962
+        ],
+        "after": [
+          1142461.966280602,
+          1142471.976312082
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 468599,
+            "median_us": 407597
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 398632,
+            "median_us": 337625
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 446217,
+            "median_us": 396226
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 376246,
+            "median_us": 336089
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 139002,
+            "median_us": 89012
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 169032,
+            "median_us": 128869
+          }
+        }
+      }
+    },
+    {
+      "repeat": 13,
+      "mode": "vanilla",
+      "folder": "13-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1142481.568642635,
+          1142491.578677332
+        ],
+        "after": [
+          1142497.04879618,
+          1142507.058832269
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 461585,
+            "median_us": 400581
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 401618,
+            "median_us": 340603
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 432890,
+            "median_us": 392720
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 372917,
+            "median_us": 322915
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 132091,
+            "median_us": 91920
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 172115,
+            "median_us": 122111
+          }
+        }
+      }
+    },
+    {
+      "repeat": 13,
+      "mode": "proposed",
+      "folder": "13-proposed",
+      "source_ids": {
+        "1019637345": "2d-perception",
+        "2693572601": "3d-perception",
+        "2491396982": "localization"
+      },
+      "windows": {
+        "before": [
+          1142518.108026668,
+          1142528.116052156
+        ],
+        "after": [
+          1142535.04997395,
+          1142545.059999606
+        ],
+        "static": [
+          1142554.90867157,
+          1142564.91869253
+        ],
+        "dynamic": [
+          1142569.560023552,
+          1142579.570057992
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215680,
+            "median_us": 154673
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215710,
+            "median_us": 154699
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415741,
+            "median_us": 354739
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238926,
+            "median_us": 177923
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185691,
+            "median_us": 145489
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185631,
+            "median_us": 135643
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385661,
+            "median_us": 345492
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208855,
+            "median_us": 158861
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133592,
+            "median_us": 93395
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133533,
+            "median_us": 83542
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133569,
+            "median_us": 93399
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133587,
+            "median_us": 83599
+          }
+        }
+      }
+    },
+    {
+      "repeat": 14,
+      "mode": "vanilla",
+      "folder": "14-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1142589.777826829,
+          1142599.787848217
+        ],
+        "after": [
+          1142605.904801918,
+          1142615.914813345
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 434465,
+            "median_us": 373462
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 354497,
+            "median_us": 293488
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 501365,
+            "median_us": 451407
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 421393,
+            "median_us": 381218
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 233115,
+            "median_us": 183164
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 153147,
+            "median_us": 112974
+          }
+        }
+      }
+    },
+    {
+      "repeat": 14,
+      "mode": "proposed",
+      "folder": "14-proposed",
+      "source_ids": {
+        "3752114593": "2d-perception",
+        "4163320713": "3d-perception",
+        "18803421": "localization"
+      },
+      "windows": {
+        "before": [
+          1142626.680027437,
+          1142636.688051996
+        ],
+        "after": [
+          1142643.106345295,
+          1142653.116372792
+        ],
+        "dynamic": [
+          1142663.292122365,
+          1142673.302163657
+        ],
+        "static": [
+          1142677.797331631,
+          1142687.807363531
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215754,
+            "median_us": 154755
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215685,
+            "median_us": 154682
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238883,
+            "median_us": 177881
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415746,
+            "median_us": 354737
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185679,
+            "median_us": 135690
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185608,
+            "median_us": 145485
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208809,
+            "median_us": 168653
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385665,
+            "median_us": 345499
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133585,
+            "median_us": 83596
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133511,
+            "median_us": 93387
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133548,
+            "median_us": 93393
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133564,
+            "median_us": 93403
+          }
+        }
+      }
+    },
+    {
+      "repeat": 15,
+      "mode": "proposed",
+      "folder": "15-proposed",
+      "source_ids": {
+        "559621325": "2d-perception",
+        "282817122": "3d-perception",
+        "3888984767": "localization"
+      },
+      "windows": {
+        "before": [
+          1142698.83690153,
+          1142708.842929751
+        ],
+        "after": [
+          1142714.636025495,
+          1142724.644557585
+        ],
+        "static": [
+          1142734.590472145,
+          1142744.600506209
+        ],
+        "dynamic": [
+          1142749.08802845,
+          1142759.096056429
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215763,
+            "median_us": 154680
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215700,
+            "median_us": 154695
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415733,
+            "median_us": 354729
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238922,
+            "median_us": 177920
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185681,
+            "median_us": 135685
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185627,
+            "median_us": 135655
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385657,
+            "median_us": 345492
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208842,
+            "median_us": 168650
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133592,
+            "median_us": 83597
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133525,
+            "median_us": 83559
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133562,
+            "median_us": 93395
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133582,
+            "median_us": 93394
+          }
+        }
+      }
+    },
+    {
+      "repeat": 15,
+      "mode": "vanilla",
+      "folder": "15-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1142768.652833989,
+          1142778.662866589
+        ],
+        "after": [
+          1142784.699564313,
+          1142794.709593285
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 458728,
+            "median_us": 397716
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 418756,
+            "median_us": 357747
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 428650,
+            "median_us": 378656
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 388675,
+            "median_us": 338677
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 225160,
+            "median_us": 175165
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185186,
+            "median_us": 135187
+          }
+        }
+      }
+    },
+    {
+      "repeat": 16,
+      "mode": "vanilla",
+      "folder": "16-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1142804.276442432,
+          1142814.284029269
+        ],
+        "after": [
+          1142819.76912352,
+          1142829.779158472
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 360339,
+            "median_us": 299330
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 380359,
+            "median_us": 319361
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 420261,
+            "median_us": 380114
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 440285,
+            "median_us": 390290
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 227070,
+            "median_us": 186930
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 147098,
+            "median_us": 97104
+          }
+        }
+      }
+    },
+    {
+      "repeat": 16,
+      "mode": "proposed",
+      "folder": "16-proposed",
+      "source_ids": {
+        "2933126370": "2d-perception",
+        "174143743": "3d-perception",
+        "1061139368": "localization"
+      },
+      "windows": {
+        "before": [
+          1142841.547877741,
+          1142851.557907658
+        ],
+        "after": [
+          1142857.349662643,
+          1142867.359697896
+        ],
+        "static": [
+          1142877.436851522,
+          1142887.441662459
+        ],
+        "dynamic": [
+          1142891.916024078,
+          1142901.921684402
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215712,
+            "median_us": 154702
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215734,
+            "median_us": 154729
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415764,
+            "median_us": 354763
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238852,
+            "median_us": 177851
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185631,
+            "median_us": 135633
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185658,
+            "median_us": 135660
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385686,
+            "median_us": 335691
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208778,
+            "median_us": 168652
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133535,
+            "median_us": 83536
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133563,
+            "median_us": 83567
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133592,
+            "median_us": 83597
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133520,
+            "median_us": 93392
+          }
+        }
+      }
+    },
+    {
+      "repeat": 17,
+      "mode": "vanilla",
+      "folder": "17-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1142912.721519823,
+          1142922.731564756
+        ],
+        "after": [
+          1142928.771369053,
+          1142938.781409992
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 291399,
+            "median_us": 230392
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 351413,
+            "median_us": 290323
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 334034,
+            "median_us": 284041
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 394051,
+            "median_us": 344056
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 157736,
+            "median_us": 107741
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 217754,
+            "median_us": 167759
+          }
+        }
+      }
+    },
+    {
+      "repeat": 17,
+      "mode": "proposed",
+      "folder": "17-proposed",
+      "source_ids": {
+        "1023136629": "2d-perception",
+        "3293618603": "3d-perception",
+        "1717292234": "localization"
+      },
+      "windows": {
+        "before": [
+          1142949.978613527,
+          1142959.988652621
+        ],
+        "after": [
+          1142966.199407522,
+          1142976.209440114
+        ],
+        "static": [
+          1142985.98822113,
+          1142995.998257039
+        ],
+        "dynamic": [
+          1143000.553105754,
+          1143010.563145285
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215737,
+            "median_us": 154736
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215718,
+            "median_us": 154717
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415700,
+            "median_us": 354699
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238851,
+            "median_us": 177849
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185657,
+            "median_us": 135666
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185637,
+            "median_us": 145483
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385620,
+            "median_us": 345492
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208776,
+            "median_us": 158791
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133559,
+            "median_us": 83570
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133544,
+            "median_us": 93390
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133526,
+            "median_us": 93390
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133511,
+            "median_us": 83527
+          }
+        }
+      }
+    },
+    {
+      "repeat": 18,
+      "mode": "proposed",
+      "folder": "18-proposed",
+      "source_ids": {
+        "2066886335": "2d-perception",
+        "1539678602": "3d-perception",
+        "2085992816": "localization"
+      },
+      "windows": {
+        "before": [
+          1143021.540028243,
+          1143031.548027827
+        ],
+        "after": [
+          1143038.311937485,
+          1143048.321973506
+        ],
+        "dynamic": [
+          1143058.512886021,
+          1143068.520021951
+        ],
+        "static": [
+          1143073.092384764,
+          1143083.102416008
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215766,
+            "median_us": 154673
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215756,
+            "median_us": 154757
+          },
+          "dynamic": {
+            "samples": 1000,
+            "max_us": 238910,
+            "median_us": 177908.0
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415736,
+            "median_us": 354734
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185690,
+            "median_us": 135693
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185680,
+            "median_us": 145492
+          },
+          "dynamic": {
+            "samples": 1000,
+            "max_us": 208838,
+            "median_us": 163747.0
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385657,
+            "median_us": 345491
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133593,
+            "median_us": 83597
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133586,
+            "median_us": 93395
+          },
+          "dynamic": {
+            "samples": 1000,
+            "max_us": 133575,
+            "median_us": 88487.0
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133561,
+            "median_us": 93394
+          }
+        }
+      }
+    },
+    {
+      "repeat": 18,
+      "mode": "vanilla",
+      "folder": "18-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1143093.796869136,
+          1143103.806907477
+        ],
+        "after": [
+          1143109.350382876,
+          1143119.360415992
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 462966,
+            "median_us": 401958
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 422952,
+            "median_us": 361954
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 435864,
+            "median_us": 385869
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 395858,
+            "median_us": 345859
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 141137,
+            "median_us": 91144
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 201131,
+            "median_us": 151136
+          }
+        }
+      }
+    },
+    {
+      "repeat": 19,
+      "mode": "proposed",
+      "folder": "19-proposed",
+      "source_ids": {
+        "932184476": "2d-perception",
+        "3267842738": "3d-perception",
+        "3276472808": "localization"
+      },
+      "windows": {
+        "before": [
+          1143129.742498703,
+          1143139.752540675
+        ],
+        "after": [
+          1143146.009170489,
+          1143156.01920317
+        ],
+        "dynamic": [
+          1143165.776594527,
+          1143175.786627415
+        ],
+        "static": [
+          1143180.385886502,
+          1143190.395914532
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215710,
+            "median_us": 154706
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215703,
+            "median_us": 154702
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238864,
+            "median_us": 177861
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415692,
+            "median_us": 354693
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185632,
+            "median_us": 135637
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185625,
+            "median_us": 145483
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208787,
+            "median_us": 158803
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385614,
+            "median_us": 345492
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133534,
+            "median_us": 83542
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133527,
+            "median_us": 93388
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133522,
+            "median_us": 83538
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133519,
+            "median_us": 93396
+          }
+        }
+      }
+    },
+    {
+      "repeat": 19,
+      "mode": "vanilla",
+      "folder": "19-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1143199.896240853,
+          1143209.906274397
+        ],
+        "after": [
+          1143215.940777069,
+          1143225.950814417
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 474468,
+            "median_us": 413468
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 424470,
+            "median_us": 363468
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 538393,
+            "median_us": 488395
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 488391,
+            "median_us": 438395
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 138302,
+            "median_us": 88303
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 188300,
+            "median_us": 138301
+          }
+        }
+      }
+    },
+    {
+      "repeat": 20,
+      "mode": "proposed",
+      "folder": "20-proposed",
+      "source_ids": {
+        "3200265293": "2d-perception",
+        "915457190": "3d-perception",
+        "70396883": "localization"
+      },
+      "windows": {
+        "before": [
+          1143237.642193927,
+          1143247.652232589
+        ],
+        "after": [
+          1143254.51342032,
+          1143264.523457086
+        ],
+        "static": [
+          1143274.681600297,
+          1143284.691633057
+        ],
+        "dynamic": [
+          1143289.168785675,
+          1143299.178820367
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215735,
+            "median_us": 154735
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215739,
+            "median_us": 154738
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415737,
+            "median_us": 354735
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238904,
+            "median_us": 177901
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185658,
+            "median_us": 135664
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185657,
+            "median_us": 145493
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385658,
+            "median_us": 335683
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208839,
+            "median_us": 158832
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133561,
+            "median_us": 83570
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133562,
+            "median_us": 93392
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133563,
+            "median_us": 83592
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133573,
+            "median_us": 83571
+          }
+        }
+      }
+    },
+    {
+      "repeat": 20,
+      "mode": "vanilla",
+      "folder": "20-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1143309.871237246,
+          1143319.881268612
+        ],
+        "after": [
+          1143325.304920499,
+          1143335.314953792
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 459371,
+            "median_us": 398372
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 449427,
+            "median_us": 388421
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 428608,
+            "median_us": 378629
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 418675,
+            "median_us": 378504
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 228204,
+            "median_us": 178222
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 218267,
+            "median_us": 178104
+          }
+        }
+      }
+    },
+    {
+      "repeat": 21,
+      "mode": "proposed",
+      "folder": "21-proposed",
+      "source_ids": {
+        "2944671817": "2d-perception",
+        "1504859497": "3d-perception",
+        "339035668": "localization"
+      },
+      "windows": {
+        "before": [
+          1143347.006982657,
+          1143357.017020881
+        ],
+        "after": [
+          1143363.274343535,
+          1143373.284375432
+        ],
+        "static": [
+          1143382.892018854,
+          1143392.902053654
+        ],
+        "dynamic": [
+          1143397.376027293,
+          1143407.38403004
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215695,
+            "median_us": 154695
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215698,
+            "median_us": 154696
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415704,
+            "median_us": 354703
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238876,
+            "median_us": 177878
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185618,
+            "median_us": 145494
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185619,
+            "median_us": 135627
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385628,
+            "median_us": 345492
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208799,
+            "median_us": 158820
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133522,
+            "median_us": 93392
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133525,
+            "median_us": 83530
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133532,
+            "median_us": 93396
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133538,
+            "median_us": 83561
+          }
+        }
+      }
+    },
+    {
+      "repeat": 21,
+      "mode": "vanilla",
+      "folder": "21-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1143418.097482772,
+          1143428.107516545
+        ],
+        "after": [
+          1143434.094835666,
+          1143444.104030249
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 379594,
+            "median_us": 318418
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 439598,
+            "median_us": 378593
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 435350,
+            "median_us": 395163
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 495359,
+            "median_us": 445348
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 157109,
+            "median_us": 116918
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 217118,
+            "median_us": 167110
+          }
+        }
+      }
+    },
+    {
+      "repeat": 22,
+      "mode": "vanilla",
+      "folder": "22-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1143454.269068688,
+          1143464.278975697
+        ],
+        "after": [
+          1143470.272028446,
+          1143480.282063032
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 441553,
+            "median_us": 380548
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 391554,
+            "median_us": 330552
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 436881,
+            "median_us": 396669
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 386837,
+            "median_us": 336843
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 150793,
+            "median_us": 110580
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 200751,
+            "median_us": 150756
+          }
+        }
+      }
+    },
+    {
+      "repeat": 22,
+      "mode": "proposed",
+      "folder": "22-proposed",
+      "source_ids": {
+        "1944368562": "2d-perception",
+        "3972863835": "3d-perception",
+        "647755463": "localization"
+      },
+      "windows": {
+        "before": [
+          1143490.978530647,
+          1143500.988561623
+        ],
+        "after": [
+          1143507.748388744,
+          1143517.758427563
+        ],
+        "dynamic": [
+          1143528.160037974,
+          1143538.168027353
+        ],
+        "static": [
+          1143542.689176245,
+          1143552.695679637
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215747,
+            "median_us": 154750
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215752,
+            "median_us": 154754
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238933,
+            "median_us": 177930
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415671,
+            "median_us": 354672
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185671,
+            "median_us": 135676
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185676,
+            "median_us": 135681
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208854,
+            "median_us": 158862
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385594,
+            "median_us": 345488
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133573,
+            "median_us": 83574
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133580,
+            "median_us": 83582
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133591,
+            "median_us": 83596
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133498,
+            "median_us": 93392
+          }
+        }
+      }
+    },
+    {
+      "repeat": 23,
+      "mode": "proposed",
+      "folder": "23-proposed",
+      "source_ids": {
+        "2259468909": "2d-perception",
+        "4146696557": "3d-perception",
+        "3942493470": "localization"
+      },
+      "windows": {
+        "before": [
+          1143564.254352929,
+          1143574.264385549
+        ],
+        "after": [
+          1143580.035476517,
+          1143590.044034554
+        ],
+        "dynamic": [
+          1143600.191844276,
+          1143610.20187529
+        ],
+        "static": [
+          1143614.742305915,
+          1143624.752326256
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215679,
+            "median_us": 154683
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215698,
+            "median_us": 154698
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238872,
+            "median_us": 177873
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415719,
+            "median_us": 354715
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185607,
+            "median_us": 135610
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185619,
+            "median_us": 135625
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208795,
+            "median_us": 168653
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385639,
+            "median_us": 335647
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133509,
+            "median_us": 83516
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133521,
+            "median_us": 83532
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133534,
+            "median_us": 93392
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133541,
+            "median_us": 83548
+          }
+        }
+      }
+    },
+    {
+      "repeat": 23,
+      "mode": "vanilla",
+      "folder": "23-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1143634.387978122,
+          1143644.398012782
+        ],
+        "after": [
+          1143650.386959751,
+          1143660.396995869
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 462243,
+            "median_us": 401242
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 382257,
+            "median_us": 321256
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 435205,
+            "median_us": 395020
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 355218,
+            "median_us": 315015
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 144169,
+            "median_us": 103979
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 164180,
+            "median_us": 123981
+          }
+        }
+      }
+    },
+    {
+      "repeat": 24,
+      "mode": "proposed",
+      "folder": "24-proposed",
+      "source_ids": {
+        "1651726590": "2d-perception",
+        "371578290": "3d-perception",
+        "3938862666": "localization"
+      },
+      "windows": {
+        "before": [
+          1143671.007513737,
+          1143681.016070354
+        ],
+        "after": [
+          1143687.902690914,
+          1143697.912725671
+        ],
+        "dynamic": [
+          1143707.435201946,
+          1143717.445237797
+        ],
+        "static": [
+          1143721.888098083,
+          1143731.89813919
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215756,
+            "median_us": 154757
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215766,
+            "median_us": 154765
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238849,
+            "median_us": 177840
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415698,
+            "median_us": 354693
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185680,
+            "median_us": 145491
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185689,
+            "median_us": 145492
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208770,
+            "median_us": 158784
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385614,
+            "median_us": 345490
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133582,
+            "median_us": 93396
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133594,
+            "median_us": 93394
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133506,
+            "median_us": 83519
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133518,
+            "median_us": 93393
+          }
+        }
+      }
+    },
+    {
+      "repeat": 24,
+      "mode": "vanilla",
+      "folder": "24-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1143742.005929509,
+          1143752.015966494
+        ],
+        "after": [
+          1143758.014304499,
+          1143768.02433807
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 357075,
+            "median_us": 296073
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 307089,
+            "median_us": 246085
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 335613,
+            "median_us": 295481
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 285635,
+            "median_us": 235627
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 135556,
+            "median_us": 95417
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185569,
+            "median_us": 135566
+          }
+        }
+      }
+    },
+    {
+      "repeat": 25,
+      "mode": "proposed",
+      "folder": "25-proposed",
+      "source_ids": {
+        "1567966114": "2d-perception",
+        "2571664217": "3d-perception",
+        "1409843146": "localization"
+      },
+      "windows": {
+        "before": [
+          1143778.568032041,
+          1143788.578069511
+        ],
+        "after": [
+          1143795.349885071,
+          1143805.359919119
+        ],
+        "dynamic": [
+          1143815.54886927,
+          1143825.558904585
+        ],
+        "static": [
+          1143830.083072745,
+          1143840.093108061
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215735,
+            "median_us": 154738
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215755,
+            "median_us": 154750
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238932,
+            "median_us": 177840
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415682,
+            "median_us": 354682
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185661,
+            "median_us": 135669
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185677,
+            "median_us": 135681
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208853,
+            "median_us": 158867
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385606,
+            "median_us": 345488
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133565,
+            "median_us": 83569
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133579,
+            "median_us": 83583
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133593,
+            "median_us": 83609
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133507,
+            "median_us": 93395
+          }
+        }
+      }
+    },
+    {
+      "repeat": 25,
+      "mode": "vanilla",
+      "folder": "25-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1143851.37445886,
+          1143861.375638571
+        ],
+        "after": [
+          1143867.352374026,
+          1143877.362399928
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1000,
+            "max_us": 398590,
+            "median_us": 337589.5
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 418613,
+            "median_us": 357598
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1000,
+            "max_us": 389519,
+            "median_us": 344312.5
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 409449,
+            "median_us": 359449
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1000,
+            "max_us": 184922,
+            "median_us": 139780.5
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 204856,
+            "median_us": 154852
+          }
+        }
+      }
+    },
+    {
+      "repeat": 26,
+      "mode": "vanilla",
+      "folder": "26-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1143886.973862102,
+          1143896.983900617
+        ],
+        "after": [
+          1143902.392032051,
+          1143912.400047253
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 465811,
+            "median_us": 404812
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 425826,
+            "median_us": 364825
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 533234,
+            "median_us": 483244
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 493244,
+            "median_us": 453125
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 227542,
+            "median_us": 177556
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 187555,
+            "median_us": 147437
+          }
+        }
+      }
+    },
+    {
+      "repeat": 26,
+      "mode": "proposed",
+      "folder": "26-proposed",
+      "source_ids": {
+        "2721487206": "2d-perception",
+        "2336575005": "3d-perception",
+        "1519793900": "localization"
+      },
+      "windows": {
+        "before": [
+          1143923.553522725,
+          1143933.563554636
+        ],
+        "after": [
+          1143939.949562379,
+          1143949.959597789
+        ],
+        "dynamic": [
+          1143960.388268919,
+          1143970.398301874
+        ],
+        "static": [
+          1143974.963290043,
+          1143984.973325979
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215766,
+            "median_us": 154766
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215683,
+            "median_us": 154681
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238869,
+            "median_us": 177860
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415714,
+            "median_us": 354713
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185688,
+            "median_us": 135694
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185604,
+            "median_us": 135616
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208790,
+            "median_us": 168645
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385637,
+            "median_us": 335648
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133594,
+            "median_us": 83596
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133507,
+            "median_us": 83516
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133526,
+            "median_us": 93391
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133539,
+            "median_us": 83551
+          }
+        }
+      }
+    },
+    {
+      "repeat": 27,
+      "mode": "proposed",
+      "folder": "27-proposed",
+      "source_ids": {
+        "3267902926": "2d-perception",
+        "1544259556": "3d-perception",
+        "2282462332": "localization"
+      },
+      "windows": {
+        "before": [
+          1143996.707035713,
+          1144006.716082304
+        ],
+        "after": [
+          1144013.597153897,
+          1144023.607185612
+        ],
+        "dynamic": [
+          1144033.513752302,
+          1144043.514670211
+        ],
+        "static": [
+          1144048.048857976,
+          1144058.056448973
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215735,
+            "median_us": 154734
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215752,
+            "median_us": 154751
+          },
+          "dynamic": {
+            "samples": 1000,
+            "max_us": 238840,
+            "median_us": 177840.5
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415689,
+            "median_us": 354686
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185657,
+            "median_us": 145483
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185678,
+            "median_us": 145494
+          },
+          "dynamic": {
+            "samples": 1000,
+            "max_us": 208852,
+            "median_us": 163757.0
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385607,
+            "median_us": 335613
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133561,
+            "median_us": 93399
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133582,
+            "median_us": 93391
+          },
+          "dynamic": {
+            "samples": 1000,
+            "max_us": 133591,
+            "median_us": 88499.5
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133512,
+            "median_us": 83519
+          }
+        }
+      }
+    },
+    {
+      "repeat": 27,
+      "mode": "vanilla",
+      "folder": "27-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1144068.429154191,
+          1144078.439184619
+        ],
+        "after": [
+          1144084.443479392,
+          1144094.453507942
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 405602,
+            "median_us": 344588
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 415604,
+            "median_us": 354605
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 473627,
+            "median_us": 423620
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 483636,
+            "median_us": 433755
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 153052,
+            "median_us": 103045
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 163063,
+            "median_us": 113182
+          }
+        }
+      }
+    },
+    {
+      "repeat": 28,
+      "mode": "proposed",
+      "folder": "28-proposed",
+      "source_ids": {
+        "3859103811": "2d-perception",
+        "3409844121": "3d-perception",
+        "3005587011": "localization"
+      },
+      "windows": {
+        "before": [
+          1144105.107017911,
+          1144115.117055022
+        ],
+        "after": [
+          1144122.01203466,
+          1144132.02207069
+        ],
+        "static": [
+          1144142.348020899,
+          1144152.356025777
+        ],
+        "dynamic": [
+          1144156.819769284,
+          1144166.829804704
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215744,
+            "median_us": 154746
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215759,
+            "median_us": 154760
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415692,
+            "median_us": 354680
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238866,
+            "median_us": 177868
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185667,
+            "median_us": 145494
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185685,
+            "median_us": 145479
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385609,
+            "median_us": 335621
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208788,
+            "median_us": 168653
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133573,
+            "median_us": 93400
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133586,
+            "median_us": 93390
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133511,
+            "median_us": 83526
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133527,
+            "median_us": 93390
+          }
+        }
+      }
+    },
+    {
+      "repeat": 28,
+      "mode": "vanilla",
+      "folder": "28-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1144177.059294449,
+          1144187.06931944
+        ],
+        "after": [
+          1144193.012027494,
+          1144203.02003052
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 464216,
+            "median_us": 403214
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 434236,
+            "median_us": 373231
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 529488,
+            "median_us": 479492
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 499511,
+            "median_us": 459355
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 236777,
+            "median_us": 186784
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 206797,
+            "median_us": 166646
+          }
+        }
+      }
+    },
+    {
+      "repeat": 29,
+      "mode": "vanilla",
+      "folder": "29-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1144212.641672378,
+          1144222.651705334
+        ],
+        "after": [
+          1144228.060532527,
+          1144238.070565961
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 470266,
+            "median_us": 409262
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 460287,
+            "median_us": 399152
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 520587,
+            "median_us": 470604
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 510608,
+            "median_us": 460606
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 223934,
+            "median_us": 173942
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 213957,
+            "median_us": 163953
+          }
+        }
+      }
+    },
+    {
+      "repeat": 29,
+      "mode": "proposed",
+      "folder": "29-proposed",
+      "source_ids": {
+        "542041149": "2d-perception",
+        "355041608": "3d-perception",
+        "4264983845": "localization"
+      },
+      "windows": {
+        "before": [
+          1144248.765102744,
+          1144258.772030786
+        ],
+        "after": [
+          1144264.952031435,
+          1144274.962059976
+        ],
+        "static": [
+          1144284.692365783,
+          1144294.700023161
+        ],
+        "dynamic": [
+          1144299.200341596,
+          1144309.20802947
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215701,
+            "median_us": 154695
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215721,
+            "median_us": 154595
+          },
+          "static": {
+            "samples": 1000,
+            "max_us": 415739,
+            "median_us": 354737.0
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238928,
+            "median_us": 177916
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185621,
+            "median_us": 135625
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185641,
+            "median_us": 135643
+          },
+          "static": {
+            "samples": 1000,
+            "max_us": 385665,
+            "median_us": 340575.5
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208844,
+            "median_us": 168656
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133529,
+            "median_us": 83529
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133544,
+            "median_us": 83545
+          },
+          "static": {
+            "samples": 1000,
+            "max_us": 133566,
+            "median_us": 88484.0
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133584,
+            "median_us": 93394
+          }
+        }
+      }
+    },
+    {
+      "repeat": 30,
+      "mode": "vanilla",
+      "folder": "30-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1144319.512967714,
+          1144329.520027673
+        ],
+        "after": [
+          1144335.616268841,
+          1144345.626300642
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 351099,
+            "median_us": 290086
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 331115,
+            "median_us": 270104
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 326284,
+            "median_us": 276282
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 306306,
+            "median_us": 266144
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 229982,
+            "median_us": 179982
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 210006,
+            "median_us": 169841
+          }
+        }
+      }
+    },
+    {
+      "repeat": 30,
+      "mode": "proposed",
+      "folder": "30-proposed",
+      "source_ids": {
+        "1547126418": "2d-perception",
+        "4228174213": "3d-perception",
+        "2106210549": "localization"
+      },
+      "windows": {
+        "before": [
+          1144357.188040973,
+          1144367.196028727
+        ],
+        "after": [
+          1144373.461349708,
+          1144383.471384972
+        ],
+        "static": [
+          1144393.293776668,
+          1144403.303809761
+        ],
+        "dynamic": [
+          1144407.844498123,
+          1144417.852032355
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215723,
+            "median_us": 154718
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215744,
+            "median_us": 154735
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415760,
+            "median_us": 354758
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238839,
+            "median_us": 177842
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185642,
+            "median_us": 145484
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185666,
+            "median_us": 135665
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385683,
+            "median_us": 345491
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208770,
+            "median_us": 158772
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133546,
+            "median_us": 93391
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133566,
+            "median_us": 83569
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133587,
+            "median_us": 93389
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133505,
+            "median_us": 83510
+          }
+        }
+      }
+    },
+    {
+      "repeat": 31,
+      "mode": "vanilla",
+      "folder": "31-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1144428.214599374,
+          1144438.224631771
+        ],
+        "after": [
+          1144444.320310303,
+          1144454.33034362
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 331443,
+            "median_us": 270447
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 351465,
+            "median_us": 290460
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 314384,
+            "median_us": 264392
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 334403,
+            "median_us": 284410
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 196017,
+            "median_us": 146022
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 216033,
+            "median_us": 166042
+          }
+        }
+      }
+    },
+    {
+      "repeat": 31,
+      "mode": "proposed",
+      "folder": "31-proposed",
+      "source_ids": {
+        "2209090041": "2d-perception",
+        "2729303672": "3d-perception",
+        "3188596675": "localization"
+      },
+      "windows": {
+        "before": [
+          1144464.942369542,
+          1144474.952411079
+        ],
+        "after": [
+          1144480.576083017,
+          1144490.586117386
+        ],
+        "dynamic": [
+          1144500.758750437,
+          1144510.768787017
+        ],
+        "static": [
+          1144515.348996365,
+          1144525.356030785
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215747,
+            "median_us": 154740
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215766,
+            "median_us": 154763
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238855,
+            "median_us": 177843
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415705,
+            "median_us": 354700
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185665,
+            "median_us": 135672
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185684,
+            "median_us": 135690
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208775,
+            "median_us": 158780
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385625,
+            "median_us": 335631
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133571,
+            "median_us": 83577
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133591,
+            "median_us": 83596
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133512,
+            "median_us": 83515
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133531,
+            "median_us": 83534
+          }
+        }
+      }
+    },
+    {
+      "repeat": 32,
+      "mode": "vanilla",
+      "folder": "32-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1144536.143329585,
+          1144546.153371595
+        ],
+        "after": [
+          1144552.201125606,
+          1144562.211160841
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 386141,
+            "median_us": 325135
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 426171,
+            "median_us": 365158
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 356435,
+            "median_us": 306431
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 396473,
+            "median_us": 356272
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 168684,
+            "median_us": 118680
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 208728,
+            "median_us": 168525
+          }
+        }
+      }
+    },
+    {
+      "repeat": 32,
+      "mode": "proposed",
+      "folder": "32-proposed",
+      "source_ids": {
+        "1137782657": "2d-perception",
+        "4260712228": "3d-perception",
+        "62332800": "localization"
+      },
+      "windows": {
+        "before": [
+          1144573.772021419,
+          1144583.781667015
+        ],
+        "after": [
+          1144590.599958473,
+          1144600.601565349
+        ],
+        "static": [
+          1144610.304029139,
+          1144620.314062713
+        ],
+        "dynamic": [
+          1144624.884026136,
+          1144634.892025585
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215764,
+            "median_us": 154681
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215694,
+            "median_us": 154682
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415711,
+            "median_us": 354715
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238896,
+            "median_us": 177895
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185689,
+            "median_us": 135698
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185608,
+            "median_us": 145484
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385628,
+            "median_us": 345487
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208820,
+            "median_us": 168658
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133593,
+            "median_us": 83601
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133516,
+            "median_us": 93394
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133538,
+            "median_us": 93393
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133558,
+            "median_us": 93394
+          }
+        }
+      }
+    },
+    {
+      "repeat": 33,
+      "mode": "proposed",
+      "folder": "33-proposed",
+      "source_ids": {
+        "2182815770": "2d-perception",
+        "4021000047": "3d-perception",
+        "2354370939": "localization"
+      },
+      "windows": {
+        "before": [
+          1144646.152027689,
+          1144656.162053826
+        ],
+        "after": [
+          1144662.959493811,
+          1144672.969526403
+        ],
+        "static": [
+          1144682.690470777,
+          1144692.700503471
+        ],
+        "dynamic": [
+          1144697.184031917,
+          1144707.192029038
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215754,
+            "median_us": 154749
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215766,
+            "median_us": 154675
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415697,
+            "median_us": 354697
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238882,
+            "median_us": 177880
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185676,
+            "median_us": 135685
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185688,
+            "median_us": 135692
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385623,
+            "median_us": 345484
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208805,
+            "median_us": 168657
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133581,
+            "median_us": 83587
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133593,
+            "median_us": 83594
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133526,
+            "median_us": 93390
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133544,
+            "median_us": 93394
+          }
+        }
+      }
+    },
+    {
+      "repeat": 33,
+      "mode": "vanilla",
+      "folder": "33-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1144716.852722116,
+          1144726.862753792
+        ],
+        "after": [
+          1144732.859102006,
+          1144742.869132527
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 375917,
+            "median_us": 314915
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 405936,
+            "median_us": 344936
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 347211,
+            "median_us": 297212
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 377141,
+            "median_us": 327144
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 144115,
+            "median_us": 94115
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 174045,
+            "median_us": 124047
+          }
+        }
+      }
+    },
+    {
+      "repeat": 34,
+      "mode": "vanilla",
+      "folder": "34-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1144753.07602388,
+          1144763.086062816
+        ],
+        "after": [
+          1144769.143977139,
+          1144779.154011079
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 463894,
+            "median_us": 402890
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 423814,
+            "median_us": 362810
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 437206,
+            "median_us": 387211
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 397121,
+            "median_us": 347124
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 143905,
+            "median_us": 93909
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 203820,
+            "median_us": 153823
+          }
+        }
+      }
+    },
+    {
+      "repeat": 34,
+      "mode": "proposed",
+      "folder": "34-proposed",
+      "source_ids": {
+        "3640207598": "2d-perception",
+        "1543506443": "3d-perception",
+        "3698539544": "localization"
+      },
+      "windows": {
+        "before": [
+          1144789.73341665,
+          1144799.743455362
+        ],
+        "after": [
+          1144806.664062724,
+          1144816.674094437
+        ],
+        "dynamic": [
+          1144826.510462592,
+          1144836.516037238
+        ],
+        "static": [
+          1144841.012028474,
+          1144851.020042411
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215676,
+            "median_us": 154673
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215697,
+            "median_us": 154689
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238884,
+            "median_us": 177885
+          },
+          "static": {
+            "samples": 1000,
+            "max_us": 415735,
+            "median_us": 354733.0
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185689,
+            "median_us": 135695
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185618,
+            "median_us": 135624
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208807,
+            "median_us": 168654
+          },
+          "static": {
+            "samples": 1000,
+            "max_us": 385658,
+            "median_us": 340577.5
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133591,
+            "median_us": 83596
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133521,
+            "median_us": 83525
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133545,
+            "median_us": 93394
+          },
+          "static": {
+            "samples": 1000,
+            "max_us": 133562,
+            "median_us": 88482.5
+          }
+        }
+      }
+    },
+    {
+      "repeat": 35,
+      "mode": "vanilla",
+      "folder": "35-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1144862.533293764,
+          1144872.543327885
+        ],
+        "after": [
+          1144878.53645569,
+          1144888.546490526
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1002,
+            "max_us": 417341,
+            "median_us": 356334.0
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 427258,
+            "median_us": 366258
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1002,
+            "max_us": 411938,
+            "median_us": 371743.0
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 421856,
+            "median_us": 381738
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1002,
+            "max_us": 200630,
+            "median_us": 160429.0
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 210544,
+            "median_us": 170413
+          }
+        }
+      }
+    },
+    {
+      "repeat": 35,
+      "mode": "proposed",
+      "folder": "35-proposed",
+      "source_ids": {
+        "3488936804": "2d-perception",
+        "3984518762": "3d-perception",
+        "1958426781": "localization"
+      },
+      "windows": {
+        "before": [
+          1144899.149584632,
+          1144909.15961799
+        ],
+        "after": [
+          1144914.85186372,
+          1144924.861902429
+        ],
+        "dynamic": [
+          1144935.113006803,
+          1144945.123040471
+        ],
+        "static": [
+          1144949.739112607,
+          1144959.749148022
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215708,
+            "median_us": 154704
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215725,
+            "median_us": 154724
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238917,
+            "median_us": 177917
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415760,
+            "median_us": 354761
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185631,
+            "median_us": 135636
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185645,
+            "median_us": 135655
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208838,
+            "median_us": 168651
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385690,
+            "median_us": 335696
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133531,
+            "median_us": 83538
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133551,
+            "median_us": 83561
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133578,
+            "median_us": 93392
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133592,
+            "median_us": 83594
+          }
+        }
+      }
+    },
+    {
+      "repeat": 36,
+      "mode": "proposed",
+      "folder": "36-proposed",
+      "source_ids": {
+        "114888247": "2d-perception",
+        "3332974471": "3d-perception",
+        "534440403": "localization"
+      },
+      "windows": {
+        "before": [
+          1144971.578312028,
+          1144981.588347403
+        ],
+        "after": [
+          1144988.402542256,
+          1144998.41258194
+        ],
+        "dynamic": [
+          1145008.549155919,
+          1145018.554449194
+        ],
+        "static": [
+          1145023.063734495,
+          1145033.073765238
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215696,
+            "median_us": 154691
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215725,
+            "median_us": 154723
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238927,
+            "median_us": 177926
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415715,
+            "median_us": 354693
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185614,
+            "median_us": 135618
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185648,
+            "median_us": 145487
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208855,
+            "median_us": 158859
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385630,
+            "median_us": 335633
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133520,
+            "median_us": 83524
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133554,
+            "median_us": 93394
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133591,
+            "median_us": 83596
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133538,
+            "median_us": 83539
+          }
+        }
+      }
+    },
+    {
+      "repeat": 36,
+      "mode": "vanilla",
+      "folder": "36-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1145044.531632815,
+          1145054.541667963
+        ],
+        "after": [
+          1145060.572885766,
+          1145070.582919238
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 408305,
+            "median_us": 347293
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 428350,
+            "median_us": 367329
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 384161,
+            "median_us": 343954
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 404116,
+            "median_us": 363954
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 227689,
+            "median_us": 187483
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 147646,
+            "median_us": 107486
+          }
+        }
+      }
+    },
+    {
+      "repeat": 37,
+      "mode": "proposed",
+      "folder": "37-proposed",
+      "source_ids": {
+        "3776185533": "2d-perception",
+        "640374899": "3d-perception",
+        "4200264023": "localization"
+      },
+      "windows": {
+        "before": [
+          1145081.800442592,
+          1145091.802051043
+        ],
+        "after": [
+          1145097.612132749,
+          1145107.622159611
+        ],
+        "dynamic": [
+          1145117.808041121,
+          1145127.81807932
+        ],
+        "static": [
+          1145132.466178738,
+          1145142.476210449
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215731,
+            "median_us": 154737
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215765,
+            "median_us": 154761
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238888,
+            "median_us": 177875
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415750,
+            "median_us": 354739
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185661,
+            "median_us": 145488
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185686,
+            "median_us": 145491
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208806,
+            "median_us": 168648
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385673,
+            "median_us": 335679
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133565,
+            "median_us": 93398
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133591,
+            "median_us": 93393
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133542,
+            "median_us": 93394
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133574,
+            "median_us": 83584
+          }
+        }
+      }
+    },
+    {
+      "repeat": 37,
+      "mode": "vanilla",
+      "folder": "37-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1145152.766329832,
+          1145162.776364436
+        ],
+        "after": [
+          1145168.765372178,
+          1145178.775404926
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 361346,
+            "median_us": 300328
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 391364,
+            "median_us": 329376
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 402713,
+            "median_us": 352709
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 432742,
+            "median_us": 392587
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 232449,
+            "median_us": 182446
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 162481,
+            "median_us": 122328
+          }
+        }
+      }
+    },
+    {
+      "repeat": 38,
+      "mode": "proposed",
+      "folder": "38-proposed",
+      "source_ids": {
+        "4083063231": "2d-perception",
+        "1811516686": "3d-perception",
+        "1487168652": "localization"
+      },
+      "windows": {
+        "before": [
+          1145190.022253659,
+          1145200.032286074
+        ],
+        "after": [
+          1145206.313135316,
+          1145216.323172017
+        ],
+        "dynamic": [
+          1145226.212211999,
+          1145236.222248556
+        ],
+        "static": [
+          1145240.663044724,
+          1145250.672025785
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215754,
+            "median_us": 154762
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215698,
+            "median_us": 154693
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238903,
+            "median_us": 177901
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415762,
+            "median_us": 354761
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185689,
+            "median_us": 145482
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185622,
+            "median_us": 145489
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208830,
+            "median_us": 168650
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385686,
+            "median_us": 335689
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133591,
+            "median_us": 93393
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133527,
+            "median_us": 93386
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133565,
+            "median_us": 93391
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133591,
+            "median_us": 83595
+          }
+        }
+      }
+    },
+    {
+      "repeat": 38,
+      "mode": "vanilla",
+      "folder": "38-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1145260.293079886,
+          1145270.303114968
+        ],
+        "after": [
+          1145276.356982338,
+          1145286.367013722
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 474832,
+            "median_us": 413821
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 424859,
+            "median_us": 363851
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 532493,
+            "median_us": 482479
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 482511,
+            "median_us": 432522
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 232873,
+            "median_us": 182860
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 182889,
+            "median_us": 132898
+          }
+        }
+      }
+    },
+    {
+      "repeat": 39,
+      "mode": "proposed",
+      "folder": "39-proposed",
+      "source_ids": {
+        "372264954": "2d-perception",
+        "2838969539": "3d-perception",
+        "458950144": "localization"
+      },
+      "windows": {
+        "before": [
+          1145297.019235616,
+          1145307.021075023
+        ],
+        "after": [
+          1145313.973945217,
+          1145323.983962049
+        ],
+        "dynamic": [
+          1145333.785868215,
+          1145343.795901952
+        ],
+        "static": [
+          1145348.292028827,
+          1145358.302062699
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1000,
+            "max_us": 215765,
+            "median_us": 154678.0
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215709,
+            "median_us": 154703
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238914,
+            "median_us": 177906
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415766,
+            "median_us": 354682
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1000,
+            "max_us": 185686,
+            "median_us": 140592.5
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185631,
+            "median_us": 135637
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208837,
+            "median_us": 168657
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385689,
+            "median_us": 345489
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1000,
+            "max_us": 133590,
+            "median_us": 88492.0
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133536,
+            "median_us": 83541
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133573,
+            "median_us": 93397
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133590,
+            "median_us": 93388
+          }
+        }
+      }
+    },
+    {
+      "repeat": 39,
+      "mode": "vanilla",
+      "folder": "39-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1145369.111479967,
+          1145379.121516272
+        ],
+        "after": [
+          1145385.213444266,
+          1145395.223481776
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 413633,
+            "median_us": 352631
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 413663,
+            "median_us": 352659
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 482630,
+            "median_us": 412616
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 482656,
+            "median_us": 432574
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 188542,
+            "median_us": 148382
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 188569,
+            "median_us": 148382
+          }
+        }
+      }
+    },
+    {
+      "repeat": 40,
+      "mode": "vanilla",
+      "folder": "40-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1145404.96266181,
+          1145414.972690315
+        ],
+        "after": [
+          1145422.074791644,
+          1145432.084829678
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 473175,
+            "median_us": 412163
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 433105,
+            "median_us": 372096
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 452028,
+            "median_us": 402029
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 411964,
+            "median_us": 371833
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 149509,
+            "median_us": 99511
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 209438,
+            "median_us": 169313
+          }
+        }
+      }
+    },
+    {
+      "repeat": 40,
+      "mode": "proposed",
+      "folder": "40-proposed",
+      "source_ids": {
+        "272767601": "2d-perception",
+        "1895561071": "3d-perception",
+        "4164900227": "localization"
+      },
+      "windows": {
+        "before": [
+          1145443.942703007,
+          1145453.948444427
+        ],
+        "after": [
+          1145460.745763056,
+          1145470.755807068
+        ],
+        "static": [
+          1145480.712774892,
+          1145490.722816421
+        ],
+        "dynamic": [
+          1145495.348859874,
+          1145505.358897562
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1000,
+            "max_us": 215748,
+            "median_us": 154741.0
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215768,
+            "median_us": 154675
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415711,
+            "median_us": 354712
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238903,
+            "median_us": 177903
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1000,
+            "max_us": 185670,
+            "median_us": 140583.5
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185688,
+            "median_us": 135694
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385637,
+            "median_us": 345487
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208826,
+            "median_us": 158833
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1000,
+            "max_us": 133575,
+            "median_us": 88486.0
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133592,
+            "median_us": 83596
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133538,
+            "median_us": 93397
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133566,
+            "median_us": 83573
+          }
+        }
+      }
+    },
+    {
+      "repeat": 41,
+      "mode": "proposed",
+      "folder": "41-proposed",
+      "source_ids": {
+        "1087723478": "2d-perception",
+        "3188448090": "3d-perception",
+        "932746779": "localization"
+      },
+      "windows": {
+        "before": [
+          1145517.20723009,
+          1145527.216030958
+        ],
+        "after": [
+          1145534.098106754,
+          1145544.108139858
+        ],
+        "dynamic": [
+          1145554.390482064,
+          1145564.400032754
+        ],
+        "static": [
+          1145568.893377053,
+          1145578.903409935
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215771,
+            "median_us": 154678
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215705,
+            "median_us": 154701
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238909,
+            "median_us": 177903
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415759,
+            "median_us": 354760
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185689,
+            "median_us": 145492
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185628,
+            "median_us": 145487
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208827,
+            "median_us": 168654
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385686,
+            "median_us": 345486
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133590,
+            "median_us": 93392
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133535,
+            "median_us": 93393
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133565,
+            "median_us": 93390
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133589,
+            "median_us": 93390
+          }
+        }
+      }
+    },
+    {
+      "repeat": 41,
+      "mode": "vanilla",
+      "folder": "41-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1145589.775716513,
+          1145599.784027221
+        ],
+        "after": [
+          1145605.808540351,
+          1145615.818573817
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 460262,
+            "median_us": 399111
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 430284,
+            "median_us": 369282
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 525171,
+            "median_us": 485003
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 495201,
+            "median_us": 445197
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 224639,
+            "median_us": 184476
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 194668,
+            "median_us": 144665
+          }
+        }
+      }
+    },
+    {
+      "repeat": 42,
+      "mode": "vanilla",
+      "folder": "42-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1145626.079197183,
+          1145636.08566544
+        ],
+        "after": [
+          1145642.168997704,
+          1145652.179028227
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 400059,
+            "median_us": 338072
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 449999,
+            "median_us": 388995
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 464825,
+            "median_us": 424645
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 514824,
+            "median_us": 464840
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 170379,
+            "median_us": 130195
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 220391,
+            "median_us": 170398
+          }
+        }
+      }
+    },
+    {
+      "repeat": 42,
+      "mode": "proposed",
+      "folder": "42-proposed",
+      "source_ids": {
+        "3966703642": "2d-perception",
+        "988794638": "3d-perception",
+        "3679948173": "localization"
+      },
+      "windows": {
+        "before": [
+          1145663.368480588,
+          1145673.378511501
+        ],
+        "after": [
+          1145679.699071815,
+          1145689.709108691
+        ],
+        "dynamic": [
+          1145700.160021878,
+          1145710.168037067
+        ],
+        "static": [
+          1145714.664087233,
+          1145724.674127271
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215723,
+            "median_us": 154716
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215752,
+            "median_us": 154748
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238848,
+            "median_us": 177839
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415699,
+            "median_us": 354700
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185645,
+            "median_us": 135648
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185669,
+            "median_us": 145487
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208852,
+            "median_us": 158779
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385631,
+            "median_us": 335638
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133550,
+            "median_us": 83551
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133575,
+            "median_us": 93395
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133586,
+            "median_us": 83505
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133524,
+            "median_us": 83531
+          }
+        }
+      }
+    },
+    {
+      "repeat": 43,
+      "mode": "vanilla",
+      "folder": "43-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1145736.125337763,
+          1145746.135376215
+        ],
+        "after": [
+          1145751.570287557,
+          1145761.580326201
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 412619,
+            "median_us": 351619
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 432647,
+            "median_us": 371643
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 390993,
+            "median_us": 350846
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 411018,
+            "median_us": 361016
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 195885,
+            "median_us": 155731
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215914,
+            "median_us": 165917
+          }
+        }
+      }
+    },
+    {
+      "repeat": 43,
+      "mode": "proposed",
+      "folder": "43-proposed",
+      "source_ids": {
+        "2490734437": "2d-perception",
+        "2054662299": "3d-perception",
+        "1544357391": "localization"
+      },
+      "windows": {
+        "before": [
+          1145772.919014947,
+          1145782.92904322
+        ],
+        "after": [
+          1145789.248032524,
+          1145799.25806767
+        ],
+        "dynamic": [
+          1145809.411958128,
+          1145819.421996044
+        ],
+        "static": [
+          1145823.977019415,
+          1145833.987058826
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215697,
+            "median_us": 154694
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215728,
+            "median_us": 154716
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238927,
+            "median_us": 177920
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415678,
+            "median_us": 354680
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185621,
+            "median_us": 145487
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185646,
+            "median_us": 135651
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208847,
+            "median_us": 168656
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385687,
+            "median_us": 335694
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133521,
+            "median_us": 93390
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133549,
+            "median_us": 83555
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133584,
+            "median_us": 93399
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133591,
+            "median_us": 83600
+          }
+        }
+      }
+    },
+    {
+      "repeat": 44,
+      "mode": "proposed",
+      "folder": "44-proposed",
+      "source_ids": {
+        "2148962590": "2d-perception",
+        "385003608": "3d-perception",
+        "908585747": "localization"
+      },
+      "windows": {
+        "before": [
+          1145845.23602465,
+          1145855.244027055
+        ],
+        "after": [
+          1145861.549752234,
+          1145871.559788427
+        ],
+        "dynamic": [
+          1145881.458250537,
+          1145891.468285281
+        ],
+        "static": [
+          1145896.003411817,
+          1145906.003795226
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215715,
+            "median_us": 154709
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215736,
+            "median_us": 154730
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238932,
+            "median_us": 177924
+          },
+          "static": {
+            "samples": 1000,
+            "max_us": 415690,
+            "median_us": 354686.0
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185636,
+            "median_us": 135638
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185659,
+            "median_us": 135665
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208854,
+            "median_us": 158856
+          },
+          "static": {
+            "samples": 1000,
+            "max_us": 385616,
+            "median_us": 340554.5
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133537,
+            "median_us": 83544
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133566,
+            "median_us": 83572
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133593,
+            "median_us": 83595
+          },
+          "static": {
+            "samples": 1000,
+            "max_us": 133517,
+            "median_us": 88461.5
+          }
+        }
+      }
+    },
+    {
+      "repeat": 44,
+      "mode": "vanilla",
+      "folder": "44-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1145916.663201773,
+          1145926.673240901
+        ],
+        "after": [
+          1145932.690446519,
+          1145942.700483673
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 435268,
+            "median_us": 374267
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 425297,
+            "median_us": 364289
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 431285,
+            "median_us": 381290
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 421413,
+            "median_us": 371310
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 230072,
+            "median_us": 180079
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 220196,
+            "median_us": 170094
+          }
+        }
+      }
+    },
+    {
+      "repeat": 45,
+      "mode": "proposed",
+      "folder": "45-proposed",
+      "source_ids": {
+        "2784919477": "2d-perception",
+        "2229599724": "3d-perception",
+        "1847158001": "localization"
+      },
+      "windows": {
+        "before": [
+          1145953.454104333,
+          1145963.46414677
+        ],
+        "after": [
+          1145970.349622745,
+          1145980.359660971
+        ],
+        "dynamic": [
+          1145990.055237328,
+          1146000.065268411
+        ],
+        "static": [
+          1146004.664561667,
+          1146014.669816314
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215731,
+            "median_us": 154725
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215759,
+            "median_us": 154750
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238854,
+            "median_us": 177849
+          },
+          "static": {
+            "samples": 1000,
+            "max_us": 415711,
+            "median_us": 354706.0
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185650,
+            "median_us": 135659
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185679,
+            "median_us": 135680
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208775,
+            "median_us": 158776
+          },
+          "static": {
+            "samples": 1000,
+            "max_us": 385629,
+            "median_us": 340565.5
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133556,
+            "median_us": 83565
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133584,
+            "median_us": 83584
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133515,
+            "median_us": 83512
+          },
+          "static": {
+            "samples": 1000,
+            "max_us": 133534,
+            "median_us": 88467.5
+          }
+        }
+      }
+    },
+    {
+      "repeat": 45,
+      "mode": "vanilla",
+      "folder": "45-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1146025.059808131,
+          1146035.069842559
+        ],
+        "after": [
+          1146041.208531088,
+          1146051.21856448
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 401259,
+            "median_us": 340245
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 441279,
+            "median_us": 380269
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 372357,
+            "median_us": 322351
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 412374,
+            "median_us": 362372
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 179168,
+            "median_us": 129160
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 219184,
+            "median_us": 169182
+          }
+        }
+      }
+    },
+    {
+      "repeat": 46,
+      "mode": "proposed",
+      "folder": "46-proposed",
+      "source_ids": {
+        "2234262577": "2d-perception",
+        "1037930151": "3d-perception",
+        "2875744274": "localization"
+      },
+      "windows": {
+        "before": [
+          1146062.677919102,
+          1146072.687944476
+        ],
+        "after": [
+          1146078.51355339,
+          1146088.516954237
+        ],
+        "static": [
+          1146098.711852098,
+          1146108.721893277
+        ],
+        "dynamic": [
+          1146113.268901414,
+          1146123.278939053
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215700,
+            "median_us": 154687
+          },
+          "after": {
+            "samples": 1000,
+            "max_us": 215713,
+            "median_us": 154715.5
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415743,
+            "median_us": 354750
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238929,
+            "median_us": 177930
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185623,
+            "median_us": 135628
+          },
+          "after": {
+            "samples": 1000,
+            "max_us": 185640,
+            "median_us": 140569.0
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385669,
+            "median_us": 345486
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208852,
+            "median_us": 158863
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133527,
+            "median_us": 83532
+          },
+          "after": {
+            "samples": 1000,
+            "max_us": 133543,
+            "median_us": 88474.5
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133577,
+            "median_us": 93396
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133591,
+            "median_us": 83601
+          }
+        }
+      }
+    },
+    {
+      "repeat": 46,
+      "mode": "vanilla",
+      "folder": "46-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1146134.897716021,
+          1146144.907758095
+        ],
+        "after": [
+          1146150.883754134,
+          1146160.893791987
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 396744,
+            "median_us": 335732
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 436760,
+            "median_us": 375754
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 373281,
+            "median_us": 323271
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 413296,
+            "median_us": 373102
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 170210,
+            "median_us": 120204
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 210225,
+            "median_us": 170032
+          }
+        }
+      }
+    },
+    {
+      "repeat": 47,
+      "mode": "vanilla",
+      "folder": "47-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1146170.750764804,
+          1146180.760634222
+        ],
+        "after": [
+          1146186.746578948,
+          1146196.750829062
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 460697,
+            "median_us": 399554
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 430723,
+            "median_us": 369715
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 435128,
+            "median_us": 385133
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 405154,
+            "median_us": 355153
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 172450,
+            "median_us": 122453
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 142473,
+            "median_us": 92471
+          }
+        }
+      }
+    },
+    {
+      "repeat": 47,
+      "mode": "proposed",
+      "folder": "47-proposed",
+      "source_ids": {
+        "2814257333": "2d-perception",
+        "2288264875": "3d-perception",
+        "1030319241": "localization"
+      },
+      "windows": {
+        "before": [
+          1146207.654646202,
+          1146217.65725771
+        ],
+        "after": [
+          1146224.502364469,
+          1146234.512401385
+        ],
+        "dynamic": [
+          1146244.32945757,
+          1146254.336039633
+        ],
+        "static": [
+          1146258.860029456,
+          1146268.870058504
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1000,
+            "max_us": 215713,
+            "median_us": 154706.5
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215735,
+            "median_us": 154731
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238929,
+            "median_us": 177928
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415686,
+            "median_us": 354681
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1000,
+            "max_us": 185632,
+            "median_us": 140563.5
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185657,
+            "median_us": 145488
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208856,
+            "median_us": 168657
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385608,
+            "median_us": 335616
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1000,
+            "max_us": 133538,
+            "median_us": 88469.5
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133562,
+            "median_us": 93391
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133589,
+            "median_us": 93397
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133517,
+            "median_us": 83520
+          }
+        }
+      }
+    },
+    {
+      "repeat": 48,
+      "mode": "vanilla",
+      "folder": "48-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1146280.460602968,
+          1146290.470634431
+        ],
+        "after": [
+          1146296.544216939,
+          1146306.547311617
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 407101,
+            "median_us": 346089
+          },
+          "after": {
+            "samples": 1000,
+            "max_us": 427120,
+            "median_us": 365997.0
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 379968,
+            "median_us": 339770
+          },
+          "after": {
+            "samples": 1000,
+            "max_us": 399903,
+            "median_us": 354835.5
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 192476,
+            "median_us": 152281
+          },
+          "after": {
+            "samples": 1000,
+            "max_us": 212410,
+            "median_us": 167341.0
+          }
+        }
+      }
+    },
+    {
+      "repeat": 48,
+      "mode": "proposed",
+      "folder": "48-proposed",
+      "source_ids": {
+        "777394393": "2d-perception",
+        "2949337125": "3d-perception",
+        "395828372": "localization"
+      },
+      "windows": {
+        "before": [
+          1146317.054458508,
+          1146327.055474831
+        ],
+        "after": [
+          1146332.855537254,
+          1146342.865569652
+        ],
+        "dynamic": [
+          1146352.914558038,
+          1146362.924594305
+        ],
+        "static": [
+          1146367.460027569,
+          1146377.4700644
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1000,
+            "max_us": 215762,
+            "median_us": 154717.5
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215695,
+            "median_us": 154695
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238890,
+            "median_us": 177887
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415745,
+            "median_us": 354740
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1000,
+            "max_us": 185688,
+            "median_us": 140593.5
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185617,
+            "median_us": 135623
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208813,
+            "median_us": 168652
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385664,
+            "median_us": 335674
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1000,
+            "max_us": 133591,
+            "median_us": 88493.5
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133521,
+            "median_us": 83529
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133550,
+            "median_us": 93394
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133570,
+            "median_us": 83576
+          }
+        }
+      }
+    },
+    {
+      "repeat": 49,
+      "mode": "proposed",
+      "folder": "49-proposed",
+      "source_ids": {
+        "1179354306": "2d-perception",
+        "3083402538": "3d-perception",
+        "2815761328": "localization"
+      },
+      "windows": {
+        "before": [
+          1146388.648028637,
+          1146398.657545412
+        ],
+        "after": [
+          1146405.502684988,
+          1146415.512715328
+        ],
+        "dynamic": [
+          1146425.196321016,
+          1146435.206359793
+        ],
+        "static": [
+          1146439.762943122,
+          1146449.772975826
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 215766,
+            "median_us": 154675
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215702,
+            "median_us": 154695
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238897,
+            "median_us": 177883
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415754,
+            "median_us": 354741
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 185687,
+            "median_us": 135696
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185621,
+            "median_us": 145486
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208817,
+            "median_us": 168659
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385675,
+            "median_us": 335678
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 133592,
+            "median_us": 83597
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133524,
+            "median_us": 93395
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133553,
+            "median_us": 93390
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133576,
+            "median_us": 83577
+          }
+        }
+      }
+    },
+    {
+      "repeat": 49,
+      "mode": "vanilla",
+      "folder": "49-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1146460.11563563,
+          1146470.125668652
+        ],
+        "after": [
+          1146476.161783457,
+          1146486.171815527
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 507328,
+            "median_us": 446330
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 427353,
+            "median_us": 366348
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 571633,
+            "median_us": 531469
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 491654,
+            "median_us": 441664
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 187174,
+            "median_us": 147016
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 207204,
+            "median_us": 157214
+          }
+        }
+      }
+    },
+    {
+      "repeat": 50,
+      "mode": "proposed",
+      "folder": "50-proposed",
+      "source_ids": {
+        "3743847009": "2d-perception",
+        "1060336882": "3d-perception",
+        "1509822654": "localization"
+      },
+      "windows": {
+        "before": [
+          1146498.152022065,
+          1146508.160062195
+        ],
+        "after": [
+          1146514.955387749,
+          1146524.965422625
+        ],
+        "dynamic": [
+          1146534.549088368,
+          1146544.559126488
+        ],
+        "static": [
+          1146549.012659042,
+          1146559.022702537
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1000,
+            "max_us": 215733,
+            "median_us": 154731.5
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 215757,
+            "median_us": 154752
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 238855,
+            "median_us": 177846
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 415698,
+            "median_us": 354703
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1000,
+            "max_us": 185656,
+            "median_us": 140590.0
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 185680,
+            "median_us": 135681
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 208774,
+            "median_us": 158780
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 385630,
+            "median_us": 345487
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1000,
+            "max_us": 133559,
+            "median_us": 88491.0
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 133585,
+            "median_us": 83584
+          },
+          "dynamic": {
+            "samples": 1001,
+            "max_us": 133509,
+            "median_us": 83512
+          },
+          "static": {
+            "samples": 1001,
+            "max_us": 133531,
+            "median_us": 93394
+          }
+        }
+      }
+    },
+    {
+      "repeat": 50,
+      "mode": "vanilla",
+      "folder": "50-vanilla",
+      "source_ids": {
+        "2726382989": "2d-perception",
+        "2034565618": "3d-perception",
+        "1678767552": "localization"
+      },
+      "windows": {
+        "before": [
+          1146569.775922665,
+          1146579.785960285
+        ],
+        "after": [
+          1146585.837547501,
+          1146595.847584455
+        ]
+      },
+      "metrics": {
+        "2d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 473941,
+            "median_us": 412939
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 493963,
+            "median_us": 432959
+          }
+        },
+        "3d-perception": {
+          "before": {
+            "samples": 1001,
+            "max_us": 528548,
+            "median_us": 488442
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 548571,
+            "median_us": 498575
+          }
+        },
+        "localization": {
+          "before": {
+            "samples": 1001,
+            "max_us": 160721,
+            "median_us": 120612
+          },
+          "after": {
+            "samples": 1001,
+            "max_us": 180743,
+            "median_us": 130753
+          }
+        }
+      }
+    }
+  ]
+}

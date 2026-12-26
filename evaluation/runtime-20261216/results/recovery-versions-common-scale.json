@@ -1,0 +1,90 @@
+{
+  "earlier": {
+    "2d-perception": {
+      "vanilla": {
+        "trials": 50,
+        "before_span_us": 215929,
+        "after_span_us": 186874,
+        "delta_within_250_us_of_10_ms_multiple": 48
+      },
+      "proposed": {
+        "trials": 50,
+        "before_span_us": 95,
+        "after_span_us": 86,
+        "delta_within_250_us_of_10_ms_multiple": 50
+      }
+    },
+    "3d-perception": {
+      "vanilla": {
+        "trials": 50,
+        "before_span_us": 257249,
+        "after_span_us": 262936,
+        "delta_within_250_us_of_10_ms_multiple": 50
+      },
+      "proposed": {
+        "trials": 50,
+        "before_span_us": 84,
+        "after_span_us": 89,
+        "delta_within_250_us_of_10_ms_multiple": 50
+      }
+    },
+    "localization": {
+      "vanilla": {
+        "trials": 50,
+        "before_span_us": 104686,
+        "after_span_us": 86353,
+        "delta_within_250_us_of_10_ms_multiple": 50
+      },
+      "proposed": {
+        "trials": 50,
+        "before_span_us": 85,
+        "after_span_us": 89,
+        "delta_within_250_us_of_10_ms_multiple": 50
+      }
+    }
+  },
+  "v1.0.0": {
+    "2d-perception": {
+      "vanilla": {
+        "trials": 50,
+        "before_span_us": 218130,
+        "after_span_us": 228658,
+        "delta_within_250_us_of_10_ms_multiple": 50
+      },
+      "proposed": {
+        "trials": 50,
+        "before_span_us": 1051,
+        "after_span_us": 95,
+        "delta_within_250_us_of_10_ms_multiple": 49
+      }
+    },
+    "3d-perception": {
+      "vanilla": {
+        "trials": 50,
+        "before_span_us": 259133,
+        "after_span_us": 249597,
+        "delta_within_250_us_of_10_ms_multiple": 49
+      },
+      "proposed": {
+        "trials": 50,
+        "before_span_us": 85,
+        "after_span_us": 100069,
+        "delta_within_250_us_of_10_ms_multiple": 50
+      }
+    },
+    "localization": {
+      "vanilla": {
+        "trials": 50,
+        "before_span_us": 104542,
+        "after_span_us": 99044,
+        "delta_within_250_us_of_10_ms_multiple": 49
+      },
+      "proposed": {
+        "trials": 50,
+        "before_span_us": 84,
+        "after_span_us": 93,
+        "delta_within_250_us_of_10_ms_multiple": 50
+      }
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "observed_statistics": {
+    "CEC1": {
+      "vanilla": {
+        "before": {
+          "n": 50,
+          "median_us": 383478.5,
+          "q1_us": 362371.5,
+          "q3_us": 464616.75
+        },
+        "after": {
+          "n": 50,
+          "median_us": 386716.0,
+          "q1_us": 336452.0,
+          "q3_us": 439921.75
+        }
+      },
+      "proposed": {
+        "before": {
+          "n": 50,
+          "median_us": 215719.5,
+          "q1_us": 215688.0,
+          "q3_us": 215734.0
+        },
+        "after": {
+          "n": 50,
+          "median_us": 215715.0,
+          "q1_us": 215691.5,
+          "q3_us": 215735.5
+        }
+      }
+    },
+    "CEC2": {
+      "vanilla": {
+        "before": {
+          "n": 50,
+          "median_us": 437745.5,
+          "q1_us": 347795.0,
+          "q3_us": 492512.75
+        },
+        "after": {
+          "n": 50,
+          "median_us": 423595.5,
+          "q1_us": 356911.75,
+          "q3_us": 448042.25
+        }
+      },
+      "proposed": {
+        "before": {
+          "n": 50,
+          "median_us": 185643.5,
+          "q1_us": 185620.0,
+          "q3_us": 185665.75
+        },
+        "after": {
+          "n": 50,
+          "median_us": 185640.5,
+          "q1_us": 185624.0,
+          "q3_us": 185668.5
+        }
+      }
+    },
+    "CEC3": {
+      "vanilla": {
+        "before": {
+          "n": 50,
+          "median_us": 222383.0,
+          "q1_us": 148567.75,
+          "q3_us": 231561.75
+        },
+        "after": {
+          "n": 50,
+          "median_us": 202594.0,
+          "q1_us": 171678.75,
+          "q3_us": 225863.5
+        }
+      },
+      "proposed": {
+        "before": {
+          "n": 50,
+          "median_us": 133548.5,
+          "q1_us": 133518.0,
+          "q3_us": 133562.0
+        },
+        "after": {
+          "n": 50,
+          "median_us": 133545.0,
+          "q1_us": 133526.0,
+          "q3_us": 133564.75
+        }
+      }
+    }
+  },
+  "cec2_sensitivity_only": {
+    "observed_flagged_trials_us": {
+      "8": 285661,
+      "33": 285659,
+      "40": 285583
+    },
+    "observed_n": 50,
+    "observed_mean_us": 191639.72,
+    "observed_median_us": 185640.5,
+    "remaining_n": 47,
+    "hypothetical_replacement_mean_us": 185640.06382978722,
+    "hypothetical_replacement_median_us": 185640.0319148936
+  }
+}
