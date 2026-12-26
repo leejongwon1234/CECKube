@@ -1,13 +1,14 @@
-# Prewired RTSS workload
+# 미리 연결한 RTSS ADAS 워크로드
 
-Updated: 2026-12-15 13:34:27 KST
+(정리/갱신: 2026-12-26 16:30:00 KST)
 
-`workloads.yaml` declares eight standard Deployments. Apply it independently of the CEC-Kube API. It expects the node-local `cec-shm-pvc` declared in `../storage.yaml` and the task and init images on the selected node. Each Pod prepares its predeclared channel files with `shm-prepare` and mounts the relevant files. The same mount subpath on two Deployments is the wiring contract.
+이 예제는 독립 C 이미지 8개를 각각 표준 Deployment로 실행한다. [루트 README](../../../README.md)의 설치 순서에 따라 시작한다.
 
-`execution-settings.yaml` is an independent manifest for the external Deployment mode in the updated CEC-Kube CRD and controller. The Deployment's `scheduling.cecoperator.io/realtime-task` annotation opts it into a same-namespace binding. Only the scheduling identity is added to its Pod template. This triggers Recreate if a Pod is already running. To start with scheduling configured, stage `workloads.yaml` with zero replicas, apply the settings, wait for each CR's `DeploymentReconciled` condition, then scale the Deployments to one replica. Edits to phase, CPU, and FIFO priority use the runtime path and preserve the template.
+| 파일 | 입력 | 출력 |
+| --- | --- | --- |
+| [workloads.yaml](workloads.yaml) | 태스크 이미지, `cec-shm-pvc`, 노드 이름 | Recreate Deployment 8개와 태스크별 공유 메모리 마운트 |
+| [execution-settings.yaml](execution-settings.yaml) | Deployment 이름, 고정 period, phase, 논리 CPU, FIFO 우선순위 | 같은 namespace의 `CECKube` 실행 설정 8개 |
 
-The example uses zero phase values as placeholders for offline inputs. The fixed-period field is checked against the task image and does not set the image's period. Keep the binding CR present while its Deployment is managed. To return to standalone execution, stop the Deployment, remove the scheduling opt-in and controller-injected Pod template metadata, and start it again under the application's default policy.
+`shm-prepare` init 컨테이너가 필요한 채널 파일을 준비한다. 송신과 수신 Deployment에서 바인딩한 동일 `subPath`가 채널을 연결한다. 컨트롤러는 `scheduling.cecoperator.io/realtime-task` 어노테이션으로 연결에 참여할 Deployment를 식별한다. 최초 연결 전에 replicas를 0으로 두고 `DeploymentReconciled`를 기다린 후 1로 올린다.
 
-The execution settings use `apiVersion: scheduling.cecoperator.io/v1`, `kind: CECKube`, and `namespace: cec`. The CRD is packaged with `phase-system/config/default`. The runtime manifests are `../nri-runtime-rbac.yaml`, `../nri.yaml`, and `../phase-daemon-cr.yaml`. Node-side hooks and the shared volume use CEC-specific host paths. The application images still use their existing in-container SHM path.
-
-The previous API is a separate group. Kubernetes does not transfer its objects to `CECKube`. An operator performing a cutover must provision the new runtime, create the new settings from reviewed configuration, verify the new workloads, and retire old resources only after the cutover is approved.
+독립 실행으로 전환하려면 Deployment를 정지하고 참여 어노테이션과 컨트롤러가 추가한 Pod 템플릿의 실행 식별자를 제거한 뒤 애플리케이션 기본 정책으로 실행한다. 다른 API 그룹에서 전환할 경우 검토한 설정으로 새 `CECKube`를 생성해야 한다.

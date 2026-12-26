@@ -1,29 +1,14 @@
-# CEC-Kube runtime reconfiguration
+# CEC-Kube 실행 설정 재구성
 
-(Updated: 2026-12-16 22:44:07 KST)
+CEC-Kube는 Kubernetes의 `CECKube` CRD로 태스크의 릴리스 phase, 논리 CPU 코어, `SCHED_FIFO` 우선순위를 선언하고, 그 값에 맞춰 실행 중인 태스크의 설정을 동적으로 적용하는 시스템이다.
 
-This snapshot contains the runtime source and deployment configuration for the
-board deployment of the CEC-Kube manuscript. The public resource is
-**CECKube** in API group **scheduling.cecoperator.io/v1**. The example runs eight
-independent ADAS task containers in namespace **cec** on a single Linux node.
+(정리/갱신: 2026-12-26 16:30:00 KST)
 
-Each resource binds a standard Deployment to designer-specified release phase,
-logical CPU, and Linux SCHED_FIFO priority. The period is fixed by the task
-image and is supplied in the resource for matching and phase alignment.
-The controller binds the Pod template. The node runtime applies the configured
-CPU and priority at startup. At job boundaries, the hook compares the published
-CPU and priority with the last acknowledged values through shared memory. A
-pending change triggers a local request and kernel verification. Ordinary job
-releases do not contact the Boundary server. If publishing pauses, a task keeps
-its acknowledged settings. If a detected change cannot be verified, the hook
-exits the task container's init process with status 125 before the next READ.
-The release hook aligns compatible absolute sleeps to the configured phase and
-keeps the task period. The prewired workload owns its data channels through
-explicit mounts.
+공개 API는 `scheduling.cecoperator.io/v1`의 `CECKube`이며 예제 namespace는 `cec`다. 태스크의 period는 이미지에 고정되어 있다. `timing.periodUs`는 이미지를 구동하는 주기를 바꾸지 않으며 phase 적용 시 일치 여부를 확인하는 데 사용한다. 예제의 태스크 간 데이터 연결은 Deployment의 공유 메모리 마운트로 설정한다. 연결 상대가 없어도 태스크의 릴리스는 진행된다.
 
-## Build
+## 실행 방법
 
-From this directory, build for the target node's architecture.
+NRI가 활성화된 단일 K3s 노드와 Docker가 필요하다. 노드가 `SCHED_FIFO` 실행을 허용하고 지정한 논리 CPU를 컨테이너에서 사용할 수 있어야 한다. 예제 노드 이름 `ava`를 바꿀 때는 [저장소 설정](deployment/rtss/storage.yaml), [워크로드](deployment/rtss/prewired/workloads.yaml), [실행 설정](deployment/rtss/prewired/execution-settings.yaml)의 노드 이름을 함께 수정한다. 여러 노드가 있는 클러스터에서는 두 DaemonSet도 대상 노드에 한정한다.
 
 ```sh
 docker build -t cec-kube-controller:api-v1 phase-system
@@ -32,60 +17,97 @@ docker build -f phase-system/deployment/docker/Dockerfile.daemon -t cec-kube-pha
 sh workloads/rtss/build.sh
 ```
 
-Load the resulting runtime, task, and shared-memory init images into the target
-K3s node's containerd image store, or set the manifest image references to a
-registry accessible from that node.
-
-## Deploy
-
-Use an NRI-enabled K3s node configured to run SCHED_FIFO tasks. Ensure the
-selected logical CPUs are available to the task containers. The supplied
-manifests use node selector `ava`. Set the workload node selectors and CR
-`runtime.nodeName` to the selected node and review the CPU, priority, fixed
-period, and phase values before applying the examples.
+대상 노드에서 빌드한 경우 `docker save IMAGE... | sudo k3s ctr images import -`로 매니페스트에서 참조하는 이미지를 가져온다. 레지스트리를 사용하는 경우 이미지 주소를 매니페스트에 반영한다. NRI 이미지에는 Boundary 서버와 해당 서버에 맞는 훅이 함께 들어 있다. 런타임 버전을 변경한 뒤에는 새 태스크 컨테이너를 시작해 해당 훅과 공유 메모리 신호를 설치한다.
 
 ```sh
 kubectl apply -k phase-system/config/default
+kubectl wait --for=condition=Established crd/ceckubes.scheduling.cecoperator.io --timeout=120s
 kubectl apply -f deployment/rtss/storage.yaml \
   -f deployment/rtss/nri-runtime-rbac.yaml \
   -f deployment/rtss/nri.yaml \
   -f deployment/rtss/phase-daemon-cr.yaml
+kubectl -n cec rollout status deploy/cec-kube-controller-manager --timeout=120s
+kubectl -n cec rollout status ds/nri-phase-hook --timeout=120s
+kubectl -n cec rollout status ds/phase-daemon --timeout=120s
+
+# 새 설치에서 Pod를 시작하기 전에 Deployment를 CECKube와 연결한다.
+sed 's/^  replicas: 1$/  replicas: 0/' deployment/rtss/prewired/workloads.yaml | kubectl apply -f -
+kubectl apply -f deployment/rtss/prewired/execution-settings.yaml
+kubectl -n cec wait --for=condition=DeploymentReconciled \
+  -f deployment/rtss/prewired/execution-settings.yaml --timeout=120s
+kubectl -n cec scale -f deployment/rtss/prewired/workloads.yaml --replicas=1
+kubectl -n cec get ceckube,pod
 ```
 
-Follow [the prewired workload guide](deployment/rtss/prewired/README.md) to
-bind the resources before starting the task Pods. The supplied workload
-manifest sets replicas to one. To start with the settings already bound,
-first apply a copy with replicas set to zero, apply the execution settings,
-wait for `DeploymentReconciled=True`, then scale the task Deployments to one.
-The workloads use Recreate. Edits to the same resource's phase, CPU, and
-priority use the runtime path while leaving its Deployment's Pod template intact.
+실행 설정은 CR의 `spec.deploymentName`과 Deployment의 `scheduling.cecoperator.io/realtime-task` 어노테이션으로 연결한다. [Tracking을 포함한 예제 설정](deployment/rtss/prewired/execution-settings.yaml)에서 `timing.phaseUs`, `runtime.cpuID`, `runtime.fifoPriority`를 확인한다. phase와 period의 단위는 µs다. 예제의 0 phase는 설정 예시다.
 
-## Board provenance
+실행 중에는 아래처럼 같은 CR을 수정한다. CPU 10과 FIFO 우선순위 49는 대상 노드와 태스크에 적합한 값으로 조정한다.
 
-The previous board deployment used the following runtime images in namespace
-`cec`, as observed on December 16, 2026. Build a fresh NRI image for the
-shared-memory boundary protocol in this source. Deploy the Boundary server and
-preloaded hook together and start new task containers to install the matching
-hook and signal.
+```sh
+kubectl -n cec patch ceckube tracking --type=merge \
+  -p '{"spec":{"timing":{"phaseUs":35000},"runtime":{"cpuID":10,"fifoPriority":49}}}'
+```
 
-| Image | Image ID |
-| --- | --- |
-| `cec-kube-controller:api-v1` | `sha256:2af7bacb0b3db962802ab82f80e9abc79e4e4a06ac5b1fcfb8c71a20a3f49fb3` |
-| `cec-kube-nri:api-v1` | `sha256:50b5f3b6dd87c2048f1af35da15134e6fcfaa91808cfd9be8ddc893bf7f6dbf1` |
-| `cec-kube-phase-daemon:api-v1` | `sha256:640012dd33701158e80695de614e38f1a34e8b09a3dec1c2278a927638fbd372` |
+Pod UID와 container ID를 변경 전후로 비교한다. 보드에서 호스트 PID를 확인한 뒤 `taskset -pc PID`와 `chrt -p PID`로 CPU와 FIFO를 확인한다. 태스크의 job 시작 시각을 고정 period로 나눈 나머지로 phase를 관측할 수 있다. `DeploymentReconciled`는 Deployment 연결 상태다. 커널 적용 여부는 PID의 설정과 릴리스 시각에서 따로 관측한다.
 
-The board's live check retained the Tracking Pod and container, changed CPU
-from 5 to 10 and FIFO priority from 50 to 49, and observed job-start remainders
-of 15,208 and 35,235 microseconds for the 15 and 35 ms settings, respectively.
-The deployment, recovery, and workload-update latency comparisons used the
-[earlier evaluation version](https://github.com/SNU-RTOS/kube-phase-align/tree/cpkube-esl-v1).
+## 아키텍처와 구성 요소
 
-The shared-memory boundary path was also checked in a separate namespace on the
-Arm board. Tracking kept its Pod UID, container ID, and host PID when a CR update
-moved it from CPU 12 to CPU 13 and changed FIFO priority from 50 to 49. A
-phase-only edit left the CPU and FIFO signal unchanged. The replacement
-container started with the revised CPU and priority.
+```mermaid
+flowchart LR
+    API["Kubernetes API / CECKube"] --> C["CECKube 컨트롤러"]
+    C --> D["Deployment / Pod"]
+    API --> P["Phase Daemon"]
+    P --> H["릴리스 훅"]
+    API --> N["NRI / Boundary 서버"]
+    D --> N
+    N <-->|"공유 메모리 신호 / 로컬 소켓"| H
+    N --> K["Linux CPU affinity / SCHED_FIFO"]
+    H --> T["태스크 절대시간 릴리스"]
+```
 
-Run the Go unit tests from `phase-system` using `go test ./...`.
-On Linux, run the release-hook regression with
-`python3 hooks/test_boundary.py /path/to/libphase_hook.so`.
+| 구성 요소 | 입력 | 출력 |
+| --- | --- | --- |
+| [CRD 및 컨트롤러](phase-system/internal/controller) | CECKube, 연결할 Deployment | Pod 템플릿의 실행 식별자, `DeploymentReconciled` |
+| [NRI 및 OCI 시작 훅](phase-system/cmd/nri-phase-hook) | Pod 실행 식별자, CR의 CPU·FIFO 설정 | OCI 설정과 훅 마운트, 초기 CPU·FIFO, Boundary 공유 메모리 신호 |
+| [FIFO 시작 훅](phase-system/cmd/fifo-runtime-hook) | 시작 대상, OCI에 전달된 FIFO 우선순위 | 시작 시 커널에 적용한 `SCHED_FIFO` |
+| [Boundary 서버](phase-system/cmd/nri-phase-hook/boundary.go) | 공유 메모리 변경을 감지한 릴리스 훅의 요청, 최신 CPU·FIFO 설정 | 태스크의 CPU·FIFO 적용 및 커널 확인 결과 |
+| [Phase Daemon](phase-system/cmd/daemon) | 대상 노드의 CECKube period·phase | 로컬 공유 메모리와 Unix 소켓을 통한 phase 설정 |
+| [릴리스 훅](phase-system/hooks) | 절대시간 sleep, period·phase, Boundary 변경 신호 | 조정된 릴리스 시각, 변경 시 CPU·FIFO 적용 요청 |
+| [RTSS ADAS 예제](workloads/rtss) | 독립 C 태스크 이미지 8개, 마운트된 데이터 채널 | 주기적 잡과 채널 데이터. 초기화 이미지와 로거 소스도 포함 |
+
+## 동작 순서
+
+```mermaid
+sequenceDiagram
+    actor U as 사용자
+    participant A as Kubernetes API
+    participant C as 컨트롤러
+    participant N as NRI / Boundary 서버
+    participant D as Phase Daemon
+    participant H as 릴리스 훅 / 태스크
+    U->>A: CECKube 선언
+    A->>C: CR과 Deployment
+    C->>A: Pod 템플릿에 실행 식별자 연결
+    A->>N: Pod 생성 및 CR 설정
+    N->>H: 시작 CPU·FIFO 설정과 훅 설치
+    A->>D: period·phase 갱신
+    D-->>H: phase 설정
+    U->>A: 같은 CR의 실행 설정 갱신
+    A->>N: CPU·FIFO 변경
+    N-->>H: 공유 메모리에 변경 신호 기록
+    A->>D: phase 변경
+    D-->>H: phase 설정 갱신
+    alt 다음 잡 경계에서 CPU·FIFO 변경 감지
+        H->>N: 로컬 적용 요청
+        N-->>H: 커널 확인 결과 반환
+    end
+    H->>H: 설정에 맞춘 다음 잡 릴리스
+```
+
+최초로 Deployment를 연결할 때는 Pod 템플릿이 바뀐다. 연결 이후 같은 CR의 phase·CPU·FIFO 갱신은 실행 경로를 사용한다. 워크로드 교체에는 Recreate를 사용한다. CPU·FIFO 변경을 확인할 수 없으면 훅은 다음 READ 전에 컨테이너 init을 종료 코드 125로 종료한다.
+
+## 검증 및 버전
+
+- Linux 단위 검증은 `cd phase-system && go test ./...`를 실행한다. 릴리스 훅 회귀 검증은 저장소 루트에서 `make -C phase-system/hooks` 후 `python3 phase-system/hooks/test_boundary.py phase-system/hooks/libphase_hook.so`를 실행한다.
+- 2026-12-16 Arm 보드의 별도 namespace에서 Tracking의 Pod UID, container ID, 호스트 PID를 유지한 채 CPU 12→13과 FIFO 50→49를 확인했다. Phase만 수정했을 때 CPU·FIFO 변경 신호는 유지되었고 교체 컨테이너는 수정된 설정으로 기동했다.
+- 논문용 이전 실험 기준은 [cpkube-esl-v1](https://github.com/SNU-RTOS/kube-phase-align/tree/cpkube-esl-v1)에 있다.
