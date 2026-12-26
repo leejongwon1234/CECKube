@@ -2,11 +2,11 @@
 
 이 과거 버전은 Kubernetes의 `RealtimeTaskChain` CRD로 태스크의 WCET·period·deadline과 실행 정보 및 DAG를 선언하면, 시스템이 실행 가능한 논리 CPU와 FIFO 우선순위를 선택하고 phase까지 계산해 적용한다. 실행 중에는 `task-phases` ConfigMap을 통해 phase를 바꿀 수 있다.
 
-(정리/갱신: 2026-12-26 17:18:00 KST)
+(정리/갱신: 2026-12-26 18:16:00 KST)
 
 `scheduling.rtacc.io/v1alpha1`와 `rtacc` namespace를 사용한다. 태스크별 timing은 µs 단위이며 보관 구현은 implicit deadline(`deadlineUs = periodUs`)과 정수 ms period를 지원한다. 배치 단계에서는 동기 릴리스 가정으로 fixed-priority 응답시간 분석을 수행한 뒤, 완성된 배치의 분석 WCRT와 DAG를 바탕으로 release phase를 계산한다. WCRT는 이 분석 모델의 출력이다.
 
-이 소스는 `cec-kube-pastall` 브랜치에 있다. 현행 `CECKube` API와 실행 방법은 `main`에서 확인한다. [현행 CECKube README](https://github.com/leejongwon1234/CECKube/tree/main)
+이 소스는 `cec-kube-past-after-july` 브랜치에 있다. 현행 `CECKube` API와 실행 방법은 [`main`](https://github.com/leejongwon1234/CECKube/tree/main), 7월 이전의 훅 기반 기동 정렬은 [`CECKube-before-july`](https://github.com/leejongwon1234/CECKube/tree/CECKube-before-july)에서 확인한다.
 
 ## 구성 요소와 입출력
 
