@@ -1,8 +1,24 @@
 # 2026년 7월 이전 CEC-Kube · 기동 phase 정렬
 
-(정리/갱신: 2026-12-26 18:16:00 KST)
+(정리/갱신: 2026-12-26 18:32:00 KST)
 
 이 브랜치는 2026-03-04의 `b9efef4`를 기준으로, NRI가 주입한 훅으로 태스크의 시작 또는 첫 절대 sleep을 미리 정한 릴리스 phase에 맞추는 구현을 보존한다. OCI와 `LD_PRELOAD`의 적용 지점, ConfigMap 변경이 새 기동에 미치는 영향, 별도 정적 환경변수 경로는 [과거 phase 정렬 안내](PHASE_ALIGNMENT_KO.md)에 정리했다.
+
+## 시스템 동기
+
+차량과 로봇의 센싱·인지·계획·제어 태스크를 별도 컨테이너에 배포하면 각 컨테이너의 생성과 초기화 시간이 달라진다. 태스크 주기가 일정해도 첫 release가 달라지면 소비자가 읽는 producer 샘플과 체인 끝의 데이터 나이가 바뀐다. 자동차 HPC의 K3s에서 Ubuntu 24.04 단일 컨테이너를 100회 기동한 보고서의 평균은 720 ms, 표준편차는 29 ms, 범위는 660–806 ms였다.
+
+![K3s의 Ubuntu 컨테이너 기동 시간 분포](docs/assets/Picture1.png)
+
+## 비교 실험과 아키텍처
+
+변형 WATERS 2019의 다섯 체인을 대상으로 기본 K3s, OCI `startContainer` 훅, 첫 주기 sleep을 가로채는 `LD_PRELOAD` 훅을 비교했다. 두 훅 조건의 목표 phase는 모두 0이다. OCI 훅이 맞추는 시점 뒤에는 애플리케이션 초기화가 남아 있다. 태스크 수준 훅은 그 초기화를 지나 첫 sleep에서 정렬하므로 두 번째 잡부터 릴리스 격자를 적용한다.
+
+![다섯 WATERS 체인의 반복 배포별 지연 CDF](docs/assets/Picture2.png)
+
+![NRI, Phase Daemon 및 태스크 릴리스 훅 구성도](docs/assets/Picture3.png)
+
+그림과 수치는 7월 29일에 정리된 [조직 README](https://github.com/SNU-RTOS/kube-phase-align/blob/d25e2a5/README.md)와 [프로젝트 보고서](docs/assets/project-report.pdf)의 과거 측정 기록이다. 이 브랜치의 3월 소스에 대해 수행한 검증과는 별도로 [비교 실험의 조건과 수치](docs/STARTUP_EVALUATION_KO.md)를 정리했다.
 
 ## 원본 TaskRunner 문서
 
