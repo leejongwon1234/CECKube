@@ -1,0 +1,49 @@
+<실행 execution time 성능 전환 메모 for benchmark 생성>
+
+# CPU
+## Frequency 비교
+A57: 1.9Ghz: WATERS_Industrial_Challenge_2019_final
+Denver: 2.0Ghz: WATERS_Industrial_Challenge_2019_final
+A72: 1.9Ghz (라즈베리 파이 4 기준)
+Neoverse N1: 2.2Ghz (문서상 2.6Ghz까지 명시되지만, 실제 현재 보드상 2.2Ghz로 고정)
+Xavier (Carmel): 2.265Ghz: https://developer.nvidia.com/blog/nvidia-jetson-agx-xavier-32-teraops-ai-robotics/?utm_source=chatgpt.com
+
+## A57과 A72에 대한 성능 비교
+- 세 논문을 통해 추측 가능
+> Managing real-time constraints through monitoring and analysis-driven edge orchestration (라즈베리 파이 4, A72)
+> Optimized partitioning and priority assignment of real-time applications on heterogeneous platforms with hardware acceleration (TX2, A57+Denver)
+> The MATERIAL framework: Modeling and AuTomatic code Generation of Edge Real-TIme AppLications under the QNX RTOS (0.775배 명시)
+- 같은 task에 대해, WCET 추정치를 모두 갖고 있으므로, WCET 비교를 통해 speedup rate를 추측할 수 있다.
+- 이때, 같은 저자인 The MA~논문은 명확히 A57과 A72의 속도 차이를 0.775배 값을 사용했다고 명시하고 있다.
+>>> 0.775배: A57 execution time * 0.775 = A72 execution time
+
+## A57과 Xavier(carmel)에 대한 성능 비교
+- 논문과 공식 발표자료를 통해 추측 가능
+> https://old.hotchips.org/hc30/1conf/1.12_Nvidia_XavierHotchips2018Final_814.pdf
+> Optimized partitioning and priority assignment of real-time applications on heterogeneous platforms with hardware acceleration (TX2, A57+Denver)
+- TX2에서의 WCET를 도출한 내용에 대해, A57(4CORE)과 Denver(2CORE)의 성능 차이에 대한 평균값을 알 수 있고(A57/Denver = 기하평균 1.23배), 
+공식 자료에서 Xavier CPU (8CORE)는 Parker CPU 대비 SPECfp2006 Rate (estimated) 기준으로 2.8배의 처리량을 제공한다고 제시
+따라서 2.8 * ((4+2*1.23)/8) = 2.26 을 통해 추정한다. 
+>>> 2.26배: A57 execution time = 2.26 × Carmel execution time
+
+## A72와 Neoverse N1에 대한 성능 비교
+- White paper: The Arm Neoverse N1 Platform: Building Blocks for the Next-Gen Cloud-to-Edge Infrastructure SoC
+>>>> FP operation에서 2배 명시
+>>> 2배: A72 execution time = 2 * Neoverse execution time
+
+# GPU
+## frequency
+- TX2 보드 GPU: 1.5Ghz: WATERS-2019_FMTV-Model.amxmi에 명시되어 있으며, The MAT~논문에도 1.5GHz 기준으로 변환
+(NVIDIA 명세상 1.3Ghz를 가짐)
+- NVIDIA RTX A4500 Embedded GPU freq: 1.215 GHz (실제 보드 관측)
+
+## TX2 보드와 RTX A4500 Embedded에 대한 성능 비교
+- FP 32 기준, TX2는 0.768 TFLOPS: 256 * 1.5Ghz * 2
+(https://www.techpowerup.com/gpu-specs/jetson-tx2.c3231에는 0.6656TFLOPS 기준이지만(1.3Ghz 기준), WATERS에서 TX2의 freq를 1.5Ghz로 두고 있으므로 이에 따름)
+- FP 32 기준, RTX A4500 Embedded는 14.31 TFLOPS:  https://www.techpowerup.com/gpu-specs/pc-partner-rtx-a4500-embedded.b10744
+>>> 18.63배: TX2 execution time = RTX A4500 Embedded execution time *18.63
+
+## TX2 보드와 Xavier에 대한 성능 비교
+- FP 32 기준, TX2는 0.768 TFLOPS: 256 * 1.5Ghz * 2
+- FP32 기준, Jetson AGX Xavier는 약 1.4 TFLOPS: https://old.hotchips.org/hc30/1conf/1.12_Nvidia_XavierHotchips2018Final_814.pdf
+>>> 1.82배: TX2 execution time = Xavier execution time *1.82

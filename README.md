@@ -2,7 +2,7 @@
 
 CEC-Kube는 Kubernetes의 `CECKube` CRD로 태스크의 릴리스 phase, 논리 CPU 코어, `SCHED_FIFO` 우선순위를 선언하고, 그 값에 맞춰 실행 중인 태스크의 설정을 동적으로 적용하는 시스템이다.
 
-(정리/갱신: 2026-12-26 18:33:00 KST)
+(정리/갱신: 2026-12-26 18:45:30 KST)
 
 이 저장소는 CECKube 인수인계용이다. `main`은 현행 실행 설정 재구성을 담는다. [7월 이전 기동 phase 정렬](https://github.com/leejongwon1234/CECKube/tree/CECKube-before-july)과 [7월 이후 자율 배치 및 ConfigMap 기반 동적 phasing](https://github.com/leejongwon1234/CECKube/tree/cec-kube-past-after-july)은 별도 브랜치에 있다. 예전 CPKube 실험의 [소스와 감사 근거](evaluation/manuscript-20261130/PROVENANCE_KO.md)는 평가 폴더에서 확인한다.
 
@@ -114,3 +114,5 @@ sequenceDiagram
 - 2026-12-16 Arm 보드의 별도 namespace에서 Tracking의 Pod UID, container ID, 호스트 PID를 유지한 채 CPU 12→13과 FIFO 50→49를 확인했다. Phase만 수정했을 때 CPU·FIFO 변경 신호는 유지되었고 교체 컨테이너는 수정된 설정으로 기동했다.
 - [논문 평가 자료](evaluation/README.md)는 원고의 Fig. 1·5와 11월 실측값, 12월 런타임 재평가와 작업 경계 정확도, 원시 패킷·감사 코드를 구분해 제공한다.
 - [세 버전의 검증](evaluation/SYSTEM_VALIDATION_KO.md)에서 각 입력 계약, 변경 이벤트, 릴리스 훅 조회 횟수와 검증 범위를 확인할 수 있다.
+- [하드웨어 이식성 검토](docs/HARDWARE_PORTABILITY_KO.md)에 Arm 보드 검증과 amd64 교차 빌드·QEMU 결과, 새 노드의 설정 항목을 정리했다.
+- [Workloads와 정리 PPT 및 설정 과정](<Workloads와 정리 PPT 및 설정 과정/README.md>)에는 워크로드 제작 자료, 발표 파일, 하드웨어 보정 메모와 MDA 모델 CSV가 있다.

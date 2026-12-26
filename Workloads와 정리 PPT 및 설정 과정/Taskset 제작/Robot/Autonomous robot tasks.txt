@@ -1,0 +1,35 @@
+Autonomous robot tasks
+
+Task Period (ms) WCET (ms)  
+-----
+SLAM 1000 500 
+Path Planning 2000 1188 
+Control 40 37 
+Task Allocation 10000 10000 
+Depth Estimation 500 400
+
+
+---
+
+| Task                 | 유형        | Runnable       | 실행 장치              |         AADP ticks |
+| -------------------- | --------- | -------------- | ------------------ | -----------------: |
+| **SLAM**             | CPU-only  | Main           | Neoverse N1        |    **963,325,000** |
+| **Path Planning**    | CPU + GPU | Preprocessing  | Neoverse N1        |      **8,021,900** |
+|                      |           | GPU            | RTX A4500 Embedded |    **141,010,435** |
+|                      |           | Postprocessing | Neoverse N1        |      **7,807,099** |
+| **Control**          | CPU-only  | Main           | Neoverse N1        |     **71,286,050** |
+| **Task Allocation**  | CPU-only  | Main           | Neoverse N1        | **19,266,500,000** |
+| **Depth Estimation** | CPU + GPU | Preprocessing  | Neoverse N1        |      **8,021,900** |
+|                      |           | GPU            | RTX A4500 Embedded |     **47,478,261** |
+|                      |           | Postprocessing | Neoverse N1        |      **7,807,099** |
+
+---
+Robot System 최종 AADP Ticks
+
+적용 기준:
+
+CPU-only Task: Xavier WCET를 Neoverse N1 WCET로 변환한 뒤, N1의 2.2 GHz를 적용
+GPU Task: 제공된 Xavier WCET 전체를 GPU runnable WCET로 간주하여 RTX A4500 Embedded로 변환
+GPU Task의 preprocessing·postprocessing은 WATERS Localization의 CPU runnable upper-bound를 N1으로 변환하여 추가
+
+Robot system의 원본 period와 Xavier WCET는 제공된 Task 자료를 기준으로 했습니다. 성능 변환계수와 주파수는 성능 전환 메모를 적용했습니다.

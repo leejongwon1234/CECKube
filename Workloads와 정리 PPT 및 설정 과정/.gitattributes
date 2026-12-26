@@ -1,0 +1,4 @@
+* -text whitespace=cr-at-eol
+*.txt whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+*.pptx binary
+*.pdf binary
