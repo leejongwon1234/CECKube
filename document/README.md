@@ -1,10 +1,26 @@
 # CECKube 인수인계 문서 서식
 
-(정리/갱신: 2026-12-26 20:59:13 KST)
+(정리/갱신: 2026-12-26 21:54:20 KST)
 
-[CECKube_handover.tex](CECKube_handover.tex)는 [SNU_Korean_Master_Thesis](../SNU_Korean_Master_Thesis/thesis.tex)의 `report` 문서 구조를 바탕으로 한다. [첫 페이지](frontmatter.tex)에는 문서 제목과 세 시스템의 설명, GitHub 주소가 있다. 뒤에는 목차, 본문 장, 참고문헌을 둔다. 목차는 로마자, 본문부터는 아라비아 숫자로 쪽번호를 매긴다. 제1장은 「배경 및 관련 연구」, 제2장은 「Workload 개발」이다.
+[CECKube_handover.tex](CECKube_handover.tex)는 SNU 한국어 학위논문의 `report` 문서 구조를 바탕으로 한다. [첫 페이지](frontmatter.tex)에는 문서 제목과 세 시스템의 설명, GitHub 주소가 있다. 뒤에는 목차와 본문을 두고 각 절에서 관련 문헌을 인용한다. 목차는 로마자, 본문부터는 아라비아 숫자로 쪽번호를 매긴다. 제1장은 「배경 및 관련 연구」, 제2장은 「Workload 개발」, 제3장은 「개발 시스템」이다.
 
-`1.2.1 CEC에 대한 이해`와 `1.2.2 CEC 벤치마크 관련 문서`에서 `\HandoverReferenceItem{설명}{서지 정보}`의 첫 번째 인수는 상위 목록 항목, 두 번째 인수는 8pt 하위 목록 항목으로 표시된다. 제3장 「개발 시스템」 제1절은 현행 CEC-Kube의 시스템 모델과 실행 설정 적용을 설명한다.
+`1.2.1 CEC에 대한 이해`와 `1.2.2 CEC 벤치마크 관련 문서`에서 `\HandoverReferenceItem{설명}{서지 정보}`의 첫 번째 인수는 상위 목록 항목, 두 번째 인수는 8pt 하위 목록 항목으로 표시된다.
+
+## 세 시스템 보존 범위
+
+2026년 12월 26일, GitHub 원격 브랜치의 HEAD를 로컬 작업 복사본과 대조하고 제3장의 설명을 각 브랜치의 실행 소스, 배포 설정, 검증 자료와 확인했다.
+
+| 문서 | GitHub 브랜치 | 확인한 구현과 자료 |
+| --- | --- | --- |
+| 제3장 제1절 | [main](https://github.com/leejongwon1234/CECKube/tree/main) | CR로 phase·논리 CPU·FIFO 우선순위 적용. CRD, 컨트롤러, NRI/OCI 훅, Boundary 서버, Phase Daemon, RTSS 태스크 8개 및 배포 매니페스트. [영문 원고](ESL/)와 [11월·12월 평가, 원자료 및 재현 도구](https://github.com/leejongwon1234/CECKube/tree/main/evaluation)를 포함한다. |
+| 제3장 제2절 | [cec-kube-past-after-july](https://github.com/leejongwon1234/CECKube/tree/cec-kube-past-after-july) (`b8f0335`) | RTTC, 배치 extender·응답시간 분석, 수렴 그래프 및 BOUND·Greedy 위상 선택, ConfigMap 갱신을 처리하는 Daemon·릴리스 훅, 벤치마크와 격리 API 테스트. [이론 보고서](Theorem/)와 [8월 중간 rephasing 아카이브](https://github.com/leejongwon1234/CECKube/tree/cec-kube-past-after-july/history)를 확인했다. |
+| 제3장 제3절 | [CECKube-before-july](https://github.com/leejongwon1234/CECKube/tree/CECKube-before-july) (`ae95969`) | 원본 `b9efef4` 대비 변경은 인수인계 문서와 평가 자료 추가였다. OCI 시작 훅·첫 절대 sleep 훅, Phase Daemon, TaskRunner, WATERS 설정·실험 러너와 [비교 보고서·그림](https://github.com/leejongwon1234/CECKube/blob/CECKube-before-july/docs/STARTUP_EVALUATION_KO.md)을 확인했다. |
+
+위 세 버전의 실행 소스, 설정, 재현 경로는 확인했다. 7월 이후 브랜치의 복원에 사용한 두 서버 배치 보관본은 총 254개 파일을 포함한다. 같은 경로를 대조한 결과 247개는 바이트 또는 줄바꿈을 정규화한 내용이 일치했다. 2개는 개발 컨테이너와 RBAC 구성 파일의 내용이 다르고, 5개는 훅의 `.o`·`.so` 및 `manager-phasing` 빌드 산출물로 GitHub 추적 대상에서 빠져 있다.
+
+별도의 중간 RTTC 보관본(`research/aggregate-rttc-2026-11-30/source-before.tar.gz`)은 서버에 남아 있다. 예를 들어 당시 `phase_only_test.go`, `deployment/rtss/rtss2021.yaml`, `tools/rtss/map_sources.py`는 세 브랜치의 해당 경로와 공개 CPKube 압축본에서 확인되지 않았다. 초기 WATERS 비교의 각 시행별 원시 CSV도 게시 자료에서 확인되지 않았다. 비교 보고서와 수치·그림은 보존되어 있다.
+
+이번 점검은 저장소·소스·자료 대조다. 실행 검증의 근거는 [세 버전 검증 기록](https://github.com/leejongwon1234/CECKube/blob/main/evaluation/SYSTEM_VALIDATION_KO.md)을 따른다. 7월 이후 버전의 전체 K3s 재배포에는 extender를 활성화한 전용 시험 노드가 필요하며, 7월 이전 WATERS 전체 비교 재실행과 새 하드웨어의 네이티브 종단 간 시험은 별도 검증 범위다. [하드웨어 이식성 검토](https://github.com/leejongwon1234/CECKube/blob/main/docs/HARDWARE_PORTABILITY_KO.md)
 
 ## 서식 조정
 
@@ -33,4 +49,4 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error '-outdir=.build' CECKub
 Copy-Item -LiteralPath .build/CECKube_handover.pdf -Destination CECKube_handover.pdf -Force
 ```
 
-컴파일된 [PDF](CECKube_handover.pdf)는 190 × 260 mm, 20쪽이다. 첫 페이지의 GitHub 주소 3개는 일반 텍스트로 표시한다.
+컴파일된 [PDF](CECKube_handover.pdf)는 190 × 260 mm, 19쪽이다. 첫 페이지의 GitHub 주소 3개는 일반 텍스트로 표시한다.
