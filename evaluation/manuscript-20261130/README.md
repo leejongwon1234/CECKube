@@ -1,6 +1,6 @@
 # 2026-11-30 원고 지연 평가
 
-(정리/갱신: 2026-12-26 18:16:00 KST)
+(정리/갱신: 2026-12-26 18:33:00 KST)
 
 ## 환경과 비교 조건
 
@@ -33,4 +33,4 @@ Fig. 1에서 초기 배포의 K3s vanilla 지연 변동 폭(최대–최소)은 
 ## 원자료와 재현
 
 - [원본 평가 안내](original/README.md), [시험 요약 JSON](original/data/summary.json), [원시 패킷 ZIP](original/data/packets.zip), [보정 데이터](original/data/calibration/), [입력 v1](original/data/task-inputs-v1.json), [입력 v2](original/data/task-inputs-v2.json), [SHA-256](original/data/sha256.json)을 함께 보존한다.
-- 공개 원본 소스는 개인 저장소의 [`cpkube-esl`](https://github.com/leejongwon1234/CECKube/tree/cpkube-esl) 브랜치, 커밋 `7ed4809`다. 그 브랜치의 루트에서 `python3 evaluation/audit.py`를 실행하면 입력 파일, 평가 소스 해시, 원시 패킷과 구간 최댓값을 검사한다. `python3 evaluation/plot.py --data evaluation/data --output evaluation/out`은 이전 CPKube 원고용 그림을 재생성한다. 이 폴더의 두 PDF는 현재 로컬 `CEC-Kube_ESL` 원고가 포함한 파일의 복사본이다.
+- 당시 `cpkube-esl` 커밋 `7ed4809`의 [구현·워크로드·매니페스트·문서](cpkube-7ed4809-source.tar.gz)와 [감사 경로 및 두 구현의 관계](PROVENANCE_KO.md)를 이 폴더에 보존한다. 저장소 루트에서 `python3 evaluation/manuscript-20261130/original/audit.py`를 실행하면 브랜치를 전환하지 않고 입력 파일, 평가 소스 해시와 원시 패킷을 검사한다. `python3 evaluation/manuscript-20261130/original/plot.py --data evaluation/manuscript-20261130/original/data --output /tmp/cec-cpkube-figures`는 이전 CPKube 원고용 그림을 재생성한다. 이 폴더의 두 PDF는 현재 `CEC-Kube_ESL` 원고에 포함된 파일의 복사본이다.

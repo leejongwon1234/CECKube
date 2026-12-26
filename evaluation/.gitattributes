@@ -2,3 +2,6 @@
 *.json -text whitespace=cr-at-eol
 *.zip binary
 *.pdf binary
+*.tar.gz binary
+manuscript-20261130/phase-system/** -text
+manuscript-20261130/workloads/** -text
